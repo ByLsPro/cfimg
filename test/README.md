@@ -1,0 +1,40 @@
+# Backend regression tests
+
+The suite protects file operations, access controls and deployment behavior that users rely on. When changing a feature, extend its existing regression if it already exercises the affected path. Add a separate case when it can catch a different failure, such as losing a file after a partial deletion or serving an expired file from cache.
+
+## Running the checks
+
+From the repository root, use Node.js 22 and the locked dependencies (`npm ci`).
+
+| Command | What it checks |
+| --- | --- |
+| `npm test` | Backend routes and shared rules, database adapters, and Worker deployment configuration |
+| `npm run test:server` | Production module imports, the generated Worker entry, and requests to the Node server over loopback HTTP |
+| `npm run test:registry` | Build identity, contents of the frontend npm package, and publication decisions |
+| `npx --no-install wrangler pages functions build functions --outdir data/ci-pages-build` | Whether Pages Functions bundle successfully |
+
+For one module, run `npx --no-install mocha test/delete.test.js`. Use `--grep` to select a particular behavior. The main regression workflow also packs and verifies the frontend archive in a separate job without publishing it.
+
+## What the suite covers
+
+| Module | Regressions to protect |
+| --- | --- |
+| [Authentication and sessions](auth.test.js), [resource proxy](fetchRes.test.js) | Administrator and user permissions, token expiry, login compatibility and session isolation; refusing internal proxy targets and redirects while allowing public targets |
+| [Upload](upload.test.js), [format restrictions](uploadFormat.test.js), [file types](fileTypes.test.js) | Allowed uploads reach storage with the right file identity and metadata; rejected uploads do not write; ordinary and multipart uploads preserve response formats; explicit MIME types, inferred extensions and upload filters remain consistent |
+| [Read and list](read.test.js), [image processing](imageProcessing.test.js) | File contents and headers for GET, HEAD and Range; directory, type and random-file queries; preview permissions, image conversion and fallback to the original |
+| [Move, rename and edit](update.test.js), [delete](delete.test.js), [HuggingFace deletion](huggingface.test.js) | Keep storage, metadata and index entries consistent. Collisions and failed storage operations preserve records. Partial batch deletion reports failures; a Discord deletion can finish on retry when earlier parts are already gone |
+| [File expiry](expiry.test.js) | Upload defaults and overrides, access after expiry, cache invalidation, administrative changes and cleanup on D1/SQLite and KV. Failed deletions remain retryable; stale markers must not delete renewed or replacement files |
+| [Duplicate scan](dedupScan.test.js) | Group files by content and identify which copy to keep. Report incomplete results when the index, storage or scan limits prevent a complete comparison |
+| [AI tags](ai.test.js), [automatic tagging](aiUpload.test.js) | Use actual image bytes, save tags for the intended file and preserve successful uploads and existing metadata when tagging fails or the file was replaced |
+| [WebDAV](webdav.test.js), [D1](database.test.js) | A browser client can preflight, authenticate and check files; moves handle long paths and overwrite rules; directory operations report partial failures. Literal prefix listing and pagination must not omit or mix records |
+| [Deployment behavior](runtime.test.js), [Worker configuration](workerConfig.test.js) | The frontend sees the deployment platform; common headers preserve the original response. Wrangler can read the generated configuration with its bindings, variables and Cron, while secrets stay out of the deployed TOML and logs |
+| [Server imports](smoke/serverImports.mjs), [Worker entry](smoke/workerEntry.mjs), [Node server](smoke/serverHeaders.mjs) | Load the production route modules, exercise Worker caching and scheduled cleanup, and check HTTP responses including authenticated WebDAV HEAD/GET on SQLite and local R2 |
+| [Build identity](registry/build-info.test.mjs), [staging](registry/prepare-registry-package.test.mjs), [archive](registry/archive.test.mjs), [version checks](registry/check-registry-version.test.mjs), [assets tag](registry/assets-tag.test.mjs) | Package the intended frontend bytes, detect conflicting versions, and keep `assets` on the newest published build from `main` when releases finish out of order or registry metadata is delayed |
+
+## Fixtures and limits
+
+[Route loading](helpers/loadFunction.js) substitutes external dependencies; the [request context](helpers/context.js) collects background tasks. [Management fixtures](helpers/management.js) exercise the real index against in-memory objects, [database fixtures](helpers/database.js) apply the project schema to SQLite, and [file fixtures](helpers/files.js) supply image header samples. A local Miniflare D1 test also exercises long-prefix queries on the Cloudflare runtime.
+
+Tests use isolated data and do not need cloud credentials. Storage, DNS, cache and AI responses are simulated; these checks do not measure provider limits or validate a hosted deployment. Use actual entry points for behavior already covered by the smoke suite. Keep load experiments, source-text assertions and exact formatting snapshots out of the routine regressions unless the format itself is a supported interface.
+
+Update the relevant row and command here when changing coverage or test discovery.
