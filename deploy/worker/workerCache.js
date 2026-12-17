@@ -48,7 +48,12 @@ function getResponseCacheTtl(response) {
 }
 
 function isCacheLookupRequest(request) {
-    return request.method === 'GET' || request.method === 'HEAD';
+    if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+
+    // 随机图片 API 的 URL 固定。即使当前响应带 no-store，也必须避免读取旧的 Worker Cache 条目。
+    const pathname = new URL(request.url).pathname;
+    return pathname !== '/api' && pathname !== '/api/' &&
+        pathname !== '/+api' && pathname !== '/+api/';
 }
 
 // 只写入完整 GET 响应，Range 请求仅尝试命中已有完整缓存

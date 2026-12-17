@@ -11,6 +11,16 @@ const corsHeaders = {
     'Access-Control-Max-Age': '86400',
 };
 
+function createResponseHeaders(mode) {
+    const headers = new Headers(corsHeaders);
+    if (mode === 'public') {
+        headers.set('Cache-Control', 'no-store, no-cache, max-age=0, must-revalidate');
+        headers.set('CDN-Cache-Control', 'no-store');
+        headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    }
+    return headers;
+}
+
 export async function onRequest(context) {
     return handleRandomImageRequest(context);
 }
@@ -32,9 +42,8 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
     }
 
     if (mode === 'public' && request.method !== 'GET') {
-        const headers = new Headers(corsHeaders);
+        const headers = createResponseHeaders(mode);
         headers.set('Allow', 'GET, OPTIONS');
-        headers.set('Cache-Control', 'no-store');
         return new Response(JSON.stringify({ error: 'Method not allowed' }), {
             status: 405,
             headers: withJsonContentType(headers),
@@ -48,8 +57,7 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
     const allowedDir = String(randomImageAPI.allowedDir ?? '');
 
     if (!allowRandom) {
-        const headers = new Headers(corsHeaders);
-        headers.set('Cache-Control', 'no-store');
+        const headers = createResponseHeaders(mode);
         return new Response(JSON.stringify({ error: 'Random image API is disabled' }), {
             status: 403,
             headers: withJsonContentType(headers),
@@ -60,8 +68,7 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         ? (requestUrl.searchParams.get('type') || 'img').trim().toLowerCase()
         : null;
     if (mode === 'public' && !['img', 'txt', 'json'].includes(apiType)) {
-        const headers = new Headers(corsHeaders);
-        headers.set('Cache-Control', 'no-store');
+        const headers = createResponseHeaders(mode);
         return new Response(JSON.stringify({ error: 'type must be img, txt or json' }), {
             status: 400,
             headers: withJsonContentType(headers),
@@ -115,7 +122,7 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         }
     }
     if (!dirAllowed) {
-        return new Response(JSON.stringify({ error: "Directory not allowed" }), { status: 403, headers: corsHeaders });
+        return new Response(JSON.stringify({ error: "Directory not allowed" }), { status: 403, headers: createResponseHeaders(mode) });
     }
 
     // 调用randomFileList接口，读取KV数据库中的所有记录
@@ -155,9 +162,8 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
     }
 
     // 构建响应头：添加 CORS 跨域响应头，自适应模式下添加 Client Hints 协商头
-    const responseHeaders = new Headers(corsHeaders);
+    const responseHeaders = createResponseHeaders(mode);
     if (mode === 'public') {
-        responseHeaders.set('Cache-Control', 'no-store');
         responseHeaders.set('X-Content-Type-Options', 'nosniff');
     }
     if (isAutoMode) {
