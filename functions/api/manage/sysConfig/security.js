@@ -141,6 +141,7 @@ export async function getSecurityConfig(db, env) {
     const settings = {}
     // 读取数据库中的设置
     const settingsStr = await db.get('manage@sysConfig@security')
+    const isFirstRun = settingsStr === null || settingsStr === undefined;
     const settingsKV = settingsStr ? JSON.parse(settingsStr) : {}
 
     // 认证管理
@@ -150,8 +151,8 @@ export async function getSecurityConfig(db, env) {
             authCode: kvAuth.user?.authCode ?? env.AUTH_CODE ?? '',
         },
         admin: {
-            adminUsername: kvAuth.admin?.adminUsername ?? env.BASIC_USER ?? '',
-            adminPassword: kvAuth.admin?.adminPassword ?? env.BASIC_PASS ?? '',
+            adminUsername: kvAuth.admin?.adminUsername ?? env.BASIC_USER ?? (isFirstRun ? 'admin' : ''),
+            adminPassword: kvAuth.admin?.adminPassword ?? env.BASIC_PASS ?? (isFirstRun ? 'admin' : ''),
         }
     }
     settings.auth = auth
@@ -197,6 +198,16 @@ export async function getSecurityConfig(db, env) {
         tokens: kvApiTokens.tokens || {}
     }
     settings.apiTokens = apiTokens
+
+    // 空 KV 首次启动时写入管理员默认凭据；只保存认证字段，避免把环境变量中的其他配置复制到 KV。
+    if (isFirstRun) {
+        const admin = { ...settings.auth.admin };
+        if (admin.adminPassword && !isHashed(admin.adminPassword)) {
+            admin.adminPassword = await hashPassword(admin.adminPassword);
+        }
+        settings.auth.admin = admin;
+        await db.put('manage@sysConfig@security', JSON.stringify({ auth: { admin } }));
+    }
 
     return settings;
 }
