@@ -191,7 +191,10 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
             headers.set('Content-Type', 'application/json; charset=utf-8');
             return new Response(JSON.stringify({
                 url: imageUrl,
-                api: new URL('/+api/', requestUrl.origin).toString(),
+                api: new URL(
+                    requestUrl.pathname.endsWith('/') ? requestUrl.pathname : `${requestUrl.pathname}/`,
+                    requestUrl.origin,
+                ).toString(),
             }), { status: 200, headers });
         }
 
