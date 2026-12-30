@@ -13,12 +13,14 @@ import { getExpiresAt, buildExpiryMarkerKey } from './fileExpiryHelpers.js';
  */
 export function createDatabaseAdapter(env) {
     // 检查是否配置了数据库
-    if (env.img_url && typeof env.img_url.get === 'function') {
-        // 使用KV存储
-        return new KVAdapter(env.img_url);
-    } else if (env.img_d1 && typeof env.img_d1.prepare === 'function') {
+    // D1 优先，与 checkDatabaseConfig 返回的 usingD1/usingKV 保持一致。
+    // 若 KV 与 D1 同时绑定，旧逻辑会继续走 KV，导致 D1 配额闲置、KV 每日 1000 次限额耗尽后整个系统不可用。
+    if (env.img_d1 && typeof env.img_d1.prepare === 'function') {
         // 使用D1数据库
         return new D1Database(env.img_d1);
+    } else if (env.img_url && typeof env.img_url.get === 'function') {
+        // 使用KV存储
+        return new KVAdapter(env.img_url);
     } else {
         console.error('No database configured. Please configure either KV (env.img_url) or D1 (env.img_d1).');
         return null;

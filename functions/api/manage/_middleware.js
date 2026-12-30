@@ -21,9 +21,10 @@ async function errorHandling(context) {
   try {
     return withDefaultCacheControl(await context.next());
   } catch (err) {
-    return new Response(`${err.message}\n${err.stack}`, {
+    return new Response(JSON.stringify({ success: false, error: err.message || 'Internal Server Error' }), {
       status: 500,
       headers: {
+        'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': DEFAULT_MANAGE_CACHE_CONTROL,
       },
     });

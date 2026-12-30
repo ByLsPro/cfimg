@@ -292,6 +292,17 @@ export default {
         const matched = matchRoute(pathname);
 
         if (!matched) {
+            // API 路径未匹配时不能回落到前端 SPA 的 index.html（会返回 200 HTML，前端 .json() 报 Unexpected token）。
+            if (pathname === '/api' || pathname.startsWith('/api/') ||
+                pathname === '/+api' || pathname.startsWith('/+api/')) {
+                return withProjectHeaders(new Response(JSON.stringify({ success: false, error: 'Not Found' }), {
+                    status: 404,
+                    headers: {
+                        'Content-Type': 'application/json; charset=utf-8',
+                        'Cache-Control': 'no-store',
+                    },
+                }));
+            }
             if (env.ASSETS) {
                 return withProjectHeaders(await env.ASSETS.fetch(request));
             }
