@@ -2,6 +2,7 @@ import sentryPlugin from "@cloudflare/pages-plugin-sentry";
 import '@sentry/tracing';
 import { fetchOthersConfig } from "./sysConfig";
 import { checkDatabaseConfig as checkDbConfig } from './databaseAdapter.js';
+import { ensureD1Schema } from './d1Schema.js';
 
 let disableTelemetry = false;
 
@@ -119,6 +120,11 @@ export async function checkDatabaseConfig(context) {
         }
       }
     );
+  }
+
+  // 空 D1 不会自动建表；首次请求时初始化 schema，后续登录才能写入默认管理员凭据。
+  if (dbConfig.usingD1) {
+    await ensureD1Schema(env);
   }
 
   // 继续执行
