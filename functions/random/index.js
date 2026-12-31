@@ -2,6 +2,7 @@ import { fetchOthersConfig } from "../utils/sysConfig";
 import { matchesFileType } from "../utils/mimeTypes";
 import { readIndex } from "../utils/indexManager";
 import { detectDevice, resolveOrientation, addClientHintsHeaders } from "./adaptive.js";
+import { FALLBACK_IMAGE_BASE_PATH, FALLBACK_IMAGE_FILES } from "../utils/fallbackImages.js";
 
 // CORS 跨域响应头
 const corsHeaders = {
@@ -19,6 +20,105 @@ function createResponseHeaders(mode) {
         headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
     }
     return headers;
+}
+
+// 随机图配置在 isolate 内缓存 60 秒，避免每个随机图请求都读取一次数据库。
+const RANDOM_CONFIG_CACHE_MS = 60 * 1000;
+let randomConfigCache = null;
+let randomConfigCachedAt = 0;
+
+async function getRandomImageConfig(env) {
+    const now = Date.now();
+    if (randomConfigCache && now - randomConfigCachedAt < RANDOM_CONFIG_CACHE_MS) {
+        return randomConfigCache;
+    }
+    const othersConfig = await fetchOthersConfig(env, { throwOnError: true });
+    const randomImageAPI = othersConfig?.randomImageAPI || {};
+    randomConfigCache = {
+        enabled: randomImageAPI.enabled === true,
+        allowedDir: String(randomImageAPI.allowedDir ?? ''),
+    };
+    randomConfigCachedAt = now;
+    return randomConfigCache;
+}
+
+const FALLBACK_IMAGE_TYPES = {
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
+    '.avif': 'image/avif',
+};
+
+function getFallbackImageType(fileName) {
+    const dot = fileName.lastIndexOf('.');
+    return dot === -1 ? 'application/octet-stream' : (FALLBACK_IMAGE_TYPES[fileName.slice(dot).toLowerCase()] || 'application/octet-stream');
+}
+
+/**
+ * 数据库不可用（额度耗尽、读取失败）时的本地随机图回退。
+ * 图片存放在 frontend-dist/__fallback/bj_img，随静态资源一起部署。
+ */
+async function serveFallbackRandomImage(context, requestUrl, apiType) {
+    const { env } = context;
+    if (!FALLBACK_IMAGE_FILES.length) {
+        return new Response(JSON.stringify({ error: 'No images found' }), {
+            status: 404,
+            headers: withJsonContentType(createResponseHeaders('public')),
+        });
+    }
+
+    const fileName = FALLBACK_IMAGE_FILES[Math.floor(Math.random() * FALLBACK_IMAGE_FILES.length)];
+    const assetPath = `${FALLBACK_IMAGE_BASE_PATH}/${String(fileName).split('/').map(encodeURIComponent).join('/')}`;
+    const imageUrl = new URL(assetPath, requestUrl.origin).toString();
+
+    const headers = createResponseHeaders('public');
+    headers.set('X-Content-Type-Options', 'nosniff');
+
+    if (apiType === 'txt') {
+        headers.set('Content-Type', 'text/plain; charset=utf-8');
+        return new Response(imageUrl, { status: 200, headers });
+    }
+    if (apiType === 'json') {
+        headers.set('Content-Type', 'application/json; charset=utf-8');
+        return new Response(JSON.stringify({
+            url: imageUrl,
+            api: new URL(
+                requestUrl.pathname.endsWith('/') ? requestUrl.pathname : `${requestUrl.pathname}/`,
+                requestUrl.origin,
+            ).toString(),
+        }), { status: 200, headers });
+    }
+
+    let assetResponse = null;
+    try {
+        const assetRequest = new Request(imageUrl, { method: 'GET' });
+        if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
+            assetResponse = await env.ASSETS.fetch(assetRequest);
+        } else {
+            assetResponse = await fetch(assetRequest);
+        }
+    } catch (error) {
+        console.error('Failed to load local fallback image:', error);
+    }
+
+    const contentType = assetResponse && assetResponse.ok
+        ? (assetResponse.headers.get('Content-Type') || getFallbackImageType(fileName))
+        : '';
+    // 资源缺失或误返回 SPA index.html 时不能当作图片返回。
+    if (!contentType.toLowerCase().startsWith('image/')) {
+        return new Response(JSON.stringify({ error: 'No images found' }), {
+            status: 404,
+            headers: withJsonContentType(headers),
+        });
+    }
+
+    headers.set('Content-Type', contentType);
+    headers.set('Content-Disposition', 'inline');
+    const contentLength = assetResponse.headers.get('Content-Length');
+    if (contentLength) headers.set('Content-Length', contentLength);
+    return new Response(assetResponse.body, { status: 200, headers });
 }
 
 export async function onRequest(context) {
@@ -50,20 +150,6 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         });
     }
 
-    // 读取其他设置
-    const othersConfig = await fetchOthersConfig(env);
-    const randomImageAPI = othersConfig?.randomImageAPI || {};
-    const allowRandom = randomImageAPI.enabled === true;
-    const allowedDir = String(randomImageAPI.allowedDir ?? '');
-
-    if (!allowRandom) {
-        const headers = createResponseHeaders(mode);
-        return new Response(JSON.stringify({ error: 'Random image API is disabled' }), {
-            status: 403,
-            headers: withJsonContentType(headers),
-        });
-    }
-
     const apiType = mode === 'public'
         ? (requestUrl.searchParams.get('type') || 'img').trim().toLowerCase()
         : null;
@@ -71,6 +157,30 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         const headers = createResponseHeaders(mode);
         return new Response(JSON.stringify({ error: 'type must be img, txt or json' }), {
             status: 400,
+            headers: withJsonContentType(headers),
+        });
+    }
+
+    // 读取其他设置。公开 API 在数据库不可用（例如每日额度耗尽）时回退到本地图片。
+    let randomImageAPI;
+    if (mode === 'public') {
+        try {
+            randomImageAPI = await getRandomImageConfig(env);
+        } catch (error) {
+            console.error('Random image API config unavailable, using local fallback:', error);
+            return await serveFallbackRandomImage(context, requestUrl, apiType);
+        }
+    } else {
+        const othersConfig = await fetchOthersConfig(env);
+        randomImageAPI = othersConfig?.randomImageAPI || {};
+    }
+    const allowRandom = randomImageAPI.enabled === true;
+    const allowedDir = String(randomImageAPI.allowedDir ?? '');
+
+    if (!allowRandom) {
+        const headers = createResponseHeaders(mode);
+        return new Response(JSON.stringify({ error: 'Random image API is disabled' }), {
+            status: 403,
             headers: withJsonContentType(headers),
         });
     }
@@ -125,8 +235,20 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         return new Response(JSON.stringify({ error: "Directory not allowed" }), { status: 403, headers: createResponseHeaders(mode) });
     }
 
-    // 调用randomFileList接口，读取KV数据库中的所有记录
-    let allRecords = await getRandomFileList(context, requestUrl, dir);
+    // 调用randomFileList接口，读取数据库中的所有记录
+    let allRecords;
+    try {
+        allRecords = await getRandomFileList(context, requestUrl, dir);
+    } catch (error) {
+        console.error('Random image list unavailable:', error);
+        if (mode === 'public') {
+            return await serveFallbackRandomImage(context, requestUrl, apiType);
+        }
+        return new Response(JSON.stringify({ error: 'Failed to load image list' }), {
+            status: 500,
+            headers: withJsonContentType(createResponseHeaders(mode)),
+        });
+    }
 
     // 筛选出符合fileType要求的记录。FileType 缺失或为通用类型时按扩展名兜底，
     // 兼容历史上被记成 application/octet-stream 的图片。
@@ -172,10 +294,7 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
 
     if (allRecords.length === 0) {
         if (mode === 'public') {
-            return new Response(JSON.stringify({ error: 'No images found' }), {
-                status: 404,
-                headers: withJsonContentType(responseHeaders),
-            });
+            return await serveFallbackRandomImage(context, requestUrl, apiType);
         }
         return new Response(JSON.stringify({}), { status: 200, headers: responseHeaders });
     }
@@ -205,18 +324,15 @@ export async function handleRandomImageRequest(context, { mode = 'legacy' } = {}
         }
 
         // 由服务端读取图像并返回内容，客户端始终收到图片响应而非图片 URL 重定向。
-        const imageResponse = await fetch(imageUrl);
-        if (imageResponse.status >= 300 && imageResponse.status < 400) {
-            return new Response(JSON.stringify({ error: 'Image endpoint returned an unexpected redirect' }), {
-                status: 502,
-                headers: withJsonContentType(responseHeaders),
-            });
+        let imageResponse;
+        try {
+            imageResponse = await fetch(imageUrl);
+        } catch (error) {
+            console.error('Failed to load selected image, using local fallback:', error);
+            return await serveFallbackRandomImage(context, requestUrl, apiType);
         }
-        if (!imageResponse.ok) {
-            return new Response(JSON.stringify({ error: 'Failed to load the selected image' }), {
-                status: imageResponse.status,
-                headers: withJsonContentType(responseHeaders),
-            });
+        if (!imageResponse.ok || (imageResponse.status >= 300 && imageResponse.status < 400)) {
+            return await serveFallbackRandomImage(context, requestUrl, apiType);
         }
 
         const imageHeaders = new Headers(responseHeaders);
@@ -271,15 +387,29 @@ function withJsonContentType(headers) {
 async function getRandomFileList(context, url, dir) {
     // 检查缓存中是否有记录，有则直接返回
     const cache = caches.default;
-    const cacheRes = await cache.match(`${url.origin}/api/randomFileList?dir=${dir}`);
-    if (cacheRes) {
-        return JSON.parse(await cacheRes.text());
+    const cacheKey = `${url.origin}/api/randomFileList?dir=${dir}`;
+    try {
+        const cacheRes = await cache.match(cacheKey);
+        if (cacheRes) {
+            const cachedText = await cacheRes.text();
+            try {
+                return JSON.parse(cachedText);
+            } catch (error) {
+                console.warn('Invalid random file list cache entry:', error.message);
+            }
+        }
+    } catch (error) {
+        console.warn('Failed to read random file list cache:', error.message);
     }
 
-    let allRecords = await readIndex(context, { directory: dir, count: -1, includeSubdirFiles: true, accessStatus: 'normal' });
+    const indexResult = await readIndex(context, { directory: dir, count: -1, includeSubdirFiles: true, accessStatus: 'normal' });
+    if (indexResult.success === false) {
+        // 数据库不可用（如 D1/KV 额度耗尽）时不能缓存空列表，否则恢复后 24 小时内仍无图。
+        throw new Error('Random file list unavailable');
+    }
 
     // 仅保留记录的name和metadata中的必要字段
-    allRecords = allRecords.files?.map(item => {
+    const allRecords = (indexResult.files || []).map(item => {
         return {
             name: item.id,
             FileType: item.metadata?.FileType,
@@ -288,14 +418,21 @@ async function getRandomFileList(context, url, dir) {
         }
     });
 
-    // 缓存结果，缓存时间为24小时
-    await cache.put(`${url.origin}/api/randomFileList?dir=${dir}`, new Response(JSON.stringify(allRecords), {
-        headers: {
-            "Content-Type": "application/json",
+    // 空列表不缓存，便于后续上传图片后立即生效
+    if (allRecords.length > 0) {
+        try {
+            // 缓存结果，缓存时间为24小时
+            await cache.put(cacheKey, new Response(JSON.stringify(allRecords), {
+                headers: {
+                    "Content-Type": "application/json",
+                }
+            }), {
+                expirationTtl: 24 * 60 * 60
+            });
+        } catch (error) {
+            console.warn('Failed to store random file list cache:', error.message);
         }
-    }), {
-        expirationTtl: 24 * 60 * 60
-    });
-    
+    }
+
     return allRecords;
 }

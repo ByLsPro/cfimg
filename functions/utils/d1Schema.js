@@ -101,8 +101,9 @@ export const D1_SCHEMA_STATEMENTS = [
 
 const REQUIRED_TABLES = ['files', 'settings', 'index_operations', 'index_metadata', 'other_data'];
 
-let initializedBinding = null;
-let initialized = false;
+let schemaVerified = false;
+let lastFailureAt = 0;
+const SCHEMA_RETRY_MS = 60 * 1000;
 
 /**
  * 确保 D1 数据库存在所需表结构。幂等，可在每次请求前调用。
@@ -112,7 +113,8 @@ let initialized = false;
 export async function ensureD1Schema(env) {
     const d1 = env && env.img_d1;
     if (!d1 || typeof d1.prepare !== 'function') return false;
-    if (initialized && initializedBinding === d1) return true;
+    if (schemaVerified) return true;
+    if (Date.now() - lastFailureAt < SCHEMA_RETRY_MS) return false;
 
     try {
         const result = await d1.prepare(
@@ -138,10 +140,10 @@ export async function ensureD1Schema(env) {
             ).run();
         }
 
-        initialized = true;
-        initializedBinding = d1;
+        schemaVerified = true;
         return true;
     } catch (error) {
+        lastFailureAt = Date.now();
         console.error('Failed to ensure D1 schema:', error);
         return false;
     }
