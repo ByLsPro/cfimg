@@ -1,6 +1,5 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
   try {
@@ -35,7 +34,7 @@ var fromBase64;
 var init_fromBase64_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-base64/fromBase64.browser.js"() {
     init_constants_for_browser();
-    fromBase64 = /* @__PURE__ */ __name((input) => {
+    fromBase64 = (input) => {
       let totalByteLength = input.length / 4 * 3;
       if (input.slice(-2) === "==") {
         totalByteLength -= 2;
@@ -67,7 +66,7 @@ var init_fromBase64_browser = __esm({
         }
       }
       return new Uint8Array(out);
-    }, "fromBase64");
+    };
   }
 });
 
@@ -75,7 +74,7 @@ var init_fromBase64_browser = __esm({
 var fromUtf8;
 var init_fromUtf8_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-utf8/fromUtf8.browser.js"() {
-    fromUtf8 = /* @__PURE__ */ __name((input) => new TextEncoder().encode(input), "fromUtf8");
+    fromUtf8 = (input) => new TextEncoder().encode(input);
   }
 });
 
@@ -114,16 +113,12 @@ var init_toBase64_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-base64/toBase64.browser.js"() {
     init_fromUtf8_browser();
     init_constants_for_browser();
-    __name(toBase64, "toBase64");
   }
 });
 
 // ../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/blob/Uint8ArrayBlobAdapter.js
 function bindUint8ArrayBlobAdapter(toUtf82, fromUtf85, toBase643, fromBase643) {
   return class Uint8ArrayBlobAdapter2 extends Uint8Array {
-    static {
-      __name(this, "Uint8ArrayBlobAdapter");
-    }
     static fromString(source, encoding = "utf-8") {
       if (typeof source === "string") {
         if (encoding === "base64") {
@@ -147,7 +142,6 @@ function bindUint8ArrayBlobAdapter(toUtf82, fromUtf85, toBase643, fromBase643) {
 }
 var init_Uint8ArrayBlobAdapter = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/blob/Uint8ArrayBlobAdapter.js"() {
-    __name(bindUint8ArrayBlobAdapter, "bindUint8ArrayBlobAdapter");
   }
 });
 
@@ -155,7 +149,7 @@ var init_Uint8ArrayBlobAdapter = __esm({
 var toUtf8;
 var init_toUtf8_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-utf8/toUtf8.browser.js"() {
-    toUtf8 = /* @__PURE__ */ __name((input) => {
+    toUtf8 = (input) => {
       if (typeof input === "string") {
         return input;
       }
@@ -163,7 +157,7 @@ var init_toUtf8_browser = __esm({
         throw new Error("@smithy/util-utf8: toUtf8 encoder function only accepts string | Uint8Array.");
       }
       return new TextDecoder("utf-8").decode(input);
-    }, "toUtf8");
+    };
   }
 });
 
@@ -184,7 +178,6 @@ var decimalToHex;
 var init_v4 = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/uuid/v4.js"() {
     decimalToHex = Array.from({ length: 256 }, (_, i2) => i2.toString(16).padStart(2, "0"));
-    __name(bindV4, "bindV4");
   }
 });
 
@@ -242,7 +235,7 @@ var getSmithyContext;
 var init_getSmithyContext = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/getSmithyContext.js"() {
     init_dist_es();
-    getSmithyContext = /* @__PURE__ */ __name((context) => context[SMITHY_CONTEXT_KEY] || (context[SMITHY_CONTEXT_KEY] = {}), "getSmithyContext");
+    getSmithyContext = (context) => context[SMITHY_CONTEXT_KEY] || (context[SMITHY_CONTEXT_KEY] = {});
   }
 });
 
@@ -252,7 +245,6 @@ function hasOwn(o2, k2) {
 }
 var init_hasOwn = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/hasOwn.js"() {
-    __name(hasOwn, "hasOwn");
   }
 });
 
@@ -270,9 +262,6 @@ var HttpRequest;
 var init_httpRequest = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/httpRequest.js"() {
     HttpRequest = class _HttpRequest {
-      static {
-        __name(this, "HttpRequest");
-      }
       method;
       protocol;
       hostname;
@@ -318,7 +307,6 @@ var init_httpRequest = __esm({
         return _HttpRequest.clone(this);
       }
     };
-    __name(cloneQuery, "cloneQuery");
   }
 });
 
@@ -327,9 +315,6 @@ var HttpResponse;
 var init_httpResponse = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/httpResponse.js"() {
     HttpResponse = class {
-      static {
-        __name(this, "HttpResponse");
-      }
       statusCode;
       reason;
       headers;
@@ -356,7 +341,7 @@ var VALID_HOST_LABEL_REGEX, isValidHostLabel;
 var init_isValidHostLabel = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/isValidHostLabel.js"() {
     VALID_HOST_LABEL_REGEX = new RegExp(`^(?!.*-$)(?!-)[a-zA-Z0-9-]{1,63}$`);
-    isValidHostLabel = /* @__PURE__ */ __name((value, allowSubDomains = false) => {
+    isValidHostLabel = (value, allowSubDomains = false) => {
       if (!allowSubDomains) {
         return VALID_HOST_LABEL_REGEX.test(value);
       }
@@ -367,7 +352,7 @@ var init_isValidHostLabel = __esm({
         }
       }
       return true;
-    }, "isValidHostLabel");
+    };
   }
 });
 
@@ -375,13 +360,13 @@ var init_isValidHostLabel = __esm({
 var normalizeProvider;
 var init_normalizeProvider = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/normalizeProvider.js"() {
-    normalizeProvider = /* @__PURE__ */ __name((input) => {
+    normalizeProvider = (input) => {
       if (typeof input === "function") {
         return input;
       }
       const promisified = Promise.resolve(input);
       return () => promisified;
-    }, "normalizeProvider");
+    };
   }
 });
 
@@ -411,7 +396,6 @@ function parseQueryString(querystring) {
 }
 var init_parseQueryString = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/parseQueryString.js"() {
-    __name(parseQueryString, "parseQueryString");
   }
 });
 
@@ -420,7 +404,7 @@ var parseUrl;
 var init_parseUrl = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/parseUrl.js"() {
     init_parseQueryString();
-    parseUrl = /* @__PURE__ */ __name((url) => {
+    parseUrl = (url) => {
       if (typeof url === "string") {
         return parseUrl(new URL(url));
       }
@@ -436,7 +420,7 @@ var init_parseUrl = __esm({
         path: pathname,
         query
       };
-    }, "parseUrl");
+    };
   }
 });
 
@@ -446,7 +430,7 @@ var init_toEndpointV1 = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/transport/toEndpointV1.js"() {
     init_hasOwn();
     init_parseUrl();
-    toEndpointV1 = /* @__PURE__ */ __name((endpoint) => {
+    toEndpointV1 = (endpoint) => {
       if (typeof endpoint === "object") {
         if ("url" in endpoint) {
           const v1Endpoint = parseUrl(endpoint.url);
@@ -464,7 +448,7 @@ var init_toEndpointV1 = __esm({
         return endpoint;
       }
       return parseUrl(endpoint);
-    }, "toEndpointV1");
+    };
   }
 });
 
@@ -486,7 +470,7 @@ var init_transport = __esm({
 var parseBoolean, expectNumber, MAX_FLOAT, expectFloat32, expectLong, expectInt32, expectShort, expectByte, expectSizedInt, castInt, expectNonNull, expectObject, expectString, strictParseFloat32, NUMBER_REGEX, parseNumber, strictParseLong, strictParseInt32, strictParseShort, strictParseByte, stackTraceWarning, logger3;
 var init_parse_utils = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/parse-utils.js"() {
-    parseBoolean = /* @__PURE__ */ __name((value) => {
+    parseBoolean = (value) => {
       switch (value) {
         case "true":
           return true;
@@ -495,8 +479,8 @@ var init_parse_utils = __esm({
         default:
           throw new Error(`Unable to parse boolean value "${value}"`);
       }
-    }, "parseBoolean");
-    expectNumber = /* @__PURE__ */ __name((value) => {
+    };
+    expectNumber = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -513,9 +497,9 @@ var init_parse_utils = __esm({
         return value;
       }
       throw new TypeError(`Expected number, got ${typeof value}: ${value}`);
-    }, "expectNumber");
+    };
     MAX_FLOAT = Math.ceil(2 ** 127 * (2 - 2 ** -23));
-    expectFloat32 = /* @__PURE__ */ __name((value) => {
+    expectFloat32 = (value) => {
       const expected = expectNumber(value);
       if (expected !== void 0 && !Number.isNaN(expected) && expected !== Infinity && expected !== -Infinity) {
         if (Math.abs(expected) > MAX_FLOAT) {
@@ -523,8 +507,8 @@ var init_parse_utils = __esm({
         }
       }
       return expected;
-    }, "expectFloat32");
-    expectLong = /* @__PURE__ */ __name((value) => {
+    };
+    expectLong = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -532,18 +516,18 @@ var init_parse_utils = __esm({
         return value;
       }
       throw new TypeError(`Expected integer, got ${typeof value}: ${value}`);
-    }, "expectLong");
-    expectInt32 = /* @__PURE__ */ __name((value) => expectSizedInt(value, 32), "expectInt32");
-    expectShort = /* @__PURE__ */ __name((value) => expectSizedInt(value, 16), "expectShort");
-    expectByte = /* @__PURE__ */ __name((value) => expectSizedInt(value, 8), "expectByte");
-    expectSizedInt = /* @__PURE__ */ __name((value, size) => {
+    };
+    expectInt32 = (value) => expectSizedInt(value, 32);
+    expectShort = (value) => expectSizedInt(value, 16);
+    expectByte = (value) => expectSizedInt(value, 8);
+    expectSizedInt = (value, size) => {
       const expected = expectLong(value);
       if (expected !== void 0 && castInt(expected, size) !== expected) {
         throw new TypeError(`Expected ${size}-bit integer, got ${value}`);
       }
       return expected;
-    }, "expectSizedInt");
-    castInt = /* @__PURE__ */ __name((value, size) => {
+    };
+    castInt = (value, size) => {
       switch (size) {
         case 32:
           return Int32Array.of(value)[0];
@@ -552,8 +536,8 @@ var init_parse_utils = __esm({
         case 8:
           return Int8Array.of(value)[0];
       }
-    }, "castInt");
-    expectNonNull = /* @__PURE__ */ __name((value, location) => {
+    };
+    expectNonNull = (value, location) => {
       if (value === null || value === void 0) {
         if (location) {
           throw new TypeError(`Expected a non-null value for ${location}`);
@@ -561,8 +545,8 @@ var init_parse_utils = __esm({
         throw new TypeError("Expected a non-null value");
       }
       return value;
-    }, "expectNonNull");
-    expectObject = /* @__PURE__ */ __name((value) => {
+    };
+    expectObject = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -571,8 +555,8 @@ var init_parse_utils = __esm({
       }
       const receivedType = Array.isArray(value) ? "array" : typeof value;
       throw new TypeError(`Expected object, got ${receivedType}: ${value}`);
-    }, "expectObject");
-    expectString = /* @__PURE__ */ __name((value) => {
+    };
+    expectString = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -584,48 +568,48 @@ var init_parse_utils = __esm({
         return String(value);
       }
       throw new TypeError(`Expected string, got ${typeof value}: ${value}`);
-    }, "expectString");
-    strictParseFloat32 = /* @__PURE__ */ __name((value) => {
+    };
+    strictParseFloat32 = (value) => {
       if (typeof value == "string") {
         return expectFloat32(parseNumber(value));
       }
       return expectFloat32(value);
-    }, "strictParseFloat32");
+    };
     NUMBER_REGEX = /(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)|(-?Infinity)|(NaN)/g;
-    parseNumber = /* @__PURE__ */ __name((value) => {
+    parseNumber = (value) => {
       const matches = value.match(NUMBER_REGEX);
       if (matches === null || matches[0].length !== value.length) {
         throw new TypeError(`Expected real number, got implicit NaN`);
       }
       return parseFloat(value);
-    }, "parseNumber");
-    strictParseLong = /* @__PURE__ */ __name((value) => {
+    };
+    strictParseLong = (value) => {
       if (typeof value === "string") {
         return expectLong(parseNumber(value));
       }
       return expectLong(value);
-    }, "strictParseLong");
-    strictParseInt32 = /* @__PURE__ */ __name((value) => {
+    };
+    strictParseInt32 = (value) => {
       if (typeof value === "string") {
         return expectInt32(parseNumber(value));
       }
       return expectInt32(value);
-    }, "strictParseInt32");
-    strictParseShort = /* @__PURE__ */ __name((value) => {
+    };
+    strictParseShort = (value) => {
       if (typeof value === "string") {
         return expectShort(parseNumber(value));
       }
       return expectShort(value);
-    }, "strictParseShort");
-    strictParseByte = /* @__PURE__ */ __name((value) => {
+    };
+    strictParseByte = (value) => {
       if (typeof value === "string") {
         return expectByte(parseNumber(value));
       }
       return expectByte(value);
-    }, "strictParseByte");
-    stackTraceWarning = /* @__PURE__ */ __name((message) => {
+    };
+    stackTraceWarning = (message) => {
       return String(new TypeError(message).stack || message).split("\n").slice(0, 5).filter((s2) => !s2.includes("stackTraceWarning")).join("\n");
-    }, "stackTraceWarning");
+    };
     logger3 = {
       warn: console.warn
     };
@@ -653,10 +637,9 @@ var init_date_utils = __esm({
     init_parse_utils();
     DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    __name(dateToUtcString, "dateToUtcString");
     RFC3339 = new RegExp(/^(\d{4})-(\d{2})-(\d{2})[tT](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?[zZ]$/);
     RFC3339_WITH_OFFSET = new RegExp(/^(\d{4})-(\d{2})-(\d{2})[tT](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(([-+]\d{2}:\d{2})|[zZ])$/);
-    parseRfc3339DateTimeWithOffset = /* @__PURE__ */ __name((value) => {
+    parseRfc3339DateTimeWithOffset = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -676,11 +659,11 @@ var init_date_utils = __esm({
         date.setTime(date.getTime() - parseOffsetToMilliseconds(offsetStr));
       }
       return date;
-    }, "parseRfc3339DateTimeWithOffset");
+    };
     IMF_FIXDATE = new RegExp(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d{2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}) (\d{1,2}):(\d{2}):(\d{2})(?:\.(\d+))? GMT$/);
     RFC_850_DATE = new RegExp(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (\d{2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2}) (\d{1,2}):(\d{2}):(\d{2})(?:\.(\d+))? GMT$/);
     ASC_TIME = new RegExp(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) ( [1-9]|\d{2}) (\d{1,2}):(\d{2}):(\d{2})(?:\.(\d+))? (\d{4})$/);
-    parseRfc7231DateTime = /* @__PURE__ */ __name((value) => {
+    parseRfc7231DateTime = (value) => {
       if (value === null || value === void 0) {
         return void 0;
       }
@@ -708,36 +691,36 @@ var init_date_utils = __esm({
         return buildDate(strictParseShort(stripLeadingZeroes(yearStr)), parseMonthByShortName(monthStr), parseDateValue(dayStr.trimLeft(), "day", 1, 31), { hours, minutes, seconds, fractionalMilliseconds });
       }
       throw new TypeError("Invalid RFC-7231 date-time value");
-    }, "parseRfc7231DateTime");
-    buildDate = /* @__PURE__ */ __name((year, month, day, time) => {
+    };
+    buildDate = (year, month, day, time) => {
       const adjustedMonth = month - 1;
       validateDayOfMonth(year, adjustedMonth, day);
       return new Date(Date.UTC(year, adjustedMonth, day, parseDateValue(time.hours, "hour", 0, 23), parseDateValue(time.minutes, "minute", 0, 59), parseDateValue(time.seconds, "seconds", 0, 60), parseMilliseconds(time.fractionalMilliseconds)));
-    }, "buildDate");
-    parseTwoDigitYear = /* @__PURE__ */ __name((value) => {
+    };
+    parseTwoDigitYear = (value) => {
       const thisYear = (/* @__PURE__ */ new Date()).getUTCFullYear();
       const valueInThisCentury = Math.floor(thisYear / 100) * 100 + strictParseShort(stripLeadingZeroes(value));
       if (valueInThisCentury < thisYear) {
         return valueInThisCentury + 100;
       }
       return valueInThisCentury;
-    }, "parseTwoDigitYear");
+    };
     FIFTY_YEARS_IN_MILLIS = 50 * 365 * 24 * 60 * 60 * 1e3;
-    adjustRfc850Year = /* @__PURE__ */ __name((input) => {
+    adjustRfc850Year = (input) => {
       if (input.getTime() - (/* @__PURE__ */ new Date()).getTime() > FIFTY_YEARS_IN_MILLIS) {
         return new Date(Date.UTC(input.getUTCFullYear() - 100, input.getUTCMonth(), input.getUTCDate(), input.getUTCHours(), input.getUTCMinutes(), input.getUTCSeconds(), input.getUTCMilliseconds()));
       }
       return input;
-    }, "adjustRfc850Year");
-    parseMonthByShortName = /* @__PURE__ */ __name((value) => {
+    };
+    parseMonthByShortName = (value) => {
       const monthIdx = MONTHS.indexOf(value);
       if (monthIdx < 0) {
         throw new TypeError(`Invalid month: ${value}`);
       }
       return monthIdx + 1;
-    }, "parseMonthByShortName");
+    };
     DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    validateDayOfMonth = /* @__PURE__ */ __name((year, month, day) => {
+    validateDayOfMonth = (year, month, day) => {
       let maxDays = DAYS_IN_MONTH[month];
       if (month === 1 && isLeapYear(year)) {
         maxDays = 29;
@@ -745,24 +728,24 @@ var init_date_utils = __esm({
       if (day > maxDays) {
         throw new TypeError(`Invalid day for ${MONTHS[month]} in ${year}: ${day}`);
       }
-    }, "validateDayOfMonth");
-    isLeapYear = /* @__PURE__ */ __name((year) => {
+    };
+    isLeapYear = (year) => {
       return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-    }, "isLeapYear");
-    parseDateValue = /* @__PURE__ */ __name((value, type, lower, upper) => {
+    };
+    parseDateValue = (value, type, lower, upper) => {
       const dateVal = strictParseByte(stripLeadingZeroes(value));
       if (dateVal < lower || dateVal > upper) {
         throw new TypeError(`${type} must be between ${lower} and ${upper}, inclusive`);
       }
       return dateVal;
-    }, "parseDateValue");
-    parseMilliseconds = /* @__PURE__ */ __name((value) => {
+    };
+    parseMilliseconds = (value) => {
       if (value === null || value === void 0) {
         return 0;
       }
       return strictParseFloat32("0." + value) * 1e3;
-    }, "parseMilliseconds");
-    parseOffsetToMilliseconds = /* @__PURE__ */ __name((value) => {
+    };
+    parseOffsetToMilliseconds = (value) => {
       const directionStr = value[0];
       let direction = 1;
       if (directionStr == "+") {
@@ -775,8 +758,8 @@ var init_date_utils = __esm({
       const hour = Number(value.substring(1, 3));
       const minute = Number(value.substring(4, 6));
       return direction * (hour * 60 + minute) * 60 * 1e3;
-    }, "parseOffsetToMilliseconds");
-    stripLeadingZeroes = /* @__PURE__ */ __name((value) => {
+    };
+    stripLeadingZeroes = (value) => {
       let idx = 0;
       while (idx < value.length - 1 && value.charAt(idx) === "0") {
         idx++;
@@ -785,7 +768,7 @@ var init_date_utils = __esm({
         return value;
       }
       return value.slice(idx);
-    }, "stripLeadingZeroes");
+    };
   }
 });
 
@@ -825,8 +808,6 @@ var init_hex_encoding = __esm({
       SHORT_TO_HEX[i2] = encodedByte;
       HEX_TO_SHORT[encodedByte] = i2;
     }
-    __name(fromHex, "fromHex");
-    __name(toHex, "toHex");
   }
 });
 
@@ -835,7 +816,7 @@ var TEXT_ENCODER, calculateBodyLength;
 var init_calculateBodyLength_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-body-length/calculateBodyLength.browser.js"() {
     TEXT_ENCODER = typeof TextEncoder == "function" ? new TextEncoder() : null;
-    calculateBodyLength = /* @__PURE__ */ __name((body) => {
+    calculateBodyLength = (body) => {
       if (typeof body === "string") {
         if (TEXT_ENCODER) {
           return TEXT_ENCODER.encode(body).byteLength;
@@ -859,7 +840,7 @@ var init_calculateBodyLength_browser = __esm({
         return body.size;
       }
       throw new Error(`Body Length computation failed for ${body}`);
-    }, "calculateBodyLength");
+    };
   }
 });
 
@@ -868,7 +849,7 @@ var toUint8Array;
 var init_toUint8Array_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-utf8/toUint8Array.browser.js"() {
     init_fromUtf8_browser();
-    toUint8Array = /* @__PURE__ */ __name((data) => {
+    toUint8Array = (data) => {
       if (data instanceof Uint8Array) {
         return data;
       }
@@ -879,7 +860,7 @@ var init_toUint8Array_browser = __esm({
         return new Uint8Array(data.buffer, data.byteOffset, data.byteLength / Uint8Array.BYTES_PER_ELEMENT);
       }
       return new Uint8Array(data);
-    }, "toUint8Array");
+    };
   }
 });
 
@@ -901,7 +882,6 @@ function concatBytes(arrays, length) {
 }
 var init_concatBytes = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/concatBytes.js"() {
-    __name(concatBytes, "concatBytes");
   }
 });
 
@@ -909,7 +889,7 @@ var init_concatBytes = __esm({
 var isArrayBuffer;
 var init_is_array_buffer = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/is-array-buffer/is-array-buffer.js"() {
-    isArrayBuffer = /* @__PURE__ */ __name((arg) => typeof ArrayBuffer === "function" && arg instanceof ArrayBuffer || Object.prototype.toString.call(arg) === "[object ArrayBuffer]", "isArrayBuffer");
+    isArrayBuffer = (arg) => typeof ArrayBuffer === "function" && arg instanceof ArrayBuffer || Object.prototype.toString.call(arg) === "[object ArrayBuffer]";
   }
 });
 
@@ -918,7 +898,7 @@ var deserializerMiddleware, findHeader;
 var init_deserializerMiddleware = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/middleware-serde/deserializerMiddleware.js"() {
     init_transport();
-    deserializerMiddleware = /* @__PURE__ */ __name((options, deserializer) => (next, context) => async (args) => {
+    deserializerMiddleware = (options, deserializer) => (next, context) => async (args) => {
       const { response } = await next(args);
       try {
         const parsed = await deserializer(response, options);
@@ -965,12 +945,12 @@ var init_deserializerMiddleware = __esm({
         }
         throw error;
       }
-    }, "deserializerMiddleware");
-    findHeader = /* @__PURE__ */ __name((pattern, headers) => {
+    };
+    findHeader = (pattern, headers) => {
       return (headers.find(([k2]) => {
         return k2.match(pattern);
       }) || [void 0, void 0])[1];
-    }, "findHeader");
+    };
   }
 });
 
@@ -978,7 +958,7 @@ var init_deserializerMiddleware = __esm({
 var getEndpointFromConfig;
 var init_getEndpointFromConfig_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/adaptors/getEndpointFromConfig.browser.js"() {
-    getEndpointFromConfig = /* @__PURE__ */ __name(async (serviceId) => void 0, "getEndpointFromConfig");
+    getEndpointFromConfig = async (serviceId) => void 0;
   }
 });
 
@@ -1011,7 +991,7 @@ function getBucketTraits(bucket) {
 var resolveParamsForS3, MAX_BUCKET_TRAITS, bucketTraits, DOMAIN_PATTERN, IP_ADDRESS_PATTERN, DOTS_PATTERN, isDnsCompatibleBucketName, isArnBucketName;
 var init_s3 = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/service-customizations/s3.js"() {
-    resolveParamsForS3 = /* @__PURE__ */ __name(async (endpointParams) => {
+    resolveParamsForS3 = async (endpointParams) => {
       const bucket = endpointParams?.Bucket || "";
       const traits = getBucketTraits(bucket);
       if (typeof endpointParams.Bucket === "string") {
@@ -1029,15 +1009,14 @@ var init_s3 = __esm({
         endpointParams.DisableMRAP = true;
       }
       return endpointParams;
-    }, "resolveParamsForS3");
+    };
     MAX_BUCKET_TRAITS = 200;
     bucketTraits = /* @__PURE__ */ new Map();
-    __name(getBucketTraits, "getBucketTraits");
     DOMAIN_PATTERN = /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/;
     IP_ADDRESS_PATTERN = /(\d+\.){3}\d+/;
     DOTS_PATTERN = /\.\./;
-    isDnsCompatibleBucketName = /* @__PURE__ */ __name((bucketName) => DOMAIN_PATTERN.test(bucketName) && !IP_ADDRESS_PATTERN.test(bucketName) && !DOTS_PATTERN.test(bucketName), "isDnsCompatibleBucketName");
-    isArnBucketName = /* @__PURE__ */ __name((bucketName) => {
+    isDnsCompatibleBucketName = (bucketName) => DOMAIN_PATTERN.test(bucketName) && !IP_ADDRESS_PATTERN.test(bucketName) && !DOTS_PATTERN.test(bucketName);
+    isArnBucketName = (bucketName) => {
       const [arn, partition2, service, , , bucket] = bucketName.split(":");
       const isArn = arn === "arn" && bucketName.split(":").length >= 6;
       const isValidArn = Boolean(isArn && partition2 && service && bucket);
@@ -1045,7 +1024,7 @@ var init_s3 = __esm({
         throw new Error(`Invalid ARN: ${bucketName} was an invalid ARN.`);
       }
       return isValidArn;
-    }, "isArnBucketName");
+    };
   }
 });
 
@@ -1060,8 +1039,8 @@ var init_service_customizations = __esm({
 var createConfigValueProvider;
 var init_createConfigValueProvider = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/adaptors/createConfigValueProvider.js"() {
-    createConfigValueProvider = /* @__PURE__ */ __name((configKey, canonicalEndpointParamKey, config, isClientContextParam = false) => {
-      const configProvider = /* @__PURE__ */ __name(async () => {
+    createConfigValueProvider = (configKey, canonicalEndpointParamKey, config, isClientContextParam = false) => {
+      const configProvider = async () => {
         let configValue;
         if (isClientContextParam) {
           const clientContextParams = config.clientContextParams;
@@ -1074,7 +1053,7 @@ var init_createConfigValueProvider = __esm({
           return configValue();
         }
         return configValue;
-      }, "configProvider");
+      };
       if (configKey === "credentialScope" || canonicalEndpointParamKey === "CredentialScope") {
         return async () => {
           const credentials = typeof config.credentials === "function" ? await config.credentials() : config.credentials;
@@ -1108,7 +1087,7 @@ var init_createConfigValueProvider = __esm({
         };
       }
       return configProvider;
-    }, "createConfigValueProvider");
+    };
   }
 });
 
@@ -1252,8 +1231,7 @@ var init_getEndpointFromInstructions = __esm({
     init_service_customizations();
     init_createConfigValueProvider();
     init_toEndpointV12();
-    __name(bindGetEndpointFromInstructions, "bindGetEndpointFromInstructions");
-    resolveParams = /* @__PURE__ */ __name(async (commandInput, instructionsSupplier, clientConfig, context) => {
+    resolveParams = async (commandInput, instructionsSupplier, clientConfig, context) => {
       const instructions = instructionsSupplier?.getEndpointParameterInstructions?.() || {};
       const commandName = clientConfig.cacheEndpoints === true ? context?.commandName : void 0;
       let endpointParams;
@@ -1289,16 +1267,13 @@ var init_getEndpointFromInstructions = __esm({
         await resolveParamsForS3(endpointParams);
       }
       return endpointParams;
-    }, "resolveParams");
+    };
     operationStores = /* @__PURE__ */ new WeakMap();
     configuredEndpointConfigs = /* @__PURE__ */ new WeakMap();
     derivedConfigs = /* @__PURE__ */ new WeakSet();
     customEndpointHeaders = /* @__PURE__ */ new WeakMap();
     REFRESHED_PARAMS = /* @__PURE__ */ new Set(["Region", "AccountId", "CredentialScope"]);
     REFRESHED_CONFIG_KEYS = /* @__PURE__ */ new Set(["region", "accountId", "credentialScope"]);
-    __name(resolveAll, "resolveAll");
-    __name(readConfigValue, "readConfigValue");
-    __name(getCustomEndpointHeaders, "getCustomEndpointHeaders");
   }
 });
 
@@ -1351,8 +1326,6 @@ var init_endpointMiddleware = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/endpointMiddleware.js"() {
     init_transport();
     init_getEndpointFromInstructions();
-    __name(setFeature, "setFeature");
-    __name(bindEndpointMiddleware, "bindEndpointMiddleware");
   }
 });
 
@@ -1360,12 +1333,12 @@ var init_endpointMiddleware = __esm({
 function bindGetEndpointPlugin(getEndpointFromConfig2) {
   const endpointMiddleware2 = bindEndpointMiddleware(getEndpointFromConfig2);
   return (config, instructions) => ({
-    applyToStack: /* @__PURE__ */ __name((clientStack) => {
+    applyToStack: (clientStack) => {
       clientStack.addRelativeTo(endpointMiddleware2({
         config,
         instructions
       }), endpointMiddlewareOptions);
-    }, "applyToStack")
+    }
   });
 }
 var serializerMiddlewareOption, endpointMiddlewareOptions;
@@ -1386,7 +1359,6 @@ var init_getEndpointPlugin = __esm({
       relation: "before",
       toMiddleware: serializerMiddlewareOption.name
     };
-    __name(bindGetEndpointPlugin, "bindGetEndpointPlugin");
   }
 });
 
@@ -1420,7 +1392,6 @@ var init_resolveEndpointConfig = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/resolveEndpointConfig.js"() {
     init_transport();
     init_toEndpointV12();
-    __name(bindResolveEndpointConfig, "bindResolveEndpointConfig");
   }
 });
 
@@ -1430,9 +1401,6 @@ var init_EndpointCache = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/cache/EndpointCache.js"() {
     init_endpointKeyHint();
     EndpointCache = class {
-      static {
-        __name(this, "EndpointCache");
-      }
       capacity;
       data = /* @__PURE__ */ new Map();
       parameters = [];
@@ -1552,9 +1520,6 @@ var EndpointError;
 var init_EndpointError = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/types/EndpointError.js"() {
     EndpointError = class extends Error {
-      static {
-        __name(this, "EndpointError");
-      }
       constructor(message) {
         super(message);
         this.name = "EndpointError";
@@ -1593,7 +1558,6 @@ function toDebugString(input) {
 }
 var init_toDebugString = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/debug/toDebugString.js"() {
-    __name(toDebugString, "toDebugString");
   }
 });
 
@@ -1617,7 +1581,7 @@ var init_customEndpointFunctions = __esm({
 var booleanEquals;
 var init_booleanEquals = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/booleanEquals.js"() {
-    booleanEquals = /* @__PURE__ */ __name((value1, value2) => value1 === value2, "booleanEquals");
+    booleanEquals = (value1, value2) => value1 === value2;
   }
 });
 
@@ -1632,7 +1596,6 @@ function coalesce(...args) {
 }
 var init_coalesce = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/coalesce.js"() {
-    __name(coalesce, "coalesce");
   }
 });
 
@@ -1641,7 +1604,7 @@ var getAttrPathList;
 var init_getAttrPathList = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/getAttrPathList.js"() {
     init_types();
-    getAttrPathList = /* @__PURE__ */ __name((path) => {
+    getAttrPathList = (path) => {
       const parts = path.split(".");
       const pathList = [];
       for (const part of parts) {
@@ -1663,7 +1626,7 @@ var init_getAttrPathList = __esm({
         }
       }
       return pathList;
-    }, "getAttrPathList");
+    };
   }
 });
 
@@ -1673,7 +1636,7 @@ var init_getAttr = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/getAttr.js"() {
     init_types();
     init_getAttrPathList();
-    getAttr = /* @__PURE__ */ __name((value, path) => getAttrPathList(path).reduce((acc, index) => {
+    getAttr = (value, path) => getAttrPathList(path).reduce((acc, index) => {
       if (typeof acc !== "object") {
         throw new EndpointError(`Index '${index}' in '${path}' not found in '${JSON.stringify(value)}'`);
       } else if (Array.isArray(acc)) {
@@ -1681,7 +1644,7 @@ var init_getAttr = __esm({
         return acc[i2 < 0 ? acc.length + i2 : i2];
       }
       return acc[index];
-    }, value), "getAttr");
+    }, value);
   }
 });
 
@@ -1689,7 +1652,7 @@ var init_getAttr = __esm({
 var isSet;
 var init_isSet = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/isSet.js"() {
-    isSet = /* @__PURE__ */ __name((value) => value != null, "isSet");
+    isSet = (value) => value != null;
   }
 });
 
@@ -1699,7 +1662,6 @@ function ite(condition, trueValue, falseValue) {
 }
 var init_ite = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/ite.js"() {
-    __name(ite, "ite");
   }
 });
 
@@ -1707,7 +1669,7 @@ var init_ite = __esm({
 var not;
 var init_not = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/not.js"() {
-    not = /* @__PURE__ */ __name((value) => !value, "not");
+    not = (value) => !value;
   }
 });
 
@@ -1716,7 +1678,7 @@ var IP_V4_REGEX, isIpAddress;
 var init_isIpAddress = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/isIpAddress.js"() {
     IP_V4_REGEX = new RegExp(`^(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]\\d|\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]\\d|\\d)){3}$`);
-    isIpAddress = /* @__PURE__ */ __name((value) => IP_V4_REGEX.test(value) || value.startsWith("[") && value.endsWith("]"), "isIpAddress");
+    isIpAddress = (value) => IP_V4_REGEX.test(value) || value.startsWith("[") && value.endsWith("]");
   }
 });
 
@@ -1730,7 +1692,7 @@ var init_parseURL = __esm({
       [EndpointURLScheme.HTTP]: 80,
       [EndpointURLScheme.HTTPS]: 443
     };
-    parseURL = /* @__PURE__ */ __name((value) => {
+    parseURL = (value) => {
       const whatwgURL = (() => {
         try {
           if (value instanceof URL) {
@@ -1770,7 +1732,7 @@ var init_parseURL = __esm({
         normalizedPath: pathname.endsWith("/") ? pathname : `${pathname}/`,
         isIp
       };
-    }, "parseURL");
+    };
   }
 });
 
@@ -1790,7 +1752,6 @@ function split(value, delimiter, limit) {
 }
 var init_split = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/split.js"() {
-    __name(split, "split");
   }
 });
 
@@ -1798,7 +1759,7 @@ var init_split = __esm({
 var stringEquals;
 var init_stringEquals = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/stringEquals.js"() {
-    stringEquals = /* @__PURE__ */ __name((value1, value2) => value1 === value2, "stringEquals");
+    stringEquals = (value1, value2) => value1 === value2;
   }
 });
 
@@ -1806,7 +1767,7 @@ var init_stringEquals = __esm({
 var substring;
 var init_substring = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/substring.js"() {
-    substring = /* @__PURE__ */ __name((input, start, stop, reverse) => {
+    substring = (input, start, stop, reverse) => {
       if (input == null || start >= stop || input.length < stop || /[^\u0000-\u007f]/.test(input)) {
         return null;
       }
@@ -1814,7 +1775,7 @@ var init_substring = __esm({
         return input.substring(start, stop);
       }
       return input.substring(input.length - stop, input.length - start);
-    }, "substring");
+    };
   }
 });
 
@@ -1822,7 +1783,7 @@ var init_substring = __esm({
 var uriEncode;
 var init_uriEncode = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/lib/uriEncode.js"() {
-    uriEncode = /* @__PURE__ */ __name((value) => encodeURIComponent(value).replace(/[!*'()]/g, (c2) => `%${c2.charCodeAt(0).toString(16).toUpperCase()}`), "uriEncode");
+    uriEncode = (value) => encodeURIComponent(value).replace(/[!*'()]/g, (c2) => `%${c2.charCodeAt(0).toString(16).toUpperCase()}`);
   }
 });
 
@@ -1871,7 +1832,7 @@ var evaluateTemplate;
 var init_evaluateTemplate = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/evaluateTemplate.js"() {
     init_lib();
-    evaluateTemplate = /* @__PURE__ */ __name((template, options) => {
+    evaluateTemplate = (template, options) => {
       const evaluatedTemplateArr = [];
       const { referenceRecord, endpointParams } = options;
       let currentIndex = 0;
@@ -1901,7 +1862,7 @@ var init_evaluateTemplate = __esm({
         currentIndex = closingBraceIndex + 1;
       }
       return evaluatedTemplateArr.join("");
-    }, "evaluateTemplate");
+    };
   }
 });
 
@@ -1909,9 +1870,9 @@ var init_evaluateTemplate = __esm({
 var getReferenceValue;
 var init_getReferenceValue = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/getReferenceValue.js"() {
-    getReferenceValue = /* @__PURE__ */ __name(({ ref }, options) => {
+    getReferenceValue = ({ ref }, options) => {
       return options.referenceRecord[ref] ?? options.endpointParams[ref];
-    }, "getReferenceValue");
+    };
   }
 });
 
@@ -1924,7 +1885,7 @@ var init_evaluateExpression = __esm({
     init_endpointFunctions();
     init_evaluateTemplate();
     init_getReferenceValue();
-    evaluateExpression = /* @__PURE__ */ __name((obj, keyName, options) => {
+    evaluateExpression = (obj, keyName, options) => {
       if (typeof obj === "string") {
         return evaluateTemplate(obj, options);
       } else if (obj["fn"]) {
@@ -1933,8 +1894,8 @@ var init_evaluateExpression = __esm({
         return getReferenceValue(obj, options);
       }
       throw new EndpointError(`'${keyName}': ${String(obj)} is not a string, function or reference.`);
-    }, "evaluateExpression");
-    callFunction = /* @__PURE__ */ __name(({ fn, argv }, options) => {
+    };
+    callFunction = ({ fn, argv }, options) => {
       const evaluatedArgs = Array(argv.length);
       for (let i2 = 0; i2 < evaluatedArgs.length; ++i2) {
         const arg = argv[i2];
@@ -1957,7 +1918,7 @@ var init_evaluateExpression = __esm({
         return callable(...evaluatedArgs);
       }
       throw new Error(`function ${fn} not loaded in endpointFunctions.`);
-    }, "callFunction");
+    };
     group = {
       evaluateExpression,
       callFunction
@@ -1979,7 +1940,7 @@ var init_evaluateCondition = __esm({
     init_debug();
     init_types();
     init_callFunction();
-    evaluateCondition = /* @__PURE__ */ __name((condition, options) => {
+    evaluateCondition = (condition, options) => {
       const { assign } = condition;
       if (assign && assign in options.referenceRecord) {
         throw new EndpointError(`'${assign}' is already defined in Reference Record.`);
@@ -1991,7 +1952,7 @@ var init_evaluateCondition = __esm({
         return { result, toAssign: { name: assign, value } };
       }
       return { result };
-    }, "evaluateCondition");
+    };
   }
 });
 
@@ -2001,7 +1962,7 @@ var init_getEndpointHeaders = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/getEndpointHeaders.js"() {
     init_types();
     init_evaluateExpression();
-    getEndpointHeaders = /* @__PURE__ */ __name((headers, options) => Object.entries(headers ?? {}).reduce((acc, [headerKey, headerVal]) => {
+    getEndpointHeaders = (headers, options) => Object.entries(headers ?? {}).reduce((acc, [headerKey, headerVal]) => {
       acc[headerKey] = headerVal.map((headerValEntry) => {
         const processedExpr = evaluateExpression(headerValEntry, "Header value entry", options);
         if (typeof processedExpr !== "string") {
@@ -2010,7 +1971,7 @@ var init_getEndpointHeaders = __esm({
         return processedExpr;
       });
       return acc;
-    }, {}), "getEndpointHeaders");
+    }, {});
   }
 });
 
@@ -2020,11 +1981,11 @@ var init_getEndpointProperties = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/getEndpointProperties.js"() {
     init_types();
     init_evaluateTemplate();
-    getEndpointProperties = /* @__PURE__ */ __name((properties, options) => Object.entries(properties).reduce((acc, [propertyKey, propertyVal]) => {
+    getEndpointProperties = (properties, options) => Object.entries(properties).reduce((acc, [propertyKey, propertyVal]) => {
       acc[propertyKey] = group2.getEndpointProperty(propertyVal, options);
       return acc;
-    }, {}), "getEndpointProperties");
-    getEndpointProperty = /* @__PURE__ */ __name((property, options) => {
+    }, {});
+    getEndpointProperty = (property, options) => {
       if (Array.isArray(property)) {
         return property.map((propertyEntry) => getEndpointProperty(propertyEntry, options));
       }
@@ -2041,7 +2002,7 @@ var init_getEndpointProperties = __esm({
         default:
           throw new EndpointError(`Unexpected endpoint property type: ${typeof property}`);
       }
-    }, "getEndpointProperty");
+    };
     group2 = {
       getEndpointProperty,
       getEndpointProperties
@@ -2055,7 +2016,7 @@ var init_getEndpointUrl = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/getEndpointUrl.js"() {
     init_types();
     init_evaluateExpression();
-    getEndpointUrl = /* @__PURE__ */ __name((endpointUrl, options) => {
+    getEndpointUrl = (endpointUrl, options) => {
       const expression = evaluateExpression(endpointUrl, "Endpoint URL", options);
       if (typeof expression === "string") {
         try {
@@ -2066,7 +2027,7 @@ var init_getEndpointUrl = __esm({
         }
       }
       throw new EndpointError(`Endpoint URL must be a string, got ${typeof expression}`);
-    }, "getEndpointUrl");
+    };
   }
 });
 
@@ -2076,7 +2037,7 @@ var init_evaluateConditions = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/utils/evaluateConditions.js"() {
     init_debug();
     init_evaluateCondition();
-    evaluateConditions = /* @__PURE__ */ __name((conditions = [], options) => {
+    evaluateConditions = (conditions = [], options) => {
       const conditionsReferenceRecord = {};
       const conditionOptions = {
         ...options,
@@ -2099,7 +2060,7 @@ var init_evaluateConditions = __esm({
         return { result: true, referenceRecord: conditionsReferenceRecord };
       }
       return { result: true };
-    }, "evaluateConditions");
+    };
   }
 });
 
@@ -2112,7 +2073,7 @@ var init_evaluateEndpointRule = __esm({
     init_getEndpointHeaders();
     init_getEndpointProperties();
     init_getEndpointUrl();
-    evaluateEndpointRule = /* @__PURE__ */ __name((endpointRule, options) => {
+    evaluateEndpointRule = (endpointRule, options) => {
       const { conditions, endpoint } = endpointRule;
       const { result, referenceRecord } = evaluateConditions(conditions, options);
       if (!result) {
@@ -2132,7 +2093,7 @@ var init_evaluateEndpointRule = __esm({
         endpointToReturn.properties = getEndpointProperties(properties, endpointRuleOptions);
       }
       return endpointToReturn;
-    }, "evaluateEndpointRule");
+    };
   }
 });
 
@@ -2143,7 +2104,7 @@ var init_evaluateErrorRule = __esm({
     init_types();
     init_evaluateConditions();
     init_evaluateExpression();
-    evaluateErrorRule = /* @__PURE__ */ __name((errorRule, options) => {
+    evaluateErrorRule = (errorRule, options) => {
       const { conditions, error } = errorRule;
       const { result, referenceRecord } = evaluateConditions(conditions, options);
       if (!result) {
@@ -2154,7 +2115,7 @@ var init_evaluateErrorRule = __esm({
         referenceRecord: { ...options.referenceRecord, ...referenceRecord }
       } : options;
       throw new EndpointError(evaluateExpression(error, "Error", errorRuleOptions));
-    }, "evaluateErrorRule");
+    };
   }
 });
 
@@ -2166,7 +2127,7 @@ var init_evaluateRules = __esm({
     init_evaluateConditions();
     init_evaluateEndpointRule();
     init_evaluateErrorRule();
-    evaluateRules = /* @__PURE__ */ __name((rules, options) => {
+    evaluateRules = (rules, options) => {
       for (const rule of rules) {
         if (rule.type === "endpoint") {
           const endpointOrUndefined = evaluateEndpointRule(rule, options);
@@ -2185,8 +2146,8 @@ var init_evaluateRules = __esm({
         }
       }
       throw new EndpointError(`Rules evaluation failed`);
-    }, "evaluateRules");
-    evaluateTreeRule = /* @__PURE__ */ __name((treeRule, options) => {
+    };
+    evaluateTreeRule = (treeRule, options) => {
       const { conditions, rules } = treeRule;
       const { result, referenceRecord } = evaluateConditions(conditions, options);
       if (!result) {
@@ -2194,7 +2155,7 @@ var init_evaluateRules = __esm({
       }
       const treeRuleOptions = referenceRecord ? { ...options, referenceRecord: { ...options.referenceRecord, ...referenceRecord } } : options;
       return group3.evaluateRules(rules, treeRuleOptions);
-    }, "evaluateTreeRule");
+    };
     group3 = {
       evaluateRules,
       evaluateTreeRule
@@ -2217,7 +2178,7 @@ var init_resolveEndpoint = __esm({
     init_debug();
     init_types();
     init_utils();
-    resolveEndpoint = /* @__PURE__ */ __name((ruleSetObject, options) => {
+    resolveEndpoint = (ruleSetObject, options) => {
       const { endpointParams, logger: logger4 } = options;
       const { parameters, rules } = ruleSetObject;
       options.logger?.debug?.(`${debugId} Initial EndpointParams: ${toDebugString(endpointParams)}`);
@@ -2238,7 +2199,7 @@ var init_resolveEndpoint = __esm({
       const endpoint = evaluateRules(rules, { endpointParams, logger: logger4, referenceRecord: {} });
       options.logger?.debug?.(`${debugId} Resolved endpoint: ${toDebugString(endpoint)}`);
       return endpoint;
-    }, "resolveEndpoint");
+    };
   }
 });
 
@@ -2270,7 +2231,7 @@ var serializerMiddleware;
 var init_serializerMiddleware = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/middleware-serde/serializerMiddleware.js"() {
     init_index_browser();
-    serializerMiddleware = /* @__PURE__ */ __name((options, serializer) => (next, context) => async (args) => {
+    serializerMiddleware = (options, serializer) => (next, context) => async (args) => {
       const endpointConfig = options;
       const endpoint = context.endpointV2 ? async () => toEndpointV1(context.endpointV2) : endpointConfig.endpoint;
       if (!endpoint) {
@@ -2281,17 +2242,17 @@ var init_serializerMiddleware = __esm({
         ...args,
         request
       });
-    }, "serializerMiddleware");
+    };
   }
 });
 
 // ../../node_modules/@smithy/core/dist-es/submodules/serde/middleware-serde/serdePlugin.js
 function getSerdePlugin(config, serializer, deserializer) {
   return {
-    applyToStack: /* @__PURE__ */ __name((commandStack) => {
+    applyToStack: (commandStack) => {
       commandStack.add(deserializerMiddleware(config, deserializer), deserializerMiddlewareOption);
       commandStack.add(serializerMiddleware(config, serializer), serializerMiddlewareOption2);
-    }, "applyToStack")
+    }
   };
 }
 var deserializerMiddlewareOption, serializerMiddlewareOption2;
@@ -2311,7 +2272,6 @@ var init_serdePlugin = __esm({
       tags: ["SERIALIZER"],
       override: true
     };
-    __name(getSerdePlugin, "getSerdePlugin");
   }
 });
 
@@ -2322,9 +2282,6 @@ var init_ChecksumStream_browser = __esm({
     ReadableStreamRef = typeof ReadableStream === "function" ? ReadableStream : function() {
     };
     ChecksumStream = class extends ReadableStreamRef {
-      static {
-        __name(this, "ChecksumStream");
-      }
     };
   }
 });
@@ -2333,10 +2290,10 @@ var init_ChecksumStream_browser = __esm({
 var isReadableStream, isBlob;
 var init_stream_type_check = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/stream-type-check.js"() {
-    isReadableStream = /* @__PURE__ */ __name((stream) => typeof ReadableStream === "function" && (stream?.constructor?.name === ReadableStream.name || stream instanceof ReadableStream), "isReadableStream");
-    isBlob = /* @__PURE__ */ __name((blob) => {
+    isReadableStream = (stream) => typeof ReadableStream === "function" && (stream?.constructor?.name === ReadableStream.name || stream instanceof ReadableStream);
+    isBlob = (blob) => {
       return typeof Blob === "function" && (blob?.constructor?.name === Blob.name || blob instanceof Blob);
-    }, "isBlob");
+    };
   }
 });
 
@@ -2347,7 +2304,7 @@ var init_createChecksumStream_browser = __esm({
     init_toBase64_browser();
     init_stream_type_check();
     init_ChecksumStream_browser();
-    createChecksumStream = /* @__PURE__ */ __name(({ expectedChecksum, checksum, source, checksumSourceLocation, base64Encoder }) => {
+    createChecksumStream = ({ expectedChecksum, checksum, source, checksumSourceLocation, base64Encoder }) => {
       if (!isReadableStream(source)) {
         throw new Error(`@smithy/util-stream: unsupported source type ${source?.constructor?.name ?? source} in ChecksumStream.`);
       }
@@ -2377,7 +2334,7 @@ var init_createChecksumStream_browser = __esm({
       const readable = transform.readable;
       Object.setPrototypeOf(readable, ChecksumStream.prototype);
       return readable;
-    }, "createChecksumStream");
+    };
   }
 });
 
@@ -2385,7 +2342,7 @@ var init_createChecksumStream_browser = __esm({
 var toBytes, getAwsChunkedEncodingStream;
 var init_getAwsChunkedEncodingStream_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/getAwsChunkedEncodingStream.browser.js"() {
-    toBytes = /* @__PURE__ */ __name((chunk, encoder3) => {
+    toBytes = (chunk, encoder3) => {
       if (chunk instanceof Uint8Array) {
         return chunk;
       }
@@ -2393,8 +2350,8 @@ var init_getAwsChunkedEncodingStream_browser = __esm({
         return encoder3.encode(chunk);
       }
       throw new TypeError(`aws-chunked encoding: unsupported stream chunk type ${chunk?.constructor?.name ?? typeof chunk}`);
-    }, "toBytes");
-    getAwsChunkedEncodingStream = /* @__PURE__ */ __name((readableStream, options) => {
+    };
+    getAwsChunkedEncodingStream = (readableStream, options) => {
       const { base64Encoder, bodyLengthChecker, checksumAlgorithmFn, checksumLocationName, streamHasher } = options;
       const checksumRequired = base64Encoder !== void 0 && bodyLengthChecker !== void 0 && checksumAlgorithmFn !== void 0 && checksumLocationName !== void 0 && streamHasher !== void 0;
       const hash = checksumRequired ? new checksumAlgorithmFn() : void 0;
@@ -2432,7 +2389,7 @@ var init_getAwsChunkedEncodingStream_browser = __esm({
           await reader.cancel(reason);
         }
       });
-    }, "getAwsChunkedEncodingStream");
+    };
   }
 });
 
@@ -2469,7 +2426,6 @@ async function headStream(stream, bytes) {
 }
 var init_headStream_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/headStream.browser.js"() {
-    __name(headStream, "headStream");
   }
 });
 
@@ -2498,14 +2454,12 @@ var init_stream_collector_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/stream-collector.browser.js"() {
     init_concatBytes();
     init_stream_type_check();
-    streamCollector = /* @__PURE__ */ __name(async (stream) => {
+    streamCollector = async (stream) => {
       if (isBlob(stream)) {
         return collectBlob(stream);
       }
       return collectReadableStream(stream);
-    }, "streamCollector");
-    __name(collectBlob, "collectBlob");
-    __name(collectReadableStream, "collectReadableStream");
+    };
   }
 });
 
@@ -2519,28 +2473,28 @@ var init_sdk_stream_mixin_browser = __esm({
     init_stream_collector_browser();
     init_stream_type_check();
     ERR_MSG_STREAM_HAS_BEEN_TRANSFORMED = "The stream has already been transformed.";
-    sdkStreamMixin = /* @__PURE__ */ __name((stream) => {
+    sdkStreamMixin = (stream) => {
       if (!isBlobInstance(stream) && !isReadableStream(stream)) {
         const name = stream?.__proto__?.constructor?.name || stream;
         throw new Error(`Unexpected stream implementation, expect Blob or ReadableStream, got ${name}`);
       }
       let transformed = false;
-      const transformToByteArray = /* @__PURE__ */ __name(async () => {
+      const transformToByteArray = async () => {
         if (transformed) {
           throw new Error(ERR_MSG_STREAM_HAS_BEEN_TRANSFORMED);
         }
         transformed = true;
         return await streamCollector(stream);
-      }, "transformToByteArray");
-      const blobToWebStream = /* @__PURE__ */ __name((blob) => {
+      };
+      const blobToWebStream = (blob) => {
         if (typeof blob.stream !== "function") {
           throw new Error("Cannot transform payload Blob to web stream. Please make sure the Blob.stream() is polyfilled.\nIf you are using React Native, this API is not yet supported, see: https://react-native.canny.io/feature-requests/p/fetch-streaming-body");
         }
         return blob.stream();
-      }, "blobToWebStream");
+      };
       return Object.assign(stream, {
         transformToByteArray,
-        transformToString: /* @__PURE__ */ __name(async (encoding) => {
+        transformToString: async (encoding) => {
           const buf = await transformToByteArray();
           if (encoding === "base64") {
             return toBase64(buf);
@@ -2553,8 +2507,8 @@ var init_sdk_stream_mixin_browser = __esm({
           } else {
             throw new Error("TextDecoder is not available, please make sure polyfill is provided.");
           }
-        }, "transformToString"),
-        transformToWebStream: /* @__PURE__ */ __name(() => {
+        },
+        transformToWebStream: () => {
           if (transformed) {
             throw new Error(ERR_MSG_STREAM_HAS_BEEN_TRANSFORMED);
           }
@@ -2566,10 +2520,10 @@ var init_sdk_stream_mixin_browser = __esm({
           } else {
             throw new Error(`Cannot transform payload to web stream, got ${stream}`);
           }
-        }, "transformToWebStream")
+        }
       });
-    }, "sdkStreamMixin");
-    isBlobInstance = /* @__PURE__ */ __name((stream) => typeof Blob === "function" && stream instanceof Blob, "isBlobInstance");
+    };
+    isBlobInstance = (stream) => typeof Blob === "function" && stream instanceof Blob;
   }
 });
 
@@ -2583,7 +2537,6 @@ async function splitStream(stream) {
 }
 var init_splitStream_browser = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/util-stream/splitStream.browser.js"() {
-    __name(splitStream, "splitStream");
   }
 });
 
@@ -2593,7 +2546,6 @@ function writeKey(obj) {
 }
 var init_writeKey = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/serde/writeKey.js"() {
-    __name(writeKey, "writeKey");
   }
 });
 
@@ -2623,11 +2575,8 @@ var init_index_browser2 = __esm({
     init_transport();
     init_writeKey();
     Uint8ArrayBlobAdapter = class extends bindUint8ArrayBlobAdapter(toUtf8, fromUtf8, toBase64, fromBase64) {
-      static {
-        __name(this, "Uint8ArrayBlobAdapter");
-      }
     };
-    _getRandomValues = /* @__PURE__ */ __name((array) => crypto.getRandomValues(array), "_getRandomValues");
+    _getRandomValues = (array) => crypto.getRandomValues(array);
     v4 = bindV4(_getRandomValues);
   }
 });
@@ -2636,12 +2585,12 @@ var init_index_browser2 = __esm({
 var deref;
 var init_deref = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/schema/deref.js"() {
-    deref = /* @__PURE__ */ __name((schemaRef) => {
+    deref = (schemaRef) => {
       if (typeof schemaRef === "function") {
         return schemaRef();
       }
       return schemaRef;
-    }, "deref");
+    };
   }
 });
 
@@ -2675,7 +2624,6 @@ var traitsCache;
 var init_translateTraits = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/schema/schemas/translateTraits.js"() {
     traitsCache = [];
-    __name(translateTraits, "translateTraits");
   }
 });
 
@@ -2703,9 +2651,6 @@ var init_NormalizedSchema = __esm({
     simpleSchemaCacheN = [];
     simpleSchemaCacheS = {};
     NormalizedSchema = class _NormalizedSchema {
-      static {
-        __name(this, "NormalizedSchema");
-      }
       ref;
       memberName;
       static symbol = /* @__PURE__ */ Symbol.for("@smithy/nor");
@@ -2976,9 +2921,8 @@ var init_NormalizedSchema = __esm({
         struct[anno.it] = it;
       }
     };
-    __name(member, "member");
-    isMemberSchema = /* @__PURE__ */ __name((sc) => Array.isArray(sc) && sc.length === 2, "isMemberSchema");
-    isStaticSchema = /* @__PURE__ */ __name((sc) => Array.isArray(sc) && sc.length >= 5, "isStaticSchema");
+    isMemberSchema = (sc) => Array.isArray(sc) && sc.length === 2;
+    isStaticSchema = (sc) => Array.isArray(sc) && sc.length >= 5;
   }
 });
 
@@ -3001,7 +2945,6 @@ async function blobReader(blob, onChunk, chunkSize = 1024 * 1024) {
 }
 var init_chunked_blob_reader = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/checksum/chunked-blob-reader/chunked-blob-reader.js"() {
-    __name(blobReader, "blobReader");
   }
 });
 
@@ -3010,13 +2953,13 @@ var blobHasher;
 var init_blobHasher = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/checksum/hash-blob-browser/blobHasher.js"() {
     init_chunked_blob_reader();
-    blobHasher = /* @__PURE__ */ __name(async function blobHasher2(hashCtor, blob) {
+    blobHasher = async function blobHasher2(hashCtor, blob) {
       const hash = new hashCtor();
       await blobReader(blob, (chunk) => {
         hash.update(chunk);
       });
       return hash.digest();
-    }, "blobHasher");
+    };
   }
 });
 
@@ -3057,9 +3000,6 @@ var init_Md5Js = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/checksum/md5/Md5Js.js"() {
     init_index_browser2();
     Md5Js = class {
-      static {
-        __name(this, "Md5Js");
-      }
       digestLength = 16;
       state = Uint32Array.from(INIT);
       writeBuffer = new DataView(new ArrayBuffer(64));
@@ -3116,7 +3056,6 @@ var init_Md5Js = __esm({
     M = 4294967295;
     S = Uint8Array.of(7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21);
     T = Array.from({ length: 64 }, (_, i2) => Math.abs(Math.sin(i2 + 1)) * 2 ** 32 >>> 0);
-    __name(compress2, "compress");
   }
 });
 
@@ -3134,9 +3073,6 @@ var init_Crc32Js = __esm({
     }
     ONES = 4294967295;
     Crc32Js = class {
-      static {
-        __name(this, "Crc32Js");
-      }
       digestLength = 4;
       checksum = ONES;
       update(data) {
@@ -3188,9 +3124,6 @@ var init_Int64 = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-codec/Int64.js"() {
     init_index_browser2();
     Int642 = class _Int64 {
-      static {
-        __name(this, "Int64");
-      }
       bytes;
       constructor(bytes) {
         this.bytes = bytes;
@@ -3226,7 +3159,6 @@ var init_Int64 = __esm({
         return String(this.valueOf());
       }
     };
-    __name(negate2, "negate");
   }
 });
 
@@ -3238,9 +3170,6 @@ var init_HeaderMarshaller = __esm({
     init_index_browser2();
     init_Int64();
     HeaderMarshaller = class {
-      static {
-        __name(this, "HeaderMarshaller");
-      }
       toUtf8;
       fromUtf8;
       constructor(toUtf82, fromUtf85) {
@@ -3327,12 +3256,12 @@ var init_HeaderMarshaller = __esm({
       parse(headers) {
         const out = {};
         let position = 0;
-        const bytes = /* @__PURE__ */ __name((length) => {
+        const bytes = (length) => {
           if (position + length > headers.byteLength) {
             throw new Error("@smithy/core/event-streams - header extends past the end of the header section");
           }
           return new Uint8Array(headers.buffer, headers.byteOffset + position, length);
-        }, "bytes");
+        };
         while (position < headers.byteLength) {
           const nameLength = headers.getUint8(position++);
           const name = this.toUtf8(bytes(nameLength));
@@ -3478,7 +3407,6 @@ var init_splitMessage = __esm({
     PRELUDE_LENGTH = PRELUDE_MEMBER_LENGTH * 2;
     CHECKSUM_LENGTH = 4;
     MINIMUM_MESSAGE_LENGTH = PRELUDE_LENGTH + CHECKSUM_LENGTH * 2;
-    __name(splitMessage, "splitMessage");
   }
 });
 
@@ -3490,9 +3418,6 @@ var init_EventStreamCodec = __esm({
     init_HeaderMarshaller();
     init_splitMessage();
     EventStreamCodec = class {
-      static {
-        __name(this, "EventStreamCodec");
-      }
       headerMarshaller;
       messageBuffer;
       isEndOfStream;
@@ -3564,9 +3489,6 @@ var MessageDecoderStream;
 var init_MessageDecoderStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-codec/MessageDecoderStream.js"() {
     MessageDecoderStream = class {
-      static {
-        __name(this, "MessageDecoderStream");
-      }
       options;
       constructor(options) {
         this.options = options;
@@ -3589,9 +3511,6 @@ var MessageEncoderStream;
 var init_MessageEncoderStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-codec/MessageEncoderStream.js"() {
     MessageEncoderStream = class {
-      static {
-        __name(this, "MessageEncoderStream");
-      }
       options;
       constructor(options) {
         this.options = options;
@@ -3617,9 +3536,6 @@ var SmithyMessageDecoderStream;
 var init_SmithyMessageDecoderStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-codec/SmithyMessageDecoderStream.js"() {
     SmithyMessageDecoderStream = class {
-      static {
-        __name(this, "SmithyMessageDecoderStream");
-      }
       options;
       constructor(options) {
         this.options = options;
@@ -3645,9 +3561,6 @@ var SmithyMessageEncoderStream;
 var init_SmithyMessageEncoderStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-codec/SmithyMessageEncoderStream.js"() {
     SmithyMessageEncoderStream = class {
-      static {
-        __name(this, "SmithyMessageEncoderStream");
-      }
       options;
       constructor(options) {
         this.options = options;
@@ -3671,7 +3584,7 @@ function getChunkedStream(source) {
   let currentMessagePendingLength = 0;
   let currentMessage = null;
   let messageLengthBuffer = null;
-  const allocateMessage = /* @__PURE__ */ __name((size) => {
+  const allocateMessage = (size) => {
     if (typeof size !== "number") {
       throw new Error("Attempted to allocate an event message where size was not a number: " + size);
     }
@@ -3680,8 +3593,8 @@ function getChunkedStream(source) {
     currentMessage = new Uint8Array(size);
     const currentMessageView = new DataView(currentMessage.buffer);
     currentMessageView.setUint32(0, size, false);
-  }, "allocateMessage");
-  const iterator = /* @__PURE__ */ __name(async function* () {
+  };
+  const iterator = async function* () {
     const sourceIterator = source[Symbol.asyncIterator]();
     while (true) {
       const { value, done } = await sourceIterator.next();
@@ -3725,14 +3638,13 @@ function getChunkedStream(source) {
         }
       }
     }
-  }, "iterator");
+  };
   return {
     [Symbol.asyncIterator]: iterator
   };
 }
 var init_getChunkedStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-serde-universal/getChunkedStream.js"() {
-    __name(getChunkedStream, "getChunkedStream");
   }
 });
 
@@ -3770,7 +3682,6 @@ function getMessageUnmarshaller(deserializer, toUtf82) {
 }
 var init_getUnmarshalledStream = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-serde-universal/getUnmarshalledStream.js"() {
-    __name(getMessageUnmarshaller, "getMessageUnmarshaller");
   }
 });
 
@@ -3786,9 +3697,6 @@ var init_EventStreamMarshaller = __esm({
     init_getChunkedStream();
     init_getUnmarshalledStream();
     EventStreamMarshaller = class {
-      static {
-        __name(this, "EventStreamMarshaller");
-      }
       eventStreamCodec;
       utfEncoder;
       constructor({ utf8Encoder, utf8Decoder }) {
@@ -3817,7 +3725,7 @@ var init_EventStreamMarshaller = __esm({
 var readableStreamToIterable, iterableToReadableStream;
 var init_utils2 = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-serde/utils.js"() {
-    readableStreamToIterable = /* @__PURE__ */ __name((readableStream) => ({
+    readableStreamToIterable = (readableStream) => ({
       [Symbol.asyncIterator]: async function* () {
         const reader = readableStream.getReader();
         try {
@@ -3832,8 +3740,8 @@ var init_utils2 = __esm({
           reader.releaseLock();
         }
       }
-    }), "readableStreamToIterable");
-    iterableToReadableStream = /* @__PURE__ */ __name((asyncIterable) => {
+    });
+    iterableToReadableStream = (asyncIterable) => {
       const iterator = asyncIterable[Symbol.asyncIterator]();
       return new ReadableStream({
         async pull(controller) {
@@ -3844,7 +3752,7 @@ var init_utils2 = __esm({
           controller.enqueue(value);
         }
       });
-    }, "iterableToReadableStream");
+    };
   }
 });
 
@@ -3855,9 +3763,6 @@ var init_EventStreamMarshaller_browser = __esm({
     init_EventStreamMarshaller();
     init_utils2();
     EventStreamMarshaller2 = class {
-      static {
-        __name(this, "EventStreamMarshaller");
-      }
       universalMarshaller;
       constructor({ utf8Encoder, utf8Decoder }) {
         this.universalMarshaller = new EventStreamMarshaller({
@@ -3874,8 +3779,8 @@ var init_EventStreamMarshaller_browser = __esm({
         return typeof ReadableStream === "function" ? iterableToReadableStream(serializedIterable) : serializedIterable;
       }
     };
-    isReadableStream2 = /* @__PURE__ */ __name((body) => typeof ReadableStream === "function" && body instanceof ReadableStream, "isReadableStream");
-    eventStreamSerdeProvider = /* @__PURE__ */ __name((options) => new EventStreamMarshaller2(options), "eventStreamSerdeProvider");
+    isReadableStream2 = (body) => typeof ReadableStream === "function" && body instanceof ReadableStream;
+    eventStreamSerdeProvider = (options) => new EventStreamMarshaller2(options);
   }
 });
 
@@ -3883,9 +3788,9 @@ var init_EventStreamMarshaller_browser = __esm({
 var resolveEventStreamSerdeConfig;
 var init_EventStreamSerdeConfig = __esm({
   "../../node_modules/@smithy/core/dist-es/submodules/event-streams/eventstream-serde-config-resolver/EventStreamSerdeConfig.js"() {
-    resolveEventStreamSerdeConfig = /* @__PURE__ */ __name((input) => Object.assign(input, {
+    resolveEventStreamSerdeConfig = (input) => Object.assign(input, {
       eventStreamMarshaller: input.eventStreamSerdeProvider(input)
-    }), "resolveEventStreamSerdeConfig");
+    });
   }
 });
 
@@ -3905,29 +3810,29 @@ __export(middleware_exports, {
 
 // ../../node_modules/@cloudflare/pages-plugin-sentry/dist/functions/index.js
 var __defProp2 = Object.defineProperty;
-var __defNormalProp = /* @__PURE__ */ __name((obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value, "__defNormalProp");
-var __publicField = /* @__PURE__ */ __name((obj, key, value) => {
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => {
   __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
   return value;
-}, "__publicField");
-var __accessCheck = /* @__PURE__ */ __name((obj, member2, msg) => {
+};
+var __accessCheck = (obj, member2, msg) => {
   if (!member2.has(obj))
     throw TypeError("Cannot " + msg);
-}, "__accessCheck");
-var __privateGet = /* @__PURE__ */ __name((obj, member2, getter) => {
+};
+var __privateGet = (obj, member2, getter) => {
   __accessCheck(obj, member2, "read from private field");
   return getter ? getter.call(obj) : member2.get(obj);
-}, "__privateGet");
-var __privateAdd = /* @__PURE__ */ __name((obj, member2, value) => {
+};
+var __privateAdd = (obj, member2, value) => {
   if (member2.has(obj))
     throw TypeError("Cannot add the same private member more than once");
   member2 instanceof WeakSet ? member2.add(obj) : member2.set(obj, value);
-}, "__privateAdd");
-var __privateSet = /* @__PURE__ */ __name((obj, member2, value, setter) => {
+};
+var __privateSet = (obj, member2, value, setter) => {
   __accessCheck(obj, member2, "write to private field");
   setter ? setter.call(obj, value) : member2.set(obj, value);
   return value;
-}, "__privateSet");
+};
 var objectToString = Object.prototype.toString;
 function isError(wat) {
   switch (objectToString.call(wat)) {
@@ -3939,43 +3844,33 @@ function isError(wat) {
       return isInstanceOf(wat, Error);
   }
 }
-__name(isError, "isError");
 function isBuiltin(wat, className) {
   return objectToString.call(wat) === `[object ${className}]`;
 }
-__name(isBuiltin, "isBuiltin");
 function isString(wat) {
   return isBuiltin(wat, "String");
 }
-__name(isString, "isString");
 function isPrimitive(wat) {
   return wat === null || typeof wat !== "object" && typeof wat !== "function";
 }
-__name(isPrimitive, "isPrimitive");
 function isPlainObject(wat) {
   return isBuiltin(wat, "Object");
 }
-__name(isPlainObject, "isPlainObject");
 function isEvent(wat) {
   return typeof Event !== "undefined" && isInstanceOf(wat, Event);
 }
-__name(isEvent, "isEvent");
 function isElement(wat) {
   return typeof Element !== "undefined" && isInstanceOf(wat, Element);
 }
-__name(isElement, "isElement");
 function isThenable(wat) {
   return Boolean(wat && wat.then && typeof wat.then === "function");
 }
-__name(isThenable, "isThenable");
 function isSyntheticEvent(wat) {
   return isPlainObject(wat) && "nativeEvent" in wat && "preventDefault" in wat && "stopPropagation" in wat;
 }
-__name(isSyntheticEvent, "isSyntheticEvent");
 function isNaN2(wat) {
   return typeof wat === "number" && wat !== wat;
 }
-__name(isNaN2, "isNaN2");
 function isInstanceOf(wat, base) {
   try {
     return wat instanceof base;
@@ -3983,11 +3878,9 @@ function isInstanceOf(wat, base) {
     return false;
   }
 }
-__name(isInstanceOf, "isInstanceOf");
 function isGlobalObj(obj) {
   return obj && obj.Math == Math ? obj : void 0;
 }
-__name(isGlobalObj, "isGlobalObj");
 var GLOBAL_OBJ = typeof globalThis == "object" && isGlobalObj(globalThis) || // eslint-disable-next-line no-restricted-globals
 typeof window == "object" && isGlobalObj(window) || typeof self == "object" && isGlobalObj(self) || typeof global == "object" && isGlobalObj(global) || /* @__PURE__ */ (function() {
   return this;
@@ -3995,14 +3888,12 @@ typeof window == "object" && isGlobalObj(window) || typeof self == "object" && i
 function getGlobalObject() {
   return GLOBAL_OBJ;
 }
-__name(getGlobalObject, "getGlobalObject");
 function getGlobalSingleton(name, creator, obj) {
   const gbl = obj || GLOBAL_OBJ;
   const __SENTRY__ = gbl.__SENTRY__ = gbl.__SENTRY__ || {};
   const singleton = __SENTRY__[name] || (__SENTRY__[name] = creator());
   return singleton;
 }
-__name(getGlobalSingleton, "getGlobalSingleton");
 var WINDOW = getGlobalObject();
 function htmlTreeAsString(elem, keyAttrs) {
   try {
@@ -4029,7 +3920,6 @@ function htmlTreeAsString(elem, keyAttrs) {
     return "<unknown>";
   }
 }
-__name(htmlTreeAsString, "htmlTreeAsString");
 function _htmlElementAsString(el, keyAttrs) {
   const elem = el;
   const out = [];
@@ -4069,11 +3959,7 @@ function _htmlElementAsString(el, keyAttrs) {
   }
   return out.join("");
 }
-__name(_htmlElementAsString, "_htmlElementAsString");
 var SentryError = class extends Error {
-  static {
-    __name(this, "SentryError");
-  }
   /** Display name of this error instance. */
   constructor(message, logLevel = "warn") {
     super(message);
@@ -4088,12 +3974,10 @@ var DSN_REGEX = /^(?:(\w+):)\/\/(?:(\w+)(?::(\w+)?)?@)([\w.-]+)(?::(\d+))?\/(.+)
 function isValidProtocol(protocol) {
   return protocol === "http" || protocol === "https";
 }
-__name(isValidProtocol, "isValidProtocol");
 function dsnToString(dsn, withPassword = false) {
   const { host, path, pass: pass2, port, projectId, protocol, publicKey } = dsn;
   return `${protocol}://${publicKey}${withPassword && pass2 ? `:${pass2}` : ""}@${host}${port ? `:${port}` : ""}/${path ? `${path}/` : path}${projectId}`;
 }
-__name(dsnToString, "dsnToString");
 function dsnFromString(str) {
   const match2 = DSN_REGEX.exec(str);
   if (!match2) {
@@ -4115,7 +3999,6 @@ function dsnFromString(str) {
   }
   return dsnFromComponents({ host, pass: pass2, path, projectId, port, protocol, publicKey });
 }
-__name(dsnFromString, "dsnFromString");
 function dsnFromComponents(components) {
   return {
     protocol: components.protocol,
@@ -4127,7 +4010,6 @@ function dsnFromComponents(components) {
     projectId: components.projectId
   };
 }
-__name(dsnFromComponents, "dsnFromComponents");
 function validateDsn(dsn) {
   if (!(typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__)) {
     return;
@@ -4150,13 +4032,11 @@ function validateDsn(dsn) {
   }
   return true;
 }
-__name(validateDsn, "validateDsn");
 function makeDsn(from) {
   const components = typeof from === "string" ? dsnFromString(from) : dsnFromComponents(from);
   validateDsn(components);
   return components;
 }
-__name(makeDsn, "makeDsn");
 var PREFIX = "Sentry Logger ";
 var CONSOLE_LEVELS = ["debug", "info", "warn", "error", "log", "assert", "trace"];
 function consoleSandbox(callback) {
@@ -4180,16 +4060,15 @@ function consoleSandbox(callback) {
     });
   }
 }
-__name(consoleSandbox, "consoleSandbox");
 function makeLogger() {
   let enabled = false;
   const logger22 = {
-    enable: /* @__PURE__ */ __name(() => {
+    enable: () => {
       enabled = true;
-    }, "enable"),
-    disable: /* @__PURE__ */ __name(() => {
+    },
+    disable: () => {
       enabled = false;
-    }, "disable")
+    }
   };
   if (typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__) {
     CONSOLE_LEVELS.forEach((name) => {
@@ -4208,7 +4087,6 @@ function makeLogger() {
   }
   return logger22;
 }
-__name(makeLogger, "makeLogger");
 var logger;
 if (typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__) {
   logger = getGlobalSingleton("logger", makeLogger);
@@ -4221,7 +4099,6 @@ function truncate(str, max = 0) {
   }
   return str.length <= max ? str : `${str.substr(0, max)}...`;
 }
-__name(truncate, "truncate");
 function addNonEnumerableProperty(obj, name, value) {
   Object.defineProperty(obj, name, {
     // enumerable: false, // the default, so we can save on bundle size by not explicitly setting it
@@ -4230,11 +4107,9 @@ function addNonEnumerableProperty(obj, name, value) {
     configurable: true
   });
 }
-__name(addNonEnumerableProperty, "addNonEnumerableProperty");
 function urlEncode(object) {
   return Object.keys(object).map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(object[key])}`).join("&");
 }
-__name(urlEncode, "urlEncode");
 function convertToPlainObject(value) {
   if (isError(value)) {
     return {
@@ -4258,7 +4133,6 @@ function convertToPlainObject(value) {
     return value;
   }
 }
-__name(convertToPlainObject, "convertToPlainObject");
 function serializeEventTarget(target) {
   try {
     return isElement(target) ? htmlTreeAsString(target) : Object.prototype.toString.call(target);
@@ -4266,7 +4140,6 @@ function serializeEventTarget(target) {
     return "<unknown>";
   }
 }
-__name(serializeEventTarget, "serializeEventTarget");
 function getOwnProperties(obj) {
   if (typeof obj === "object" && obj !== null) {
     const extractedProps = {};
@@ -4280,7 +4153,6 @@ function getOwnProperties(obj) {
     return {};
   }
 }
-__name(getOwnProperties, "getOwnProperties");
 function extractExceptionKeysForMessage(exception, maxLength = 40) {
   const keys = Object.keys(convertToPlainObject(exception));
   keys.sort();
@@ -4302,12 +4174,10 @@ function extractExceptionKeysForMessage(exception, maxLength = 40) {
   }
   return "";
 }
-__name(extractExceptionKeysForMessage, "extractExceptionKeysForMessage");
 function dropUndefinedKeys(inputValue) {
   const memoizationMap = /* @__PURE__ */ new Map();
   return _dropUndefinedKeys(inputValue, memoizationMap);
 }
-__name(dropUndefinedKeys, "dropUndefinedKeys");
 function _dropUndefinedKeys(inputValue, memoizationMap) {
   if (isPlainObject(inputValue)) {
     const memoVal = memoizationMap.get(inputValue);
@@ -4337,7 +4207,6 @@ function _dropUndefinedKeys(inputValue, memoizationMap) {
   }
   return inputValue;
 }
-__name(_dropUndefinedKeys, "_dropUndefinedKeys");
 function _optionalChain(ops) {
   let lastAccessLHS = void 0;
   let value = ops[0];
@@ -4359,7 +4228,6 @@ function _optionalChain(ops) {
   }
   return value;
 }
-__name(_optionalChain, "_optionalChain");
 var STACKTRACE_LIMIT = 50;
 function createStackParser(...parsers) {
   const sortedParsers = parsers.sort((a2, b2) => a2[0] - b2[0]).map((p2) => p2[1]);
@@ -4378,14 +4246,12 @@ function createStackParser(...parsers) {
     return stripSentryFramesAndReverse(frames);
   };
 }
-__name(createStackParser, "createStackParser");
 function stackParserFromStackParserOptions(stackParser) {
   if (Array.isArray(stackParser)) {
     return createStackParser(...stackParser);
   }
   return stackParser;
 }
-__name(stackParserFromStackParserOptions, "stackParserFromStackParserOptions");
 function stripSentryFramesAndReverse(stack) {
   if (!stack.length) {
     return [];
@@ -4405,7 +4271,6 @@ function stripSentryFramesAndReverse(stack) {
     function: frame.function || "?"
   })).reverse();
 }
-__name(stripSentryFramesAndReverse, "stripSentryFramesAndReverse");
 var defaultFunctionName = "<anonymous>";
 function getFunctionName(fn) {
   try {
@@ -4417,7 +4282,6 @@ function getFunctionName(fn) {
     return defaultFunctionName;
   }
 }
-__name(getFunctionName, "getFunctionName");
 function node(getModule2) {
   const FILENAME_MATCH = /^\s*[-]{4,}$/;
   const FULL_MATCH = /at (?:async )?(?:(.+?)\s+\()?(?:(.+):(\d+):(\d+)?|([^)]+))\)?/;
@@ -4479,11 +4343,9 @@ function node(getModule2) {
     };
   };
 }
-__name(node, "node");
 function nodeStackLineParser(getModule2) {
   return [90, node(getModule2)];
 }
-__name(nodeStackLineParser, "nodeStackLineParser");
 function memoBuilder() {
   const hasWeakSet = typeof WeakSet === "function";
   const inner = hasWeakSet ? /* @__PURE__ */ new WeakSet() : [];
@@ -4504,7 +4366,6 @@ function memoBuilder() {
     inner.push(obj);
     return false;
   }
-  __name(memoize2, "memoize");
   function unmemoize(obj) {
     if (hasWeakSet) {
       inner.delete(obj);
@@ -4517,10 +4378,8 @@ function memoBuilder() {
       }
     }
   }
-  __name(unmemoize, "unmemoize");
   return [memoize2, unmemoize];
 }
-__name(memoBuilder, "memoBuilder");
 function uuid4() {
   const gbl = GLOBAL_OBJ;
   const crypto2 = gbl.crypto || gbl.msCrypto;
@@ -4536,11 +4395,9 @@ function uuid4() {
     )
   );
 }
-__name(uuid4, "uuid4");
 function getFirstException(event) {
   return event.exception && event.exception.values ? event.exception.values[0] : void 0;
 }
-__name(getFirstException, "getFirstException");
 function addExceptionTypeValue(event, value, type) {
   const exception = event.exception = event.exception || {};
   const values = exception.values = exception.values || [];
@@ -4552,7 +4409,6 @@ function addExceptionTypeValue(event, value, type) {
     firstException.type = type || "Error";
   }
 }
-__name(addExceptionTypeValue, "addExceptionTypeValue");
 function addExceptionMechanism(event, newMechanism) {
   const firstException = getFirstException(event);
   if (!firstException) {
@@ -4566,7 +4422,6 @@ function addExceptionMechanism(event, newMechanism) {
     firstException.mechanism.data = mergedData;
   }
 }
-__name(addExceptionMechanism, "addExceptionMechanism");
 function checkOrSetAlreadyCaught(exception) {
   if (exception && exception.__sentry_captured__) {
     return true;
@@ -4577,23 +4432,18 @@ function checkOrSetAlreadyCaught(exception) {
   }
   return false;
 }
-__name(checkOrSetAlreadyCaught, "checkOrSetAlreadyCaught");
 function arrayify(maybeArray) {
   return Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 }
-__name(arrayify, "arrayify");
 function isBrowserBundle() {
   return typeof __SENTRY_BROWSER_BUNDLE__ !== "undefined" && !!__SENTRY_BROWSER_BUNDLE__;
 }
-__name(isBrowserBundle, "isBrowserBundle");
 function isNodeEnv() {
   return !isBrowserBundle() && Object.prototype.toString.call(typeof process !== "undefined" ? process : 0) === "[object process]";
 }
-__name(isNodeEnv, "isNodeEnv");
 function dynamicRequire(mod, request) {
   return mod.require(request);
 }
-__name(dynamicRequire, "dynamicRequire");
 function normalize(input, depth = Infinity, maxProperties = Infinity) {
   try {
     return visit("", input, depth, maxProperties);
@@ -4601,7 +4451,6 @@ function normalize(input, depth = Infinity, maxProperties = Infinity) {
     return { ERROR: `**non-serializable** (${err})` };
   }
 }
-__name(normalize, "normalize");
 function normalizeToSize(object, depth = 3, maxSize = 100 * 1024) {
   const normalized = normalize(object, depth);
   if (jsonSize(normalized) > maxSize) {
@@ -4609,7 +4458,6 @@ function normalizeToSize(object, depth = 3, maxSize = 100 * 1024) {
   }
   return normalized;
 }
-__name(normalizeToSize, "normalizeToSize");
 function visit(key, value, depth = Infinity, maxProperties = Infinity, memo = memoBuilder()) {
   const [memoize2, unmemoize] = memo;
   if (value === null || ["number", "boolean", "string"].includes(typeof value) && !isNaN2(value)) {
@@ -4654,7 +4502,6 @@ function visit(key, value, depth = Infinity, maxProperties = Infinity, memo = me
   unmemoize(value);
   return normalized;
 }
-__name(visit, "visit");
 function stringifyValue(key, value) {
   try {
     if (key === "domain" && value && typeof value === "object" && value._events) {
@@ -4695,21 +4542,17 @@ function stringifyValue(key, value) {
     return `**non-serializable** (${err})`;
   }
 }
-__name(stringifyValue, "stringifyValue");
 function utf8Length(value) {
   return ~-encodeURI(value).split(/%..|./).length;
 }
-__name(utf8Length, "utf8Length");
 function jsonSize(value) {
   return utf8Length(JSON.stringify(value));
 }
-__name(jsonSize, "jsonSize");
 var splitPathRe = /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^/]+?|)(\.[^./]*|))(?:[/]*)$/;
 function splitPath(filename) {
   const parts = splitPathRe.exec(filename);
   return parts ? parts.slice(1) : [];
 }
-__name(splitPath, "splitPath");
 function basename(path, ext) {
   let f2 = splitPath(path)[2];
   if (ext && f2.substr(ext.length * -1) === ext) {
@@ -4717,7 +4560,6 @@ function basename(path, ext) {
   }
   return f2;
 }
-__name(basename, "basename");
 var States;
 (function(States22) {
   const PENDING = 0;
@@ -4732,17 +4574,12 @@ function resolvedSyncPromise(value) {
     resolve2(value);
   });
 }
-__name(resolvedSyncPromise, "resolvedSyncPromise");
 function rejectedSyncPromise(reason) {
   return new SyncPromise((_, reject) => {
     reject(reason);
   });
 }
-__name(rejectedSyncPromise, "rejectedSyncPromise");
 var SyncPromise = class {
-  static {
-    __name(this, "SyncPromise");
-  }
   __init() {
     this._state = States.PENDING;
   }
@@ -4882,11 +4719,9 @@ function makePromiseBuffer(limit) {
   function isReady() {
     return limit === void 0 || buffer.length < limit;
   }
-  __name(isReady, "isReady");
   function remove(task) {
     return buffer.splice(buffer.indexOf(task), 1)[0];
   }
-  __name(remove, "remove");
   function add(taskProducer) {
     if (!isReady()) {
       return rejectedSyncPromise(new SentryError("Not adding Promise because buffer limit was reached."));
@@ -4902,7 +4737,6 @@ function makePromiseBuffer(limit) {
     );
     return task;
   }
-  __name(add, "add");
   function drain(timeout) {
     return new SyncPromise((resolve2, reject) => {
       let counter = buffer.length;
@@ -4924,17 +4758,15 @@ function makePromiseBuffer(limit) {
       });
     });
   }
-  __name(drain, "drain");
   return {
     $: buffer,
     add,
     drain
   };
 }
-__name(makePromiseBuffer, "makePromiseBuffer");
 var WINDOW2 = getGlobalObject();
 var dateTimestampSource = {
-  nowSeconds: /* @__PURE__ */ __name(() => Date.now() / 1e3, "nowSeconds")
+  nowSeconds: () => Date.now() / 1e3
 };
 function getBrowserPerformance() {
   const { performance } = WINDOW2;
@@ -4943,11 +4775,10 @@ function getBrowserPerformance() {
   }
   const timeOrigin = Date.now() - performance.now();
   return {
-    now: /* @__PURE__ */ __name(() => performance.now(), "now"),
+    now: () => performance.now(),
     timeOrigin
   };
 }
-__name(getBrowserPerformance, "getBrowserPerformance");
 function getNodePerformance() {
   try {
     const perfHooks = dynamicRequire(module, "perf_hooks");
@@ -4956,10 +4787,9 @@ function getNodePerformance() {
     return void 0;
   }
 }
-__name(getNodePerformance, "getNodePerformance");
 var platformPerformance = isNodeEnv() ? getNodePerformance() : getBrowserPerformance();
 var timestampSource = platformPerformance === void 0 ? dateTimestampSource : {
-  nowSeconds: /* @__PURE__ */ __name(() => (platformPerformance.timeOrigin + platformPerformance.now()) / 1e3, "nowSeconds")
+  nowSeconds: () => (platformPerformance.timeOrigin + platformPerformance.now()) / 1e3
 };
 var dateTimestampInSeconds = dateTimestampSource.nowSeconds.bind(dateTimestampSource);
 var timestampInSeconds = timestampSource.nowSeconds.bind(timestampSource);
@@ -4994,12 +4824,10 @@ var browserPerformanceTimeOrigin = (() => {
 function createEnvelope(headers, items = []) {
   return [headers, items];
 }
-__name(createEnvelope, "createEnvelope");
 function addItemToEnvelope(envelope, newItem) {
   const [headers, items] = envelope;
   return [headers, [...items, newItem]];
 }
-__name(addItemToEnvelope, "addItemToEnvelope");
 function forEachEnvelopeItem(envelope, callback) {
   const envelopeItems = envelope[1];
   envelopeItems.forEach((envelopeItem) => {
@@ -5007,12 +4835,10 @@ function forEachEnvelopeItem(envelope, callback) {
     callback(envelopeItem, envelopeItemType);
   });
 }
-__name(forEachEnvelopeItem, "forEachEnvelopeItem");
 function encodeUTF8(input, textEncoder) {
   const utf8 = textEncoder || new TextEncoder();
   return utf8.encode(input);
 }
-__name(encodeUTF8, "encodeUTF8");
 function serializeEnvelope(envelope, textEncoder) {
   const [envHeaders, items] = envelope;
   let parts = JSON.stringify(envHeaders);
@@ -5023,7 +4849,6 @@ function serializeEnvelope(envelope, textEncoder) {
       parts.push(typeof next === "string" ? encodeUTF8(next, textEncoder) : next);
     }
   }
-  __name(append, "append");
   for (const item of items) {
     const [itemHeaders, payload] = item;
     append(`
@@ -5043,7 +4868,6 @@ ${JSON.stringify(itemHeaders)}
   }
   return typeof parts === "string" ? parts : concatBuffers(parts);
 }
-__name(serializeEnvelope, "serializeEnvelope");
 function concatBuffers(buffers) {
   const totalLength = buffers.reduce((acc, buf) => acc + buf.length, 0);
   const merged = new Uint8Array(totalLength);
@@ -5054,7 +4878,6 @@ function concatBuffers(buffers) {
   }
   return merged;
 }
-__name(concatBuffers, "concatBuffers");
 function createAttachmentEnvelopeItem(attachment, textEncoder) {
   const buffer = typeof attachment.data === "string" ? encodeUTF8(attachment.data, textEncoder) : attachment.data;
   return [
@@ -5068,7 +4891,6 @@ function createAttachmentEnvelopeItem(attachment, textEncoder) {
     buffer
   ];
 }
-__name(createAttachmentEnvelopeItem, "createAttachmentEnvelopeItem");
 var ITEM_TYPE_TO_DATA_CATEGORY_MAP = {
   session: "session",
   sessions: "session",
@@ -5081,7 +4903,6 @@ var ITEM_TYPE_TO_DATA_CATEGORY_MAP = {
 function envelopeItemTypeToDataCategory(type) {
   return ITEM_TYPE_TO_DATA_CATEGORY_MAP[type];
 }
-__name(envelopeItemTypeToDataCategory, "envelopeItemTypeToDataCategory");
 var DEFAULT_RETRY_AFTER = 60 * 1e3;
 function parseRetryAfterHeader(header, now = Date.now()) {
   const headerDelay = parseInt(`${header}`, 10);
@@ -5094,15 +4915,12 @@ function parseRetryAfterHeader(header, now = Date.now()) {
   }
   return DEFAULT_RETRY_AFTER;
 }
-__name(parseRetryAfterHeader, "parseRetryAfterHeader");
 function disabledUntil(limits, category) {
   return limits[category] || limits.all || 0;
 }
-__name(disabledUntil, "disabledUntil");
 function isRateLimited(limits, category, now = Date.now()) {
   return disabledUntil(limits, category) > now;
 }
-__name(isRateLimited, "isRateLimited");
 function updateRateLimits(limits, { statusCode, headers }, now = Date.now()) {
   const updatedRateLimits = {
     ...limits
@@ -5129,7 +4947,6 @@ function updateRateLimits(limits, { statusCode, headers }, now = Date.now()) {
   }
   return updatedRateLimits;
 }
-__name(updateRateLimits, "updateRateLimits");
 function makeSession(context) {
   const startingTime = timestampInSeconds();
   const session = {
@@ -5141,14 +4958,13 @@ function makeSession(context) {
     status: "ok",
     errors: 0,
     ignoreDuration: false,
-    toJSON: /* @__PURE__ */ __name(() => sessionToJSON(session), "toJSON")
+    toJSON: () => sessionToJSON(session)
   };
   if (context) {
     updateSession(session, context);
   }
   return session;
 }
-__name(makeSession, "makeSession");
 function updateSession(session, context = {}) {
   if (context.user) {
     if (!session.ipAddress && context.user.ip_address) {
@@ -5201,7 +5017,6 @@ function updateSession(session, context = {}) {
     session.status = context.status;
   }
 }
-__name(updateSession, "updateSession");
 function closeSession(session, status) {
   let context = {};
   if (status) {
@@ -5211,7 +5026,6 @@ function closeSession(session, status) {
   }
   updateSession(session, context);
 }
-__name(closeSession, "closeSession");
 function sessionToJSON(session) {
   return dropUndefinedKeys({
     sid: `${session.sid}`,
@@ -5231,12 +5045,8 @@ function sessionToJSON(session) {
     }
   });
 }
-__name(sessionToJSON, "sessionToJSON");
 var DEFAULT_MAX_BREADCRUMBS = 100;
 var Scope = class {
-  static {
-    __name(this, "Scope");
-  }
   /** Flag if notifying is happening. */
   /** Callback for client to receive scope changes. */
   /** Callback list that will be called after {@link applyToEvent}. */
@@ -5655,18 +5465,13 @@ var Scope = class {
 function getGlobalEventProcessors() {
   return getGlobalSingleton("globalEventProcessors", () => []);
 }
-__name(getGlobalEventProcessors, "getGlobalEventProcessors");
 function addGlobalEventProcessor(callback) {
   getGlobalEventProcessors().push(callback);
 }
-__name(addGlobalEventProcessor, "addGlobalEventProcessor");
 var NIL_EVENT_ID = "00000000000000000000000000000000";
 var API_VERSION = 4;
 var DEFAULT_BREADCRUMBS = 100;
 var Hub = class {
-  static {
-    __name(this, "Hub");
-  }
   /** Is a {@link Layer}[] containing the client and scope */
   __init() {
     this._stack = [{}];
@@ -6023,14 +5828,12 @@ function getMainCarrier() {
   };
   return GLOBAL_OBJ;
 }
-__name(getMainCarrier, "getMainCarrier");
 function makeMain(hub) {
   const registry = getMainCarrier();
   const oldHub = getHubFromCarrier(registry);
   setHubOnCarrier(registry, hub);
   return oldHub;
 }
-__name(makeMain, "makeMain");
 function getCurrentHub() {
   const registry = getMainCarrier();
   if (!hasHubOnCarrier(registry) || getHubFromCarrier(registry).isOlderThan(API_VERSION)) {
@@ -6041,7 +5844,6 @@ function getCurrentHub() {
   }
   return getHubFromCarrier(registry);
 }
-__name(getCurrentHub, "getCurrentHub");
 function getHubFromActiveDomain(registry) {
   try {
     const sentry = getMainCarrier().__SENTRY__;
@@ -6058,15 +5860,12 @@ function getHubFromActiveDomain(registry) {
     return getHubFromCarrier(registry);
   }
 }
-__name(getHubFromActiveDomain, "getHubFromActiveDomain");
 function hasHubOnCarrier(carrier) {
   return !!(carrier && carrier.__SENTRY__ && carrier.__SENTRY__.hub);
 }
-__name(hasHubOnCarrier, "hasHubOnCarrier");
 function getHubFromCarrier(carrier) {
   return getGlobalSingleton("hub", () => new Hub(), carrier);
 }
-__name(getHubFromCarrier, "getHubFromCarrier");
 function setHubOnCarrier(carrier, hub) {
   if (!carrier)
     return false;
@@ -6074,18 +5873,15 @@ function setHubOnCarrier(carrier, hub) {
   __SENTRY__.hub = hub;
   return true;
 }
-__name(setHubOnCarrier, "setHubOnCarrier");
 var SENTRY_API_VERSION = "7";
 function getBaseApiEndpoint(dsn) {
   const protocol = dsn.protocol ? `${dsn.protocol}:` : "";
   const port = dsn.port ? `:${dsn.port}` : "";
   return `${protocol}//${dsn.host}${port}${dsn.path ? `/${dsn.path}` : ""}/api/`;
 }
-__name(getBaseApiEndpoint, "getBaseApiEndpoint");
 function _getIngestEndpoint(dsn) {
   return `${getBaseApiEndpoint(dsn)}${dsn.projectId}/envelope/`;
 }
-__name(_getIngestEndpoint, "_getIngestEndpoint");
 function _encodedAuth(dsn, sdkInfo) {
   return urlEncode({
     // We send only the minimum set of required information. See
@@ -6095,13 +5891,11 @@ function _encodedAuth(dsn, sdkInfo) {
     ...sdkInfo && { sentry_client: `${sdkInfo.name}/${sdkInfo.version}` }
   });
 }
-__name(_encodedAuth, "_encodedAuth");
 function getEnvelopeEndpointWithUrlEncodedAuth(dsn, tunnelOrOptions = {}) {
   const tunnel = typeof tunnelOrOptions === "string" ? tunnelOrOptions : tunnelOrOptions.tunnel;
   const sdkInfo = typeof tunnelOrOptions === "string" || !tunnelOrOptions._metadata ? void 0 : tunnelOrOptions._metadata.sdk;
   return tunnel ? tunnel : `${_getIngestEndpoint(dsn)}?${_encodedAuth(dsn, sdkInfo)}`;
 }
-__name(getEnvelopeEndpointWithUrlEncodedAuth, "getEnvelopeEndpointWithUrlEncodedAuth");
 function getSdkMetadataForEnvelopeHeader(metadata) {
   if (!metadata || !metadata.sdk) {
     return;
@@ -6109,7 +5903,6 @@ function getSdkMetadataForEnvelopeHeader(metadata) {
   const { name, version } = metadata.sdk;
   return { name, version };
 }
-__name(getSdkMetadataForEnvelopeHeader, "getSdkMetadataForEnvelopeHeader");
 function enhanceEventWithSdkInfo(event, sdkInfo) {
   if (!sdkInfo) {
     return event;
@@ -6121,7 +5914,6 @@ function enhanceEventWithSdkInfo(event, sdkInfo) {
   event.sdk.packages = [...event.sdk.packages || [], ...sdkInfo.packages || []];
   return event;
 }
-__name(enhanceEventWithSdkInfo, "enhanceEventWithSdkInfo");
 function createSessionEnvelope(session, dsn, metadata, tunnel) {
   const sdkInfo = getSdkMetadataForEnvelopeHeader(metadata);
   const envelopeHeaders = {
@@ -6132,7 +5924,6 @@ function createSessionEnvelope(session, dsn, metadata, tunnel) {
   const envelopeItem = "aggregates" in session ? [{ type: "sessions" }, session] : [{ type: "session" }, session];
   return createEnvelope(envelopeHeaders, [envelopeItem]);
 }
-__name(createSessionEnvelope, "createSessionEnvelope");
 function createEventEnvelope(event, dsn, metadata, tunnel) {
   const sdkInfo = getSdkMetadataForEnvelopeHeader(metadata);
   const eventType = event.type || "event";
@@ -6142,7 +5933,6 @@ function createEventEnvelope(event, dsn, metadata, tunnel) {
   const eventItem = [{ type: eventType }, event];
   return createEnvelope(envelopeHeaders, [eventItem]);
 }
-__name(createEventEnvelope, "createEventEnvelope");
 function createEventEnvelopeHeaders(event, sdkInfo, tunnel, dsn) {
   const dynamicSamplingContext = event.sdkProcessingMetadata && event.sdkProcessingMetadata.dynamicSamplingContext;
   return {
@@ -6155,7 +5945,6 @@ function createEventEnvelopeHeaders(event, sdkInfo, tunnel, dsn) {
     }
   };
 }
-__name(createEventEnvelopeHeaders, "createEventEnvelopeHeaders");
 var installedIntegrations = [];
 function filterDuplicates(integrations) {
   const integrationsByName = {};
@@ -6169,7 +5958,6 @@ function filterDuplicates(integrations) {
   });
   return Object.values(integrationsByName);
 }
-__name(filterDuplicates, "filterDuplicates");
 function getIntegrationsToSetup(options) {
   const defaultIntegrations = options.defaultIntegrations || [];
   const userIntegrations = options.integrations;
@@ -6192,7 +5980,6 @@ function getIntegrationsToSetup(options) {
   }
   return finalIntegrations;
 }
-__name(getIntegrationsToSetup, "getIntegrationsToSetup");
 function setupIntegrations(integrations) {
   const integrationIndex = {};
   integrations.forEach((integration) => {
@@ -6205,12 +5992,8 @@ function setupIntegrations(integrations) {
   });
   return integrationIndex;
 }
-__name(setupIntegrations, "setupIntegrations");
 var ALREADY_SEEN_ERROR = "Not capturing exception because it's already been captured.";
 var BaseClient = class {
-  static {
-    __name(this, "BaseClient");
-  }
   /** Options passed to the SDK. */
   /** The client Dsn, if specified in options. Without this Dsn, the SDK will be disabled. */
   /** Array of set up integrations. */
@@ -6786,11 +6569,10 @@ function _validateBeforeSendResult(beforeSendResult, beforeSendProcessorName) {
   }
   return beforeSendResult;
 }
-__name(_validateBeforeSendResult, "_validateBeforeSendResult");
 var DEFAULT_TRANSPORT_BUFFER_SIZE = 30;
 function createTransport(options, makeRequest, buffer = makePromiseBuffer(options.bufferSize || DEFAULT_TRANSPORT_BUFFER_SIZE)) {
   let rateLimits = {};
-  const flush = /* @__PURE__ */ __name((timeout) => buffer.drain(timeout), "flush");
+  const flush = (timeout) => buffer.drain(timeout);
   function send(envelope) {
     const filteredEnvelopeItems = [];
     forEachEnvelopeItem(envelope, (item, type) => {
@@ -6806,13 +6588,13 @@ function createTransport(options, makeRequest, buffer = makePromiseBuffer(option
       return resolvedSyncPromise();
     }
     const filteredEnvelope = createEnvelope(envelope[0], filteredEnvelopeItems);
-    const recordEnvelopeLoss = /* @__PURE__ */ __name((reason) => {
+    const recordEnvelopeLoss = (reason) => {
       forEachEnvelopeItem(filteredEnvelope, (item, type) => {
         const event = getEventForEnvelopeItem(item, type);
         options.recordDroppedEvent(reason, envelopeItemTypeToDataCategory(type), event);
       });
-    }, "recordEnvelopeLoss");
-    const requestTask = /* @__PURE__ */ __name(() => makeRequest({ body: serializeEnvelope(filteredEnvelope, options.textEncoder) }).then(
+    };
+    const requestTask = () => makeRequest({ body: serializeEnvelope(filteredEnvelope, options.textEncoder) }).then(
       (response) => {
         if (response.statusCode !== void 0 && (response.statusCode < 200 || response.statusCode >= 300)) {
           (typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__) && logger.warn(`Sentry responded with status code ${response.statusCode} to sent event.`);
@@ -6823,7 +6605,7 @@ function createTransport(options, makeRequest, buffer = makePromiseBuffer(option
         (typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__) && logger.error("Failed while sending event:", error);
         recordEnvelopeLoss("network_error");
       }
-    ), "requestTask");
+    );
     return buffer.add(requestTask).then(
       (result) => result,
       (error) => {
@@ -6837,38 +6619,31 @@ function createTransport(options, makeRequest, buffer = makePromiseBuffer(option
       }
     );
   }
-  __name(send, "send");
   return {
     send,
     flush
   };
 }
-__name(createTransport, "createTransport");
 function getEventForEnvelopeItem(item, type) {
   if (type !== "event" && type !== "transaction") {
     return void 0;
   }
   return Array.isArray(item) ? item[1] : void 0;
 }
-__name(getEventForEnvelopeItem, "getEventForEnvelopeItem");
 function isObject(value) {
   return typeof value === "object" && value !== null;
 }
-__name(isObject, "isObject");
 function isMechanism(value) {
   return isObject(value) && "handled" in value && typeof value.handled === "boolean" && "type" in value && typeof value.type === "string";
 }
-__name(isMechanism, "isMechanism");
 function containsMechanism(value) {
   return isObject(value) && "mechanism" in value && isMechanism(value["mechanism"]);
 }
-__name(containsMechanism, "containsMechanism");
 function getSentryRelease() {
   if (GLOBAL_OBJ.SENTRY_RELEASE && GLOBAL_OBJ.SENTRY_RELEASE.id) {
     return GLOBAL_OBJ.SENTRY_RELEASE.id;
   }
 }
-__name(getSentryRelease, "getSentryRelease");
 function setOnOptional(target, entry) {
   if (target !== void 0) {
     target[entry[0]] = entry[1];
@@ -6877,11 +6652,9 @@ function setOnOptional(target, entry) {
     return { [entry[0]]: entry[1] };
   }
 }
-__name(setOnOptional, "setOnOptional");
 function parseStackFrames(stackParser, error) {
   return stackParser(error.stack || "", 1);
 }
-__name(parseStackFrames, "parseStackFrames");
 function extractMessage(ex) {
   const message = ex && ex.message;
   if (!message) {
@@ -6892,7 +6665,6 @@ function extractMessage(ex) {
   }
   return message;
 }
-__name(extractMessage, "extractMessage");
 function exceptionFromError(stackParser, error) {
   const exception = {
     type: error.name || error.constructor.name,
@@ -6907,7 +6679,6 @@ function exceptionFromError(stackParser, error) {
   }
   return exception;
 }
-__name(exceptionFromError, "exceptionFromError");
 function eventFromUnknownInput(sdk, stackParser, exception, hint) {
   let ex;
   const providedMechanism = hint && hint.data && containsMechanism(hint.data) ? hint.data.mechanism : void 0;
@@ -6945,7 +6716,6 @@ function eventFromUnknownInput(sdk, stackParser, exception, hint) {
     event_id: hint && hint.event_id
   };
 }
-__name(eventFromUnknownInput, "eventFromUnknownInput");
 function eventFromMessage(stackParser, message, level = "info", hint, attachStacktrace) {
   const event = {
     event_id: hint && hint.event_id,
@@ -6967,12 +6737,8 @@ function eventFromMessage(stackParser, message, level = "info", hint, attachStac
   }
   return event;
 }
-__name(eventFromMessage, "eventFromMessage");
 var DEFAULT_LIMIT = 5;
 var _LinkedErrors = class {
-  static {
-    __name(this, "_LinkedErrors");
-  }
   name = _LinkedErrors.id;
   limit;
   constructor(options = {}) {
@@ -7002,7 +6768,6 @@ function handler(parser, limit, event, hint) {
   event.exception.values = [...linkedErrors, ...event.exception.values];
   return event;
 }
-__name(handler, "handler");
 function walkErrorTree(parser, limit, error, stack = []) {
   if (!isInstanceOf(error.cause, Error) || stack.length + 1 >= limit) {
     return stack;
@@ -7013,15 +6778,11 @@ function walkErrorTree(parser, limit, error, stack = []) {
     ...stack
   ]);
 }
-__name(walkErrorTree, "walkErrorTree");
 var defaultRequestDataOptions = {
   allowedHeaders: ["CF-RAY", "CF-Worker"]
 };
 var _options;
 var _RequestData = class {
-  static {
-    __name(this, "_RequestData");
-  }
   constructor(options = {}) {
     __publicField(this, "name", _RequestData.id);
     __privateAdd(this, _options, void 0);
@@ -7068,7 +6829,6 @@ function toEventUser(user, request, options) {
   }
   return Object.keys(newUser).length > 0 ? newUser : void 0;
 }
-__name(toEventUser, "toEventUser");
 function toEventRequest(request, options) {
   const cookieString = request.headers.get("cookie");
   let cookies = void 0;
@@ -7131,7 +6891,6 @@ function toEventRequest(request, options) {
   }
   return eventRequest;
 }
-__name(toEventRequest, "toEventRequest");
 function testAllowlist(target, allowlist) {
   if (typeof allowlist === "boolean") {
     return allowlist;
@@ -7144,16 +6903,15 @@ function testAllowlist(target, allowlist) {
     return false;
   }
 }
-__name(testAllowlist, "testAllowlist");
 function applyAllowlistToObject(target, allowlist) {
-  let predicate = /* @__PURE__ */ __name(() => false, "predicate");
+  let predicate = () => false;
   if (typeof allowlist === "boolean") {
     return allowlist ? target : {};
   } else if (allowlist instanceof RegExp) {
-    predicate = /* @__PURE__ */ __name((item) => allowlist.test(item), "predicate");
+    predicate = (item) => allowlist.test(item);
   } else if (Array.isArray(allowlist)) {
     const allowlistLowercased = allowlist.map((item) => item.toLowerCase());
-    predicate = /* @__PURE__ */ __name((item) => allowlistLowercased.includes(item), "predicate");
+    predicate = (item) => allowlistLowercased.includes(item);
   } else {
     return {};
   }
@@ -7162,7 +6920,6 @@ function applyAllowlistToObject(target, allowlist) {
     return allowed;
   }, {});
 }
-__name(applyAllowlistToObject, "applyAllowlistToObject");
 function parseCookie(cookieString) {
   if (typeof cookieString !== "string") {
     return {};
@@ -7176,7 +6933,6 @@ function parseCookie(cookieString) {
     return {};
   }
 }
-__name(parseCookie, "parseCookie");
 function setupIntegrations2(integrations, sdk) {
   const integrationIndex = {};
   integrations.forEach((integration) => {
@@ -7187,11 +6943,7 @@ function setupIntegrations2(integrations, sdk) {
   });
   return integrationIndex;
 }
-__name(setupIntegrations2, "setupIntegrations2");
 var ToucanClient = class extends BaseClient {
-  static {
-    __name(this, "ToucanClient");
-  }
   /**
    * Some functions need to access the Hub (Toucan instance) this client is bound to,
    * but calling 'getCurrentHub()' is unsafe because it uses globals.
@@ -7267,7 +7019,7 @@ var ToucanClient = class extends BaseClient {
 };
 function workersStackLineParser(getModule2) {
   const [arg1, arg2] = nodeStackLineParser(getModule2);
-  const fn = /* @__PURE__ */ __name((line) => {
+  const fn = (line) => {
     const result = arg2(line);
     if (result) {
       const filename = result.filename;
@@ -7275,17 +7027,15 @@ function workersStackLineParser(getModule2) {
       result.in_app = filename !== void 0;
     }
     return result;
-  }, "fn");
+  };
   return [arg1, fn];
 }
-__name(workersStackLineParser, "workersStackLineParser");
 function getModule(filename) {
   if (!filename) {
     return;
   }
   return basename(filename, ".js");
 }
-__name(getModule, "getModule");
 var defaultStackParser = createStackParser(workersStackLineParser(getModule));
 function makeFetchTransport(options) {
   function makeRequest({ body }) {
@@ -7311,14 +7061,9 @@ function makeFetchTransport(options) {
       return rejectedSyncPromise(e2);
     }
   }
-  __name(makeRequest, "makeRequest");
   return createTransport(options, makeRequest);
 }
-__name(makeFetchTransport, "makeFetchTransport");
 var Toucan = class extends Hub {
-  static {
-    __name(this, "Toucan");
-  }
   constructor(options) {
     options.defaultIntegrations = options.defaultIntegrations === false ? [] : [
       ...Array.isArray(options.defaultIntegrations) ? options.defaultIntegrations : [
@@ -7358,7 +7103,7 @@ var Toucan = class extends Hub {
     this.getClient()?.setRequestBody(body);
   }
 };
-var onRequest = /* @__PURE__ */ __name(async (context) => {
+var onRequest = async (context) => {
   context.data.sentry = new Toucan({
     context,
     ...context.pluginArgs
@@ -7369,7 +7114,7 @@ var onRequest = /* @__PURE__ */ __name(async (context) => {
     context.data.sentry.captureException(thrown);
     throw thrown;
   }
-}, "onRequest");
+};
 var routes = [
   {
     routePath: "/",
@@ -7462,7 +7207,6 @@ function lexer(str) {
   tokens.push({ type: "END", index: i2, value: "" });
   return tokens;
 }
-__name(lexer, "lexer");
 function parse(str, options) {
   if (options === void 0) {
     options = {};
@@ -7473,34 +7217,34 @@ function parse(str, options) {
   var key = 0;
   var i2 = 0;
   var path = "";
-  var tryConsume = /* @__PURE__ */ __name(function(type) {
+  var tryConsume = function(type) {
     if (i2 < tokens.length && tokens[i2].type === type)
       return tokens[i2++].value;
-  }, "tryConsume");
-  var mustConsume = /* @__PURE__ */ __name(function(type) {
+  };
+  var mustConsume = function(type) {
     var value2 = tryConsume(type);
     if (value2 !== void 0)
       return value2;
     var _a2 = tokens[i2], nextType = _a2.type, index = _a2.index;
     throw new TypeError("Unexpected ".concat(nextType, " at ").concat(index, ", expected ").concat(type));
-  }, "mustConsume");
-  var consumeText = /* @__PURE__ */ __name(function() {
+  };
+  var consumeText = function() {
     var result2 = "";
     var value2;
     while (value2 = tryConsume("CHAR") || tryConsume("ESCAPED_CHAR")) {
       result2 += value2;
     }
     return result2;
-  }, "consumeText");
-  var isSafe = /* @__PURE__ */ __name(function(value2) {
+  };
+  var isSafe = function(value2) {
     for (var _i = 0, delimiter_1 = delimiter; _i < delimiter_1.length; _i++) {
       var char2 = delimiter_1[_i];
       if (value2.indexOf(char2) > -1)
         return true;
     }
     return false;
-  }, "isSafe");
-  var safePattern = /* @__PURE__ */ __name(function(prefix2) {
+  };
+  var safePattern = function(prefix2) {
     var prev = result[result.length - 1];
     var prevText = prefix2 || (prev && typeof prev === "string" ? prev : "");
     if (prev && !prevText) {
@@ -7509,7 +7253,7 @@ function parse(str, options) {
     if (!prevText || isSafe(prevText))
       return "[^".concat(escapeString(delimiter), "]+?");
     return "(?:(?!".concat(escapeString(prevText), ")[^").concat(escapeString(delimiter), "])+?");
-  }, "safePattern");
+  };
   while (i2 < tokens.length) {
     var char = tryConsume("CHAR");
     var name = tryConsume("NAME");
@@ -7562,13 +7306,11 @@ function parse(str, options) {
   }
   return result;
 }
-__name(parse, "parse");
 function match(str, options) {
   var keys = [];
   var re = pathToRegexp(str, keys, options);
   return regexpToFunction(re, keys, options);
 }
-__name(match, "match");
 function regexpToFunction(re, keys, options) {
   if (options === void 0) {
     options = {};
@@ -7582,7 +7324,7 @@ function regexpToFunction(re, keys, options) {
       return false;
     var path = m2[0], index = m2.index;
     var params = /* @__PURE__ */ Object.create(null);
-    var _loop_1 = /* @__PURE__ */ __name(function(i22) {
+    var _loop_1 = function(i22) {
       if (m2[i22] === void 0)
         return "continue";
       var key = keys[i22 - 1];
@@ -7593,22 +7335,19 @@ function regexpToFunction(re, keys, options) {
       } else {
         params[key.name] = decode(m2[i22], key);
       }
-    }, "_loop_1");
+    };
     for (var i2 = 1; i2 < m2.length; i2++) {
       _loop_1(i2);
     }
     return { path, index, params };
   };
 }
-__name(regexpToFunction, "regexpToFunction");
 function escapeString(str) {
   return str.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1");
 }
-__name(escapeString, "escapeString");
 function flags(options) {
   return options && options.sensitive ? "" : "i";
 }
-__name(flags, "flags");
 function regexpToRegexp(path, keys) {
   if (!keys)
     return path;
@@ -7628,18 +7367,15 @@ function regexpToRegexp(path, keys) {
   }
   return path;
 }
-__name(regexpToRegexp, "regexpToRegexp");
 function arrayToRegexp(paths, keys, options) {
   var parts = paths.map(function(path) {
     return pathToRegexp(path, keys, options).source;
   });
   return new RegExp("(?:".concat(parts.join("|"), ")"), flags(options));
 }
-__name(arrayToRegexp, "arrayToRegexp");
 function stringToRegexp(path, keys, options) {
   return tokensToRegexp(parse(path, options), keys, options);
 }
-__name(stringToRegexp, "stringToRegexp");
 function tokensToRegexp(tokens, keys, options) {
   if (options === void 0) {
     options = {};
@@ -7694,7 +7430,6 @@ function tokensToRegexp(tokens, keys, options) {
   }
   return new RegExp(route, flags(options));
 }
-__name(tokensToRegexp, "tokensToRegexp");
 function pathToRegexp(path, keys, options) {
   if (path instanceof RegExp)
     return regexpToRegexp(path, keys);
@@ -7702,7 +7437,6 @@ function pathToRegexp(path, keys, options) {
     return arrayToRegexp(path, keys, options);
   return stringToRegexp(path, keys, options);
 }
-__name(pathToRegexp, "pathToRegexp");
 var escapeRegex = /[.+?^${}()|[\]\\]/g;
 function* executeRequest(request, relativePathname) {
   for (const route of [...routes].reverse()) {
@@ -7751,16 +7485,15 @@ function* executeRequest(request, relativePathname) {
     }
   }
 }
-__name(executeRequest, "executeRequest");
 function pages_template_plugin_default(pluginArgs) {
-  const onRequest210 = /* @__PURE__ */ __name(async (workerContext) => {
+  const onRequest210 = async (workerContext) => {
     let { request } = workerContext;
     const { env, next } = workerContext;
     let { data } = workerContext;
     const url = new URL(request.url);
     const relativePathname = `/${url.pathname.replace(workerContext.functionPath, "") || ""}`.replace(/^\/\//, "/");
     const handlerIterator = executeRequest(request, relativePathname);
-    const pluginNext = /* @__PURE__ */ __name(async (input, init) => {
+    const pluginNext = async (input, init) => {
       if (input !== void 0) {
         let url2 = input;
         if (typeof input === "string") {
@@ -7795,44 +7528,38 @@ function pages_template_plugin_default(pluginArgs) {
       } else {
         return next(request);
       }
-    }, "pluginNext");
+    };
     return pluginNext();
-  }, "onRequest2");
+  };
   return onRequest210;
 }
-__name(pages_template_plugin_default, "pages_template_plugin_default");
-var cloneResponse = /* @__PURE__ */ __name((response) => (
+var cloneResponse = (response) => (
   // https://fetch.spec.whatwg.org/#null-body-status
   new Response(
     [101, 204, 205, 304].includes(response.status) ? null : response.body,
     response
   )
-), "cloneResponse");
+);
 
 // ../../node_modules/@sentry/utils/esm/is.js
 var objectToString2 = Object.prototype.toString;
 function isBuiltin2(wat, className) {
   return objectToString2.call(wat) === `[object ${className}]`;
 }
-__name(isBuiltin2, "isBuiltin");
 function isPlainObject2(wat) {
   return isBuiltin2(wat, "Object");
 }
-__name(isPlainObject2, "isPlainObject");
 function isThenable2(wat) {
   return Boolean(wat && wat.then && typeof wat.then === "function");
 }
-__name(isThenable2, "isThenable");
 function isNaN3(wat) {
   return typeof wat === "number" && wat !== wat;
 }
-__name(isNaN3, "isNaN");
 
 // ../../node_modules/@sentry/utils/esm/worldwide.js
 function isGlobalObj2(obj) {
   return obj && obj.Math == Math ? obj : void 0;
 }
-__name(isGlobalObj2, "isGlobalObj");
 var GLOBAL_OBJ2 = typeof globalThis == "object" && isGlobalObj2(globalThis) || // eslint-disable-next-line no-restricted-globals
 typeof window == "object" && isGlobalObj2(window) || typeof self == "object" && isGlobalObj2(self) || typeof global == "object" && isGlobalObj2(global) || /* @__PURE__ */ (function() {
   return this;
@@ -7843,7 +7570,6 @@ function getGlobalSingleton2(name, creator, obj) {
   const singleton = __SENTRY__[name] || (__SENTRY__[name] = creator());
   return singleton;
 }
-__name(getGlobalSingleton2, "getGlobalSingleton");
 
 // ../../node_modules/@sentry/utils/esm/debug-build.js
 var DEBUG_BUILD = typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__;
@@ -7880,17 +7606,16 @@ function consoleSandbox2(callback) {
     });
   }
 }
-__name(consoleSandbox2, "consoleSandbox");
 function makeLogger2() {
   let enabled = false;
   const logger4 = {
-    enable: /* @__PURE__ */ __name(() => {
+    enable: () => {
       enabled = true;
-    }, "enable"),
-    disable: /* @__PURE__ */ __name(() => {
+    },
+    disable: () => {
       enabled = false;
-    }, "disable"),
-    isEnabled: /* @__PURE__ */ __name(() => enabled, "isEnabled")
+    },
+    isEnabled: () => enabled
   };
   if (DEBUG_BUILD) {
     CONSOLE_LEVELS2.forEach((name) => {
@@ -7909,7 +7634,6 @@ function makeLogger2() {
   }
   return logger4;
 }
-__name(makeLogger2, "makeLogger");
 var logger2 = makeLogger2();
 
 // ../../node_modules/@sentry/utils/esm/object.js
@@ -7917,7 +7641,6 @@ function dropUndefinedKeys2(inputValue) {
   const memoizationMap = /* @__PURE__ */ new Map();
   return _dropUndefinedKeys2(inputValue, memoizationMap);
 }
-__name(dropUndefinedKeys2, "dropUndefinedKeys");
 function _dropUndefinedKeys2(inputValue, memoizationMap) {
   if (isPojo(inputValue)) {
     const memoVal = memoizationMap.get(inputValue);
@@ -7947,7 +7670,6 @@ function _dropUndefinedKeys2(inputValue, memoizationMap) {
   }
   return inputValue;
 }
-__name(_dropUndefinedKeys2, "_dropUndefinedKeys");
 function isPojo(input) {
   if (!isPlainObject2(input)) {
     return false;
@@ -7959,7 +7681,6 @@ function isPojo(input) {
     return true;
   }
 }
-__name(isPojo, "isPojo");
 
 // ../../node_modules/@sentry/utils/esm/stacktrace.js
 var defaultFunctionName2 = "<anonymous>";
@@ -7973,7 +7694,6 @@ function getFunctionName2(fn) {
     return defaultFunctionName2;
   }
 }
-__name(getFunctionName2, "getFunctionName");
 
 // ../../node_modules/@sentry/utils/esm/instrument/_handlers.js
 var handlers = {};
@@ -7982,14 +7702,12 @@ function addHandler(type, handler2) {
   handlers[type] = handlers[type] || [];
   handlers[type].push(handler2);
 }
-__name(addHandler, "addHandler");
 function maybeInstrument(type, instrumentFn) {
   if (!instrumented[type]) {
     instrumentFn();
     instrumented[type] = true;
   }
 }
-__name(maybeInstrument, "maybeInstrument");
 function triggerHandlers(type, data) {
   const typeHandlers = type && handlers[type];
   if (!typeHandlers) {
@@ -8009,23 +7727,22 @@ Error:`,
     }
   }
 }
-__name(triggerHandlers, "triggerHandlers");
 
 // ../../node_modules/@sentry/utils/esm/misc.js
 function uuid42() {
   const gbl = GLOBAL_OBJ2;
   const crypto2 = gbl.crypto || gbl.msCrypto;
-  let getRandomByte = /* @__PURE__ */ __name(() => Math.random() * 16, "getRandomByte");
+  let getRandomByte = () => Math.random() * 16;
   try {
     if (crypto2 && crypto2.randomUUID) {
       return crypto2.randomUUID().replace(/-/g, "");
     }
     if (crypto2 && crypto2.getRandomValues) {
-      getRandomByte = /* @__PURE__ */ __name(() => {
+      getRandomByte = () => {
         const typedArray = new Uint8Array(1);
         crypto2.getRandomValues(typedArray);
         return typedArray[0];
-      }, "getRandomByte");
+      };
     }
   } catch (_) {
   }
@@ -8037,11 +7754,9 @@ function uuid42() {
     )
   );
 }
-__name(uuid42, "uuid4");
 function arrayify2(maybeArray) {
   return Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 }
-__name(arrayify2, "arrayify");
 
 // ../../node_modules/@sentry/utils/esm/instrument/globalError.js
 var _oldOnErrorHandler = null;
@@ -8050,7 +7765,6 @@ function addGlobalErrorInstrumentationHandler(handler2) {
   addHandler(type, handler2);
   maybeInstrument(type, instrumentError);
 }
-__name(addGlobalErrorInstrumentationHandler, "addGlobalErrorInstrumentationHandler");
 function instrumentError() {
   _oldOnErrorHandler = GLOBAL_OBJ2.onerror;
   GLOBAL_OBJ2.onerror = function(msg, url, line, column, error) {
@@ -8069,7 +7783,6 @@ function instrumentError() {
   };
   GLOBAL_OBJ2.onerror.__SENTRY_INSTRUMENTED__ = true;
 }
-__name(instrumentError, "instrumentError");
 
 // ../../node_modules/@sentry/utils/esm/instrument/globalUnhandledRejection.js
 var _oldOnUnhandledRejectionHandler = null;
@@ -8078,7 +7791,6 @@ function addGlobalUnhandledRejectionInstrumentationHandler(handler2) {
   addHandler(type, handler2);
   maybeInstrument(type, instrumentUnhandledRejection);
 }
-__name(addGlobalUnhandledRejectionInstrumentationHandler, "addGlobalUnhandledRejectionInstrumentationHandler");
 function instrumentUnhandledRejection() {
   _oldOnUnhandledRejectionHandler = GLOBAL_OBJ2.onunhandledrejection;
   GLOBAL_OBJ2.onunhandledrejection = function(e2) {
@@ -8091,23 +7803,19 @@ function instrumentUnhandledRejection() {
   };
   GLOBAL_OBJ2.onunhandledrejection.__SENTRY_INSTRUMENTED__ = true;
 }
-__name(instrumentUnhandledRejection, "instrumentUnhandledRejection");
 
 // ../../node_modules/@sentry/utils/esm/env.js
 function isBrowserBundle2() {
   return typeof __SENTRY_BROWSER_BUNDLE__ !== "undefined" && !!__SENTRY_BROWSER_BUNDLE__;
 }
-__name(isBrowserBundle2, "isBrowserBundle");
 
 // ../../node_modules/@sentry/utils/esm/node.js
 function isNodeEnv2() {
   return !isBrowserBundle2() && Object.prototype.toString.call(typeof process !== "undefined" ? process : 0) === "[object process]";
 }
-__name(isNodeEnv2, "isNodeEnv");
 function dynamicRequire2(mod, request) {
   return mod.require(request);
 }
-__name(dynamicRequire2, "dynamicRequire");
 function loadModule(moduleName) {
   let mod;
   try {
@@ -8121,7 +7829,6 @@ function loadModule(moduleName) {
   }
   return mod;
 }
-__name(loadModule, "loadModule");
 
 // ../../node_modules/@sentry/utils/esm/syncpromise.js
 var States2;
@@ -8134,9 +7841,6 @@ var States2;
   States3[States3["REJECTED"] = REJECTED] = "REJECTED";
 })(States2 || (States2 = {}));
 var SyncPromise2 = class _SyncPromise {
-  static {
-    __name(this, "SyncPromise");
-  }
   constructor(executor) {
     _SyncPromise.prototype.__init.call(this);
     _SyncPromise.prototype.__init2.call(this);
@@ -8270,7 +7974,6 @@ var ONE_SECOND_IN_MS = 1e3;
 function dateTimestampInSeconds2() {
   return Date.now() / ONE_SECOND_IN_MS;
 }
-__name(dateTimestampInSeconds2, "dateTimestampInSeconds");
 function createUnixTimestampInSecondsFunc() {
   const { performance } = GLOBAL_OBJ2;
   if (!performance || !performance.now) {
@@ -8282,7 +7985,6 @@ function createUnixTimestampInSecondsFunc() {
     return (timeOrigin + performance.now()) / ONE_SECOND_IN_MS;
   };
 }
-__name(createUnixTimestampInSecondsFunc, "createUnixTimestampInSecondsFunc");
 var timestampInSeconds2 = createUnixTimestampInSecondsFunc();
 var _browserPerformanceTimeOriginMode2;
 var browserPerformanceTimeOrigin2 = (() => {
@@ -8325,7 +8027,6 @@ function generateSentryTraceHeader(traceId = uuid42(), spanId = uuid42().substri
   }
   return `${traceId}-${spanId}${sampledString}`;
 }
-__name(generateSentryTraceHeader, "generateSentryTraceHeader");
 
 // ../../node_modules/@sentry/core/esm/debug-build.js
 var DEBUG_BUILD2 = typeof __SENTRY_DEBUG__ === "undefined" || __SENTRY_DEBUG__;
@@ -8337,7 +8038,6 @@ var DEFAULT_ENVIRONMENT = "production";
 function getGlobalEventProcessors2() {
   return getGlobalSingleton2("globalEventProcessors", () => []);
 }
-__name(getGlobalEventProcessors2, "getGlobalEventProcessors");
 function notifyEventProcessors(processors, event, hint, index = 0) {
   return new SyncPromise2((resolve, reject) => {
     const processor = processors[index];
@@ -8354,7 +8054,6 @@ function notifyEventProcessors(processors, event, hint, index = 0) {
     }
   });
 }
-__name(notifyEventProcessors, "notifyEventProcessors");
 
 // ../../node_modules/@sentry/core/esm/session.js
 function makeSession2(context) {
@@ -8368,14 +8067,13 @@ function makeSession2(context) {
     status: "ok",
     errors: 0,
     ignoreDuration: false,
-    toJSON: /* @__PURE__ */ __name(() => sessionToJSON2(session), "toJSON")
+    toJSON: () => sessionToJSON2(session)
   };
   if (context) {
     updateSession2(session, context);
   }
   return session;
 }
-__name(makeSession2, "makeSession");
 function updateSession2(session, context = {}) {
   if (context.user) {
     if (!session.ipAddress && context.user.ip_address) {
@@ -8431,7 +8129,6 @@ function updateSession2(session, context = {}) {
     session.status = context.status;
   }
 }
-__name(updateSession2, "updateSession");
 function closeSession2(session, status) {
   let context = {};
   if (status) {
@@ -8441,7 +8138,6 @@ function closeSession2(session, status) {
   }
   updateSession2(session, context);
 }
-__name(closeSession2, "closeSession");
 function sessionToJSON2(session) {
   return dropUndefinedKeys2({
     sid: `${session.sid}`,
@@ -8462,7 +8158,6 @@ function sessionToJSON2(session) {
     }
   });
 }
-__name(sessionToJSON2, "sessionToJSON");
 
 // ../../node_modules/@sentry/core/esm/utils/spanUtils.js
 var TRACE_FLAG_NONE = 0;
@@ -8481,13 +8176,11 @@ function spanToTraceContext(span) {
     origin
   });
 }
-__name(spanToTraceContext, "spanToTraceContext");
 function spanToTraceHeader(span) {
   const { traceId, spanId } = span.spanContext();
   const sampled = spanIsSampled(span);
   return generateSentryTraceHeader(traceId, spanId, sampled);
 }
-__name(spanToTraceHeader, "spanToTraceHeader");
 function spanTimeInputToSeconds(input) {
   if (typeof input === "number") {
     return ensureTimestampInSeconds(input);
@@ -8500,12 +8193,10 @@ function spanTimeInputToSeconds(input) {
   }
   return timestampInSeconds2();
 }
-__name(spanTimeInputToSeconds, "spanTimeInputToSeconds");
 function ensureTimestampInSeconds(timestamp) {
   const isMs = timestamp > 9999999999;
   return isMs ? timestamp / 1e3 : timestamp;
 }
-__name(ensureTimestampInSeconds, "ensureTimestampInSeconds");
 function spanToJSON(span) {
   if (spanIsSpanClass(span)) {
     return span.getSpanJSON();
@@ -8515,32 +8206,26 @@ function spanToJSON(span) {
   }
   return {};
 }
-__name(spanToJSON, "spanToJSON");
 function spanIsSpanClass(span) {
   return typeof span.getSpanJSON === "function";
 }
-__name(spanIsSpanClass, "spanIsSpanClass");
 function spanIsSampled(span) {
   const { traceFlags } = span.spanContext();
   return Boolean(traceFlags & TRACE_FLAG_SAMPLED);
 }
-__name(spanIsSampled, "spanIsSampled");
 
 // ../../node_modules/@sentry/core/esm/exports.js
 function getClient() {
   return getCurrentHub2().getClient();
 }
-__name(getClient, "getClient");
 function getCurrentScope() {
   return getCurrentHub2().getScope();
 }
-__name(getCurrentScope, "getCurrentScope");
 
 // ../../node_modules/@sentry/core/esm/utils/getRootSpan.js
 function getRootSpan(span) {
   return span.transaction;
 }
-__name(getRootSpan, "getRootSpan");
 
 // ../../node_modules/@sentry/core/esm/tracing/dynamicSamplingContext.js
 function getDynamicSamplingContextFromClient(trace_id, client, scope) {
@@ -8557,7 +8242,6 @@ function getDynamicSamplingContextFromClient(trace_id, client, scope) {
   client.emit && client.emit("createDsc", dsc);
   return dsc;
 }
-__name(getDynamicSamplingContextFromClient, "getDynamicSamplingContextFromClient");
 function getDynamicSamplingContextFromSpan(span) {
   const client = getClient();
   if (!client) {
@@ -8584,7 +8268,6 @@ function getDynamicSamplingContextFromSpan(span) {
   client.emit && client.emit("createDsc", dsc);
   return dsc;
 }
-__name(getDynamicSamplingContextFromSpan, "getDynamicSamplingContextFromSpan");
 
 // ../../node_modules/@sentry/core/esm/utils/applyScopeDataToEvent.js
 function applyScopeDataToEvent(event, data) {
@@ -8597,7 +8280,6 @@ function applyScopeDataToEvent(event, data) {
   applyBreadcrumbsToEvent(event, breadcrumbs);
   applySdkMetadataToEvent(event, sdkProcessingMetadata);
 }
-__name(applyScopeDataToEvent, "applyScopeDataToEvent");
 function applyDataToEvent(event, data) {
   const {
     extra,
@@ -8631,19 +8313,16 @@ function applyDataToEvent(event, data) {
     event.transaction = transactionName;
   }
 }
-__name(applyDataToEvent, "applyDataToEvent");
 function applyBreadcrumbsToEvent(event, breadcrumbs) {
   const mergedBreadcrumbs = [...event.breadcrumbs || [], ...breadcrumbs];
   event.breadcrumbs = mergedBreadcrumbs.length ? mergedBreadcrumbs : void 0;
 }
-__name(applyBreadcrumbsToEvent, "applyBreadcrumbsToEvent");
 function applySdkMetadataToEvent(event, sdkProcessingMetadata) {
   event.sdkProcessingMetadata = {
     ...event.sdkProcessingMetadata,
     ...sdkProcessingMetadata
   };
 }
-__name(applySdkMetadataToEvent, "applySdkMetadataToEvent");
 function applySpanToEvent(event, span) {
   event.contexts = { trace: spanToTraceContext(span), ...event.contexts };
   const rootSpan = getRootSpan(span);
@@ -8658,7 +8337,6 @@ function applySpanToEvent(event, span) {
     }
   }
 }
-__name(applySpanToEvent, "applySpanToEvent");
 function applyFingerprintToEvent(event, fingerprint) {
   event.fingerprint = event.fingerprint ? arrayify2(event.fingerprint) : [];
   if (fingerprint) {
@@ -8668,14 +8346,10 @@ function applyFingerprintToEvent(event, fingerprint) {
     delete event.fingerprint;
   }
 }
-__name(applyFingerprintToEvent, "applyFingerprintToEvent");
 
 // ../../node_modules/@sentry/core/esm/scope.js
 var DEFAULT_MAX_BREADCRUMBS2 = 100;
 var Scope2 = class _Scope {
-  static {
-    __name(this, "Scope");
-  }
   /** Flag if notifying is happening. */
   /** Callback for client to receive scope changes. */
   /** Callback list that will be called after {@link applyToEvent}. */
@@ -9208,7 +8882,6 @@ function generatePropagationContext() {
     spanId: uuid42().substring(16)
   };
 }
-__name(generatePropagationContext, "generatePropagationContext");
 
 // ../../node_modules/@sentry/core/esm/version.js
 var SDK_VERSION = "7.120.4";
@@ -9217,9 +8890,6 @@ var SDK_VERSION = "7.120.4";
 var API_VERSION2 = parseFloat(SDK_VERSION);
 var DEFAULT_BREADCRUMBS2 = 100;
 var Hub2 = class {
-  static {
-    __name(this, "Hub");
-  }
   /** Is a {@link Layer}[] containing the client and scope */
   /** Contains the last event id of a captured event.  */
   /**
@@ -9697,14 +9367,12 @@ function getMainCarrier2() {
   };
   return GLOBAL_OBJ2;
 }
-__name(getMainCarrier2, "getMainCarrier");
 function makeMain2(hub) {
   const registry = getMainCarrier2();
   const oldHub = getHubFromCarrier2(registry);
   setHubOnCarrier2(registry, hub);
   return oldHub;
 }
-__name(makeMain2, "makeMain");
 function getCurrentHub2() {
   const registry = getMainCarrier2();
   if (registry.__SENTRY__ && registry.__SENTRY__.acs) {
@@ -9715,7 +9383,6 @@ function getCurrentHub2() {
   }
   return getGlobalHub(registry);
 }
-__name(getCurrentHub2, "getCurrentHub");
 function getGlobalHub(registry = getMainCarrier2()) {
   if (!hasHubOnCarrier2(registry) || // eslint-disable-next-line deprecation/deprecation
   getHubFromCarrier2(registry).isOlderThan(API_VERSION2)) {
@@ -9723,22 +9390,18 @@ function getGlobalHub(registry = getMainCarrier2()) {
   }
   return getHubFromCarrier2(registry);
 }
-__name(getGlobalHub, "getGlobalHub");
 function hasHubOnCarrier2(carrier) {
   return !!(carrier && carrier.__SENTRY__ && carrier.__SENTRY__.hub);
 }
-__name(hasHubOnCarrier2, "hasHubOnCarrier");
 function getHubFromCarrier2(carrier) {
   return getGlobalSingleton2("hub", () => new Hub2(), carrier);
 }
-__name(getHubFromCarrier2, "getHubFromCarrier");
 function setHubOnCarrier2(carrier, hub) {
   if (!carrier) return false;
   const __SENTRY__ = carrier.__SENTRY__ = carrier.__SENTRY__ || {};
   __SENTRY__.hub = hub;
   return true;
 }
-__name(setHubOnCarrier2, "setHubOnCarrier");
 
 // ../../node_modules/@sentry/core/esm/tracing/utils.js
 function getActiveTransaction(maybeHub) {
@@ -9746,7 +9409,6 @@ function getActiveTransaction(maybeHub) {
   const scope = hub.getScope();
   return scope.getTransaction();
 }
-__name(getActiveTransaction, "getActiveTransaction");
 
 // ../../node_modules/@sentry/core/esm/tracing/errors.js
 var errorsInstrumented = false;
@@ -9758,7 +9420,6 @@ function registerErrorInstrumentation() {
   addGlobalErrorInstrumentationHandler(errorCallback);
   addGlobalUnhandledRejectionInstrumentationHandler(errorCallback);
 }
-__name(registerErrorInstrumentation, "registerErrorInstrumentation");
 function errorCallback() {
   const activeTransaction = getActiveTransaction();
   if (activeTransaction) {
@@ -9767,7 +9428,6 @@ function errorCallback() {
     activeTransaction.setStatus(status);
   }
 }
-__name(errorCallback, "errorCallback");
 errorCallback.tag = "sentry_tracingErrorCallback";
 
 // ../../node_modules/@sentry/core/esm/tracing/spanstatus.js
@@ -9844,7 +9504,6 @@ function getSpanStatusFromHttpCode(httpStatus) {
   }
   return "unknown_error";
 }
-__name(getSpanStatusFromHttpCode, "getSpanStatusFromHttpCode");
 function setHttpStatus(span, httpStatus) {
   span.setTag("http.status_code", String(httpStatus));
   span.setData("http.response.status_code", httpStatus);
@@ -9853,7 +9512,6 @@ function setHttpStatus(span, httpStatus) {
     span.setStatus(spanStatus);
   }
 }
-__name(setHttpStatus, "setHttpStatus");
 
 // ../../node_modules/@sentry/core/esm/utils/hasTracingEnabled.js
 function hasTracingEnabled(maybeOptions) {
@@ -9864,7 +9522,6 @@ function hasTracingEnabled(maybeOptions) {
   const options = maybeOptions || client && client.getOptions();
   return !!options && (options.enableTracing || "tracesSampleRate" in options || "tracesSampler" in options);
 }
-__name(hasTracingEnabled, "hasTracingEnabled");
 
 // ../../node_modules/@sentry/core/esm/tracing/trace.js
 var SCOPE_ON_START_SPAN_FIELD = "_sentryScope";
@@ -9875,14 +9532,12 @@ function getCapturedScopesOnSpan(span) {
     isolationScope: span[ISOLATION_SCOPE_ON_START_SPAN_FIELD]
   };
 }
-__name(getCapturedScopesOnSpan, "getCapturedScopesOnSpan");
 
 // ../../node_modules/@sentry/core/esm/metrics/metric-summary.js
 var SPAN_METRIC_SUMMARY;
 function getMetricStorageForSpan(span) {
   return SPAN_METRIC_SUMMARY ? SPAN_METRIC_SUMMARY.get(span) : void 0;
 }
-__name(getMetricStorageForSpan, "getMetricStorageForSpan");
 function getMetricSummaryJsonForSpan(span) {
   const storage = getMetricStorageForSpan(span);
   if (!storage) {
@@ -9897,7 +9552,6 @@ function getMetricSummaryJsonForSpan(span) {
   }
   return output;
 }
-__name(getMetricSummaryJsonForSpan, "getMetricSummaryJsonForSpan");
 
 // ../../node_modules/@sentry/core/esm/semanticAttributes.js
 var SEMANTIC_ATTRIBUTE_SENTRY_SOURCE = "sentry.source";
@@ -9908,9 +9562,6 @@ var SEMANTIC_ATTRIBUTE_PROFILE_ID = "profile_id";
 
 // ../../node_modules/@sentry/core/esm/tracing/span.js
 var SpanRecorder = class {
-  static {
-    __name(this, "SpanRecorder");
-  }
   constructor(maxlen = 1e3) {
     this._maxlen = maxlen;
     this.spans = [];
@@ -9930,9 +9581,6 @@ var SpanRecorder = class {
   }
 };
 var Span = class _Span {
-  static {
-    __name(this, "Span");
-  }
   /**
    * Tags for the span.
    * @deprecated Use `spanToJSON(span).atttributes` instead.
@@ -10436,9 +10084,6 @@ var Span = class _Span {
 
 // ../../node_modules/@sentry/core/esm/tracing/transaction.js
 var Transaction = class extends Span {
-  static {
-    __name(this, "Transaction");
-  }
   /**
    * The reference to the current hub.
    */
@@ -10751,7 +10396,6 @@ function sampleTransaction(transaction, options, samplingContext) {
   logger2.log(`[Tracing] starting ${transaction.op} transaction - ${spanToJSON(transaction).description}`);
   return transaction;
 }
-__name(sampleTransaction, "sampleTransaction");
 function isValidSampleRate(rate) {
   if (isNaN3(rate) || !(typeof rate === "number" || typeof rate === "boolean")) {
     DEBUG_BUILD2 && logger2.warn(
@@ -10767,7 +10411,6 @@ function isValidSampleRate(rate) {
   }
   return true;
 }
-__name(isValidSampleRate, "isValidSampleRate");
 
 // ../../node_modules/@sentry/core/esm/tracing/hubextensions.js
 function traceHeaders() {
@@ -10777,7 +10420,6 @@ function traceHeaders() {
     "sentry-trace": spanToTraceHeader(span)
   } : {};
 }
-__name(traceHeaders, "traceHeaders");
 function _startTransaction(transactionContext, customSamplingContext) {
   const client = this.getClient();
   const options = client && client.getOptions() || {};
@@ -10810,7 +10452,6 @@ The transaction will not be sampled. Please use the ${configInstrumenter} instru
   }
   return transaction;
 }
-__name(_startTransaction, "_startTransaction");
 function addTracingExtensions() {
   const carrier = getMainCarrier2();
   if (!carrier.__SENTRY__) {
@@ -10825,7 +10466,6 @@ function addTracingExtensions() {
   }
   registerErrorInstrumentation();
 }
-__name(addTracingExtensions, "addTracingExtensions");
 
 // ../../node_modules/@sentry-internal/tracing/esm/extensions.js
 function _autoloadDatabaseIntegrations() {
@@ -10862,14 +10502,12 @@ function _autoloadDatabaseIntegrations() {
     carrier.__SENTRY__.integrations = [...carrier.__SENTRY__.integrations || [], ...mappedPackages];
   }
 }
-__name(_autoloadDatabaseIntegrations, "_autoloadDatabaseIntegrations");
 function addExtensionMethods() {
   addTracingExtensions();
   if (isNodeEnv2()) {
     _autoloadDatabaseIntegrations();
   }
 }
-__name(addExtensionMethods, "addExtensionMethods");
 
 // ../../node_modules/@sentry/tracing/esm/index.js
 if (typeof __SENTRY_TRACING__ === "undefined" || __SENTRY_TRACING__) {
@@ -10909,7 +10547,6 @@ function parseExpireOption(option) {
   const duration = Number(match2[1]) * (match2[2] === "h" ? HOUR_MS : DAY_MS);
   return duration <= MAX_EXPIRE_MS ? duration : null;
 }
-__name(parseExpireOption, "parseExpireOption");
 function normalizeFileExpiryConfig(raw = {}) {
   const config = raw && typeof raw === "object" ? raw : {};
   const options = Array.isArray(config.options) ? config.options.filter((option) => parseExpireOption(option) !== null) : DEFAULT_FILE_EXPIRY_CONFIG.options;
@@ -10922,7 +10559,6 @@ function normalizeFileExpiryConfig(raw = {}) {
     options: options.length > 0 ? options : [EXPIRE_FOREVER]
   };
 }
-__name(normalizeFileExpiryConfig, "normalizeFileExpiryConfig");
 function validateFileExpiryConfig(raw) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.options)) {
     return { error: "fileExpiry.options must be an array" };
@@ -10954,7 +10590,6 @@ function validateFileExpiryConfig(raw) {
     }
   };
 }
-__name(validateFileExpiryConfig, "validateFileExpiryConfig");
 function resolveExpiresAt(config, requested, now = Date.now()) {
   if (!config?.enabled) {
     return { expiresAt: null };
@@ -10969,21 +10604,17 @@ function resolveExpiresAt(config, requested, now = Date.now()) {
   const duration = parseExpireOption(option);
   return { expiresAt: duration ? now + duration : null };
 }
-__name(resolveExpiresAt, "resolveExpiresAt");
 function getExpiresAt(metadata) {
   const expiresAt = Number(metadata?.ExpiresAt);
   return metadata?.ExpiresAt != null && Number.isFinite(expiresAt) ? expiresAt : null;
 }
-__name(getExpiresAt, "getExpiresAt");
 function isMissingRecord(record) {
   return !record || record.value === null || record.value === void 0;
 }
-__name(isMissingRecord, "isMissingRecord");
 function isExpired(metadata, now = Date.now()) {
   const expiresAt = getExpiresAt(metadata);
   return expiresAt !== null && expiresAt <= now;
 }
-__name(isExpired, "isExpired");
 function capCacheControl(cacheControl, expiresAt, now = Date.now()) {
   if (!cacheControl || expiresAt === null || expiresAt === void 0) {
     return cacheControl;
@@ -10995,7 +10626,6 @@ function capCacheControl(cacheControl, expiresAt, now = Date.now()) {
   const remaining = Math.max(0, Math.floor((expiresAt - now) / 1e3));
   return cacheControl.replace(/\bpublic\b/, "private").replace(match2[0], `max-age=${Math.min(remaining, Number(match2[1]), MAX_EXPIRING_CACHE_SECONDS)}`);
 }
-__name(capCacheControl, "capCacheControl");
 function buildExpiringFileEtag(metadata) {
   const source = [metadata?.TimeStamp, metadata?.FileSizeBytes ?? metadata?.FileSize, metadata?.FileName, metadata?.FileType].join("\n");
   let hash = 2166136261;
@@ -11005,7 +10635,6 @@ function buildExpiringFileEtag(metadata) {
   }
   return `"exp-${(hash >>> 0).toString(36)}"`;
 }
-__name(buildExpiringFileEtag, "buildExpiringFileEtag");
 function etagMatches(ifNoneMatch, etag) {
   if (!ifNoneMatch || !etag) {
     return false;
@@ -11015,11 +10644,9 @@ function etagMatches(ifNoneMatch, etag) {
     return candidate === "*" || candidate === etag;
   });
 }
-__name(etagMatches, "etagMatches");
 function buildExpiryMarkerKey(expiresAt, fileId) {
   return `${EXPIRY_MARKER_PREFIX}${String(expiresAt).padStart(MARKER_TIME_WIDTH, "0")}@${fileId}`;
 }
-__name(buildExpiryMarkerKey, "buildExpiryMarkerKey");
 function parseExpiryMarkerKey(key) {
   if (!key.startsWith(EXPIRY_MARKER_PREFIX)) {
     return null;
@@ -11033,25 +10660,21 @@ function parseExpiryMarkerKey(key) {
   }
   return { expiresAt, fileId };
 }
-__name(parseExpiryMarkerKey, "parseExpiryMarkerKey");
 var DEFAULT_SUBREQUEST_BUDGET = 45;
 var FIXED_SUBREQUESTS = 3;
 function getSubrequestBudget(env) {
   const configured = Number(env.EXPIRY_CLEANUP_SUBREQUESTS);
   return Number.isFinite(configured) && configured > FIXED_SUBREQUESTS ? configured : DEFAULT_SUBREQUEST_BUDGET;
 }
-__name(getSubrequestBudget, "getSubrequestBudget");
 
 // ../../functions/utils/uploadFormat.js
 var MAX_UPLOAD_EXTENSIONS = 200;
 function normalizeUploadExtension(value) {
   return typeof value === "string" ? value.trim().toLowerCase().replace(/^\./, "") : "";
 }
-__name(normalizeUploadExtension, "normalizeUploadExtension");
 function isValidUploadExtension(value) {
   return typeof value === "string" && value.length <= 32 && /^[a-z0-9][a-z0-9+_-]*(?:\.[a-z0-9][a-z0-9+_-]*)*$/.test(value);
 }
-__name(isValidUploadExtension, "isValidUploadExtension");
 function normalizeUploadFormatConfig(raw) {
   return {
     enabled: raw?.enabled === true,
@@ -11059,7 +10682,6 @@ function normalizeUploadFormatConfig(raw) {
     extensions: [...new Set((Array.isArray(raw?.extensions) ? raw.extensions : []).map(normalizeUploadExtension).filter(isValidUploadExtension))]
   };
 }
-__name(normalizeUploadFormatConfig, "normalizeUploadFormatConfig");
 function validateUploadFormatConfig(raw) {
   if (!raw || typeof raw.enabled !== "boolean" || !["whitelist", "blacklist"].includes(raw.mode) || !Array.isArray(raw.extensions)) {
     return { error: "Invalid fileFormat configuration" };
@@ -11077,7 +10699,6 @@ function validateUploadFormatConfig(raw) {
   }
   return { config };
 }
-__name(validateUploadFormatConfig, "validateUploadFormatConfig");
 function isUploadFormatAllowed(fileName, raw) {
   const config = normalizeUploadFormatConfig(raw);
   if (!config.enabled) return true;
@@ -11085,13 +10706,9 @@ function isUploadFormatAllowed(fileName, raw) {
   const matched = config.extensions.some((extension) => basename2.length > extension.length + 1 && basename2.endsWith(`.${extension}`));
   return config.mode === "whitelist" ? matched : !matched;
 }
-__name(isUploadFormatAllowed, "isUploadFormatAllowed");
 
 // ../../functions/utils/d1Database.js
 var D1Database = class {
-  static {
-    __name(this, "D1Database");
-  }
   constructor(db) {
     this.db = db;
   }
@@ -11106,7 +10723,6 @@ function getPrefixUpperBound(prefix) {
   }
   return null;
 }
-__name(getPrefixUpperBound, "getPrefixUpperBound");
 D1Database.prototype.putFile = function(fileId, value, options) {
   value = value || "";
   options = options || {};
@@ -11454,11 +11070,7 @@ function createDatabaseAdapter(env) {
     return null;
   }
 }
-__name(createDatabaseAdapter, "createDatabaseAdapter");
 var KVAdapter = class {
-  static {
-    __name(this, "KVAdapter");
-  }
   constructor(kv) {
     this.kv = kv;
   }
@@ -11559,7 +11171,6 @@ function getDatabase(env) {
   }
   return adapter;
 }
-__name(getDatabase, "getDatabase");
 function checkDatabaseConfig(env) {
   var hasD1 = env.img_d1 && typeof env.img_d1.prepare === "function";
   var hasKV = env.img_url && typeof env.img_url.get === "function";
@@ -11571,13 +11182,9 @@ function checkDatabaseConfig(env) {
     configured: hasD1 || hasKV
   };
 }
-__name(checkDatabaseConfig, "checkDatabaseConfig");
 
 // ../../functions/utils/storage/webdavAPI.js
 var WebDAVAPI = class {
-  static {
-    __name(this, "WebDAVAPI");
-  }
   constructor(config = {}) {
     const baseUrl = config.baseUrl;
     if (!baseUrl) {
@@ -11692,22 +11299,18 @@ function normalizeBaseUrl(baseUrl) {
   }
   return url.toString();
 }
-__name(normalizeBaseUrl, "normalizeBaseUrl");
 function buildWebDAVUrl(baseUrl, path) {
   const cleanPath = String(path || "").replace(/^\/+/, "").split("/").filter(Boolean).map(encodeURIComponent).join("/");
   return new URL(cleanPath, normalizeBaseUrl(baseUrl)).toString();
 }
-__name(buildWebDAVUrl, "buildWebDAVUrl");
 function normalizeWebDAVHeaders(headers) {
   return normalizeHeaders(headers);
 }
-__name(normalizeWebDAVHeaders, "normalizeWebDAVHeaders");
 function getDirectoryParts(path) {
   const parts = String(path || "").replace(/^\/+/, "").split("/").filter(Boolean);
   parts.pop();
   return parts;
 }
-__name(getDirectoryParts, "getDirectoryParts");
 function normalizeHeaders(headers) {
   if (!headers) return {};
   if (typeof headers === "string") {
@@ -11736,7 +11339,6 @@ function normalizeHeaders(headers) {
   }
   return {};
 }
-__name(normalizeHeaders, "normalizeHeaders");
 var REDIRECT_STATUS = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]);
 var MAX_REDIRECTS = 5;
 var SENSITIVE_HEADERS = ["authorization", "proxy-authorization", "cookie"];
@@ -11775,11 +11377,9 @@ async function davFetch(url, init, depth = 0) {
   }
   return davFetch(nextUrl, { ...init, method: nextMethod, headers, body: nextBody }, depth + 1);
 }
-__name(davFetch, "davFetch");
 function isSuccessStatus(status) {
   return status >= 200 && status < 300;
 }
-__name(isSuccessStatus, "isSuccessStatus");
 async function safeReadResponseText(response) {
   try {
     const text2 = await response.text();
@@ -11788,7 +11388,6 @@ async function safeReadResponseText(response) {
     return "";
   }
 }
-__name(safeReadResponseText, "safeReadResponseText");
 function base64EncodeUtf8(value) {
   const bytes = new TextEncoder().encode(value);
   let binary = "";
@@ -11801,11 +11400,10 @@ function base64EncodeUtf8(value) {
   }
   return Buffer.from(value, "utf8").toString("base64");
 }
-__name(base64EncodeUtf8, "base64EncodeUtf8");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/collect-stream-body.js
 init_index_browser2();
-var collectBody = /* @__PURE__ */ __name(async (streamBody = new Uint8Array(), context) => {
+var collectBody = async (streamBody = new Uint8Array(), context) => {
   if (streamBody instanceof Uint8Array) {
     return Uint8ArrayBlobAdapter.mutate(streamBody);
   }
@@ -11814,7 +11412,7 @@ var collectBody = /* @__PURE__ */ __name(async (streamBody = new Uint8Array(), c
   }
   const fromContext = context.streamCollector(streamBody);
   return Uint8ArrayBlobAdapter.mutate(await fromContext);
-}, "collectBody");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/extended-encode-uri-component.js
 function extendedEncodeURIComponent(str) {
@@ -11825,13 +11423,12 @@ function extendedEncodeURIComponent(str) {
     return "%" + c2.charCodeAt(0).toString(16).toUpperCase();
   });
 }
-__name(extendedEncodeURIComponent, "extendedEncodeURIComponent");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js
 init_transport();
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/resolve-path.js
-var resolvedPath = /* @__PURE__ */ __name((resolvedPath2, input, memberName, labelValueProvider, uriLabel, isGreedyLabel) => {
+var resolvedPath = (resolvedPath2, input, memberName, labelValueProvider, uriLabel, isGreedyLabel) => {
   if (input != null && input[memberName] !== void 0) {
     const labelValue = labelValueProvider();
     if (labelValue == null || labelValue.length <= 0) {
@@ -11842,17 +11439,13 @@ var resolvedPath = /* @__PURE__ */ __name((resolvedPath2, input, memberName, lab
     throw new Error("No value provided for input HTTP label: " + memberName + ".");
   }
   return resolvedPath2;
-}, "resolvedPath");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js
 function requestBuilder(input, context) {
   return new RequestBuilder(input, context);
 }
-__name(requestBuilder, "requestBuilder");
 var RequestBuilder = class {
-  static {
-    __name(this, "RequestBuilder");
-  }
   input;
   context;
   query = {};
@@ -11922,7 +11515,7 @@ init_transport();
 init_transport();
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/protocol-http/extensions/httpExtensionConfiguration.js
-var getHttpHandlerExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
+var getHttpHandlerExtensionConfiguration = (runtimeConfig) => {
   if (runtimeConfig.logger && runtimeConfig.logger.constructor?.name !== "NoOpLogger") {
     runtimeConfig.requestHandler?.updateHttpClientConfig?.(/* @__PURE__ */ Symbol.for("logger"), runtimeConfig.logger);
   }
@@ -11943,12 +11536,12 @@ var getHttpHandlerExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig
       return runtimeConfig.requestHandler.httpHandlerConfigs();
     }
   };
-}, "getHttpHandlerExtensionConfiguration");
-var resolveHttpHandlerRuntimeConfig = /* @__PURE__ */ __name((httpHandlerExtensionConfiguration) => {
+};
+var resolveHttpHandlerRuntimeConfig = (httpHandlerExtensionConfiguration) => {
   return {
     requestHandler: httpHandlerExtensionConfiguration.httpHandler()
   };
-}, "resolveHttpHandlerRuntimeConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/middleware-content-length/contentLengthMiddleware.js
 init_transport();
@@ -11977,22 +11570,21 @@ function contentLengthMiddleware(bodyLengthChecker) {
     });
   };
 }
-__name(contentLengthMiddleware, "contentLengthMiddleware");
 var contentLengthMiddlewareOptions = {
   step: "build",
   tags: ["SET_CONTENT_LENGTH", "CONTENT_LENGTH"],
   name: "contentLengthMiddleware",
   override: true
 };
-var getContentLengthPlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getContentLengthPlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(contentLengthMiddleware(options.bodyLengthChecker), contentLengthMiddlewareOptions);
-  }, "applyToStack")
-}), "getContentLengthPlugin");
+  }
+});
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/util-uri-escape/escape-uri.js
-var escapeUri = /* @__PURE__ */ __name((uri) => encodeURIComponent(uri).replace(/[!'()*]/g, hexEncode), "escapeUri");
-var hexEncode = /* @__PURE__ */ __name((c2) => `%${c2.charCodeAt(0).toString(16).toUpperCase()}`, "hexEncode");
+var escapeUri = (uri) => encodeURIComponent(uri).replace(/[!'()*]/g, hexEncode);
+var hexEncode = (c2) => `%${c2.charCodeAt(0).toString(16).toUpperCase()}`;
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/querystring-builder/buildQueryString.js
 function buildQueryString(query) {
@@ -12014,7 +11606,6 @@ function buildQueryString(query) {
   }
   return parts.join("&");
 }
-__name(buildQueryString, "buildQueryString");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/protocols/index.js
 init_transport();
@@ -12037,18 +11628,17 @@ function addExpectContinueMiddleware(options) {
     });
   };
 }
-__name(addExpectContinueMiddleware, "addExpectContinueMiddleware");
 var addExpectContinueMiddlewareOptions = {
   step: "build",
   tags: ["SET_EXPECT_HEADER", "EXPECT_HEADER"],
   name: "addExpectContinueMiddleware",
   override: true
 };
-var getAddExpectContinuePlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getAddExpectContinuePlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(addExpectContinueMiddleware(options), addExpectContinueMiddlewareOptions);
-  }, "applyToStack")
-}), "getAddExpectContinuePlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/constants.js
 var RequestChecksumCalculation = {
@@ -12088,7 +11678,6 @@ function setCredentialFeature(credentials, feature, value) {
   credentials.$source[feature] = value;
   return credentials;
 }
-__name(setCredentialFeature, "setCredentialFeature");
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/client/setFeature.js
 function setFeature2(context, feature, value) {
@@ -12101,34 +11690,33 @@ function setFeature2(context, feature, value) {
   }
   context.__aws_sdk_context.features[feature] = value;
 }
-__name(setFeature2, "setFeature");
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getDateHeader.js
-var getDateHeader = /* @__PURE__ */ __name((response) => HttpResponse.isInstance(response) ? response.headers?.date ?? response.headers?.Date : void 0, "getDateHeader");
+var getDateHeader = (response) => HttpResponse.isInstance(response) ? response.headers?.date ?? response.headers?.Date : void 0;
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getSkewCorrectedDate.js
-var getSkewCorrectedDate = /* @__PURE__ */ __name((systemClockOffset) => new Date(Date.now() + systemClockOffset), "getSkewCorrectedDate");
+var getSkewCorrectedDate = (systemClockOffset) => new Date(Date.now() + systemClockOffset);
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/isClockSkewed.js
-var isClockSkewed = /* @__PURE__ */ __name((clockTime, systemClockOffset) => Math.abs(getSkewCorrectedDate(systemClockOffset).getTime() - clockTime) >= 3e5, "isClockSkewed");
+var isClockSkewed = (clockTime, systemClockOffset) => Math.abs(getSkewCorrectedDate(systemClockOffset).getTime() - clockTime) >= 3e5;
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getUpdatedSystemClockOffset.js
-var getUpdatedSystemClockOffset = /* @__PURE__ */ __name((clockTime, currentSystemClockOffset) => {
+var getUpdatedSystemClockOffset = (clockTime, currentSystemClockOffset) => {
   const clockTimeInMs = Date.parse(clockTime);
   if (isClockSkewed(clockTimeInMs, currentSystemClockOffset)) {
     return clockTimeInMs - Date.now();
   }
   return currentSystemClockOffset;
-}, "getUpdatedSystemClockOffset");
+};
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4Signer.js
-var throwSigningPropertyError = /* @__PURE__ */ __name((name, property) => {
+var throwSigningPropertyError = (name, property) => {
   if (!property) {
     throw new Error(`Property \`${name}\` is not resolved for AWS SDK SigV4Auth`);
   }
   return property;
-}, "throwSigningPropertyError");
-var validateSigningProperties = /* @__PURE__ */ __name(async (signingProperties) => {
+};
+var validateSigningProperties = async (signingProperties) => {
   const context = throwSigningPropertyError("context", signingProperties.context);
   const config = throwSigningPropertyError("config", signingProperties.config);
   const authScheme = context.endpointV2?.properties?.authSchemes?.[0];
@@ -12144,11 +11732,8 @@ var validateSigningProperties = /* @__PURE__ */ __name(async (signingProperties)
     signingRegionSet,
     signingName
   };
-}, "validateSigningProperties");
+};
 var AwsSdkSigV4Signer = class {
-  static {
-    __name(this, "AwsSdkSigV4Signer");
-  }
   async sign(httpRequest, identity, signingProperties) {
     if (!HttpRequest.isInstance(httpRequest)) {
       throw new Error("The request is not an instance of `HttpRequest` and cannot be signed");
@@ -12197,9 +11782,6 @@ var AwsSdkSigV4Signer = class {
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4ASigner.js
 var AwsSdkSigV4ASigner = class extends AwsSdkSigV4Signer {
-  static {
-    __name(this, "AwsSdkSigV4ASigner");
-  }
   async sign(httpRequest, identity, signingProperties) {
     if (!HttpRequest.isInstance(httpRequest)) {
       throw new Error("The request is not an instance of `HttpRequest` and cannot be signed");
@@ -12220,7 +11802,7 @@ var AwsSdkSigV4ASigner = class extends AwsSdkSigV4Signer {
 init_transport();
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/middleware-http-auth-scheme/resolveAuthOptions.js
-var resolveAuthOptions = /* @__PURE__ */ __name((candidateAuthOptions, authSchemePreference) => {
+var resolveAuthOptions = (candidateAuthOptions, authSchemePreference) => {
   if (!authSchemePreference || authSchemePreference.length === 0) {
     return candidateAuthOptions;
   }
@@ -12239,7 +11821,7 @@ var resolveAuthOptions = /* @__PURE__ */ __name((candidateAuthOptions, authSchem
     }
   }
   return preferredAuthOptions;
-}, "resolveAuthOptions");
+};
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/middleware-http-auth-scheme/httpAuthSchemeMiddleware.js
 function convertHttpAuthSchemesToMap(httpAuthSchemes) {
@@ -12249,8 +11831,7 @@ function convertHttpAuthSchemesToMap(httpAuthSchemes) {
   }
   return map2;
 }
-__name(convertHttpAuthSchemesToMap, "convertHttpAuthSchemesToMap");
-var httpAuthSchemeMiddleware = /* @__PURE__ */ __name((config, mwOptions) => (next, context) => async (args) => {
+var httpAuthSchemeMiddleware = (config, mwOptions) => (next, context) => async (args) => {
   const options = config.httpAuthSchemeProvider(await mwOptions.httpAuthSchemeParametersProvider(config, context, args.input));
   const authSchemePreference = config.authSchemePreference ? await config.authSchemePreference() : [];
   const resolvedOptions = resolveAuthOptions(options, authSchemePreference);
@@ -12282,7 +11863,7 @@ var httpAuthSchemeMiddleware = /* @__PURE__ */ __name((config, mwOptions) => (ne
     throw new Error(failureReasons.join("\n"));
   }
   return next(args);
-}, "httpAuthSchemeMiddleware");
+};
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/middleware-http-auth-scheme/getHttpAuthSchemeEndpointRuleSetPlugin.js
 var httpAuthSchemeEndpointRuleSetMiddlewareOptions = {
@@ -12293,23 +11874,23 @@ var httpAuthSchemeEndpointRuleSetMiddlewareOptions = {
   relation: "before",
   toMiddleware: "endpointV2Middleware"
 };
-var getHttpAuthSchemeEndpointRuleSetPlugin = /* @__PURE__ */ __name((config, { httpAuthSchemeParametersProvider, identityProviderConfigProvider }) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getHttpAuthSchemeEndpointRuleSetPlugin = (config, { httpAuthSchemeParametersProvider, identityProviderConfigProvider }) => ({
+  applyToStack: (clientStack) => {
     clientStack.addRelativeTo(httpAuthSchemeMiddleware(config, {
       httpAuthSchemeParametersProvider,
       identityProviderConfigProvider
     }), httpAuthSchemeEndpointRuleSetMiddlewareOptions);
-  }, "applyToStack")
-}), "getHttpAuthSchemeEndpointRuleSetPlugin");
+  }
+});
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/middleware-http-signing/httpSigningMiddleware.js
 init_transport();
-var defaultErrorHandler = /* @__PURE__ */ __name((signingProperties) => (error) => {
+var defaultErrorHandler = (signingProperties) => (error) => {
   throw error;
-}, "defaultErrorHandler");
-var defaultSuccessHandler = /* @__PURE__ */ __name((httpResponse, signingProperties) => {
-}, "defaultSuccessHandler");
-var httpSigningMiddleware = /* @__PURE__ */ __name((config) => (next, context) => async (args) => {
+};
+var defaultSuccessHandler = (httpResponse, signingProperties) => {
+};
+var httpSigningMiddleware = (config) => (next, context) => async (args) => {
   if (!HttpRequest.isInstance(args.request)) {
     return next(args);
   }
@@ -12325,7 +11906,7 @@ var httpSigningMiddleware = /* @__PURE__ */ __name((config) => (next, context) =
   }).catch((signer.errorHandler || defaultErrorHandler)(signingProperties));
   (signer.successHandler || defaultSuccessHandler)(output.response, signingProperties);
   return output;
-}, "httpSigningMiddleware");
+};
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/middleware-http-signing/getHttpSigningMiddleware.js
 var httpSigningMiddlewareOptions = {
@@ -12337,27 +11918,24 @@ var httpSigningMiddlewareOptions = {
   relation: "after",
   toMiddleware: "retryMiddleware"
 };
-var getHttpSigningPlugin = /* @__PURE__ */ __name((config) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getHttpSigningPlugin = (config) => ({
+  applyToStack: (clientStack) => {
     clientStack.addRelativeTo(httpSigningMiddleware(config), httpSigningMiddlewareOptions);
-  }, "applyToStack")
-}), "getHttpSigningPlugin");
+  }
+});
 
 // ../../node_modules/@smithy/core/dist-es/normalizeProvider.js
-var normalizeProvider2 = /* @__PURE__ */ __name((input) => {
+var normalizeProvider2 = (input) => {
   if (typeof input === "function") {
     return input;
   }
   const promisified = Promise.resolve(input);
   return () => promisified;
-}, "normalizeProvider");
+};
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/util-identity-and-auth/DefaultIdentityProviderConfig.js
 init_transport();
 var DefaultIdentityProviderConfig = class {
-  static {
-    __name(this, "DefaultIdentityProviderConfig");
-  }
   authSchemes = /* @__PURE__ */ new Map();
   constructor(config) {
     for (const key in config) {
@@ -12376,13 +11954,13 @@ var DefaultIdentityProviderConfig = class {
 };
 
 // ../../node_modules/@smithy/core/dist-es/legacy-root-exports/util-identity-and-auth/memoizeIdentityProvider.js
-var createIsIdentityExpiredFunction = /* @__PURE__ */ __name((expirationMs) => /* @__PURE__ */ __name(function isIdentityExpired2(identity) {
+var createIsIdentityExpiredFunction = (expirationMs) => function isIdentityExpired2(identity) {
   return doesIdentityRequireRefresh(identity) && identity.expiration.getTime() - Date.now() < expirationMs;
-}, "isIdentityExpired"), "createIsIdentityExpiredFunction");
+};
 var EXPIRATION_MS = 3e5;
 var isIdentityExpired = createIsIdentityExpiredFunction(EXPIRATION_MS);
-var doesIdentityRequireRefresh = /* @__PURE__ */ __name((identity) => identity.expiration !== void 0, "doesIdentityRequireRefresh");
-var memoizeIdentityProvider = /* @__PURE__ */ __name((provider, isExpired3, requiresRefresh) => {
+var doesIdentityRequireRefresh = (identity) => identity.expiration !== void 0;
+var memoizeIdentityProvider = (provider, isExpired3, requiresRefresh) => {
   if (provider === void 0) {
     return void 0;
   }
@@ -12391,7 +11969,7 @@ var memoizeIdentityProvider = /* @__PURE__ */ __name((provider, isExpired3, requ
   let pending;
   let hasResult;
   let isConstant = false;
-  const coalesceProvider = /* @__PURE__ */ __name(async (options) => {
+  const coalesceProvider = async (options) => {
     if (!pending) {
       pending = normalizedProvider(options);
     }
@@ -12403,7 +11981,7 @@ var memoizeIdentityProvider = /* @__PURE__ */ __name((provider, isExpired3, requ
       pending = void 0;
     }
     return resolved;
-  }, "coalesceProvider");
+  };
   if (isExpired3 === void 0) {
     return async (options) => {
       if (!hasResult || options?.forceRefresh) {
@@ -12429,15 +12007,15 @@ var memoizeIdentityProvider = /* @__PURE__ */ __name((provider, isExpired3, requ
     }
     return resolved;
   };
-}, "memoizeIdentityProvider");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/property-provider/memoize.js
-var memoize = /* @__PURE__ */ __name((provider, isExpired3, requiresRefresh) => {
+var memoize = (provider, isExpired3, requiresRefresh) => {
   let resolved;
   let pending;
   let hasResult;
   let isConstant = false;
-  const coalesceProvider = /* @__PURE__ */ __name(async () => {
+  const coalesceProvider = async () => {
     if (!pending) {
       pending = provider();
     }
@@ -12449,7 +12027,7 @@ var memoize = /* @__PURE__ */ __name((provider, isExpired3, requiresRefresh) => 
       pending = void 0;
     }
     return resolved;
-  }, "coalesceProvider");
+  };
   if (isExpired3 === void 0) {
     return async (options) => {
       if (!hasResult || options?.forceRefresh) {
@@ -12475,10 +12053,10 @@ var memoize = /* @__PURE__ */ __name((provider, isExpired3, requiresRefresh) => 
     }
     return resolved;
   };
-}, "memoize");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/middleware-stack/MiddlewareStack.js
-var getAllAliases = /* @__PURE__ */ __name((name, aliases) => {
+var getAllAliases = (name, aliases) => {
   const _aliases = [];
   if (name) {
     _aliases.push(name);
@@ -12489,19 +12067,19 @@ var getAllAliases = /* @__PURE__ */ __name((name, aliases) => {
     }
   }
   return _aliases;
-}, "getAllAliases");
-var getMiddlewareNameWithAliases = /* @__PURE__ */ __name((name, aliases) => {
+};
+var getMiddlewareNameWithAliases = (name, aliases) => {
   return `${name || "anonymous"}${aliases && aliases.length > 0 ? ` (a.k.a. ${aliases.join(",")})` : ""}`;
-}, "getMiddlewareNameWithAliases");
-var constructStack = /* @__PURE__ */ __name(() => {
+};
+var constructStack = () => {
   let absoluteEntries = [];
   let relativeEntries = [];
   let identifyOnResolve = false;
   const entriesNameSet = /* @__PURE__ */ new Set();
-  const sort = /* @__PURE__ */ __name((entries) => entries.sort((a2, b2) => stepWeights[b2.step] - stepWeights[a2.step] || priorityWeights[b2.priority || "normal"] - priorityWeights[a2.priority || "normal"]), "sort");
-  const removeByName = /* @__PURE__ */ __name((toRemove) => {
+  const sort = (entries) => entries.sort((a2, b2) => stepWeights[b2.step] - stepWeights[a2.step] || priorityWeights[b2.priority || "normal"] - priorityWeights[a2.priority || "normal"]);
+  const removeByName = (toRemove) => {
     let isRemoved = false;
-    const filterCb = /* @__PURE__ */ __name((entry) => {
+    const filterCb = (entry) => {
       const aliases = getAllAliases(entry.name, entry.aliases);
       if (aliases.includes(toRemove)) {
         isRemoved = true;
@@ -12511,14 +12089,14 @@ var constructStack = /* @__PURE__ */ __name(() => {
         return false;
       }
       return true;
-    }, "filterCb");
+    };
     absoluteEntries = absoluteEntries.filter(filterCb);
     relativeEntries = relativeEntries.filter(filterCb);
     return isRemoved;
-  }, "removeByName");
-  const removeByReference = /* @__PURE__ */ __name((toRemove) => {
+  };
+  const removeByReference = (toRemove) => {
     let isRemoved = false;
-    const filterCb = /* @__PURE__ */ __name((entry) => {
+    const filterCb = (entry) => {
       if (entry.middleware === toRemove) {
         isRemoved = true;
         for (const alias of getAllAliases(entry.name, entry.aliases)) {
@@ -12527,12 +12105,12 @@ var constructStack = /* @__PURE__ */ __name(() => {
         return false;
       }
       return true;
-    }, "filterCb");
+    };
     absoluteEntries = absoluteEntries.filter(filterCb);
     relativeEntries = relativeEntries.filter(filterCb);
     return isRemoved;
-  }, "removeByReference");
-  const cloneTo = /* @__PURE__ */ __name((toStack) => {
+  };
+  const cloneTo = (toStack) => {
     absoluteEntries.forEach((entry) => {
       toStack.add(entry.middleware, { ...entry });
     });
@@ -12541,8 +12119,8 @@ var constructStack = /* @__PURE__ */ __name(() => {
     });
     toStack.identifyOnResolve?.(stack.identifyOnResolve());
     return toStack;
-  }, "cloneTo");
-  const expandRelativeMiddlewareList = /* @__PURE__ */ __name((from) => {
+  };
+  const expandRelativeMiddlewareList = (from) => {
     const expandedMiddlewareList = [];
     from.before.forEach((entry) => {
       if (entry.before.length === 0 && entry.after.length === 0) {
@@ -12560,8 +12138,8 @@ var constructStack = /* @__PURE__ */ __name(() => {
       }
     });
     return expandedMiddlewareList;
-  }, "expandRelativeMiddlewareList");
-  const getMiddlewareList = /* @__PURE__ */ __name((debug = false) => {
+  };
+  const getMiddlewareList = (debug = false) => {
     const normalizedAbsoluteEntries = [];
     const normalizedRelativeEntries = [];
     const normalizedEntriesNameMap = {};
@@ -12609,9 +12187,9 @@ var constructStack = /* @__PURE__ */ __name(() => {
       return wholeList;
     }, []);
     return mainChain;
-  }, "getMiddlewareList");
+  };
   const stack = {
-    add: /* @__PURE__ */ __name((middleware, options = {}) => {
+    add: (middleware, options = {}) => {
       const { name, override, aliases: _aliases } = options;
       const entry = {
         step: "initialize",
@@ -12642,8 +12220,8 @@ var constructStack = /* @__PURE__ */ __name(() => {
         }
       }
       absoluteEntries.push(entry);
-    }, "add"),
-    addRelativeTo: /* @__PURE__ */ __name((middleware, options) => {
+    },
+    addRelativeTo: (middleware, options) => {
       const { name, override, aliases: _aliases } = options;
       const entry = {
         middleware,
@@ -12672,21 +12250,21 @@ var constructStack = /* @__PURE__ */ __name(() => {
         }
       }
       relativeEntries.push(entry);
-    }, "addRelativeTo"),
-    clone: /* @__PURE__ */ __name(() => cloneTo(constructStack()), "clone"),
-    use: /* @__PURE__ */ __name((plugin) => {
+    },
+    clone: () => cloneTo(constructStack()),
+    use: (plugin) => {
       plugin.applyToStack(stack);
-    }, "use"),
-    remove: /* @__PURE__ */ __name((toRemove) => {
+    },
+    remove: (toRemove) => {
       if (typeof toRemove === "string") {
         return removeByName(toRemove);
       } else {
         return removeByReference(toRemove);
       }
-    }, "remove"),
-    removeByTag: /* @__PURE__ */ __name((toRemove) => {
+    },
+    removeByTag: (toRemove) => {
       let isRemoved = false;
-      const filterCb = /* @__PURE__ */ __name((entry) => {
+      const filterCb = (entry) => {
         const { tags, name, aliases: _aliases } = entry;
         if (tags && tags.includes(toRemove)) {
           const aliases = getAllAliases(name, _aliases);
@@ -12697,31 +12275,31 @@ var constructStack = /* @__PURE__ */ __name(() => {
           return false;
         }
         return true;
-      }, "filterCb");
+      };
       absoluteEntries = absoluteEntries.filter(filterCb);
       relativeEntries = relativeEntries.filter(filterCb);
       return isRemoved;
-    }, "removeByTag"),
-    concat: /* @__PURE__ */ __name((from) => {
+    },
+    concat: (from) => {
       const cloned = cloneTo(constructStack());
       cloned.use(from);
       cloned.identifyOnResolve(identifyOnResolve || cloned.identifyOnResolve() || (from.identifyOnResolve?.() ?? false));
       return cloned;
-    }, "concat"),
+    },
     applyToStack: cloneTo,
-    identify: /* @__PURE__ */ __name(() => {
+    identify: () => {
       return getMiddlewareList(true).map((mw) => {
         const step = mw.step ?? mw.relation + " " + mw.toMiddleware;
         return getMiddlewareNameWithAliases(mw.name, mw.aliases) + " - " + step;
       });
-    }, "identify"),
+    },
     identifyOnResolve(toggle) {
       if (typeof toggle === "boolean") {
         identifyOnResolve = toggle;
       }
       return identifyOnResolve;
     },
-    resolve: /* @__PURE__ */ __name((handler2, context) => {
+    resolve: (handler2, context) => {
       for (const middleware of getMiddlewareList().map((entry) => entry.middleware).reverse()) {
         handler2 = middleware(handler2, context);
       }
@@ -12729,10 +12307,10 @@ var constructStack = /* @__PURE__ */ __name(() => {
         console.log(stack.identify());
       }
       return handler2;
-    }, "resolve")
+    }
   };
   return stack;
-}, "constructStack");
+};
 var stepWeights = {
   initialize: 5,
   serialize: 4,
@@ -12751,13 +12329,10 @@ init_transport();
 init_transport();
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/invalid-dependency/invalidProvider.js
-var invalidProvider = /* @__PURE__ */ __name((message) => () => Promise.reject(message), "invalidProvider");
+var invalidProvider = (message) => () => Promise.reject(message);
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/client.js
 var Client = class {
-  static {
-    __name(this, "Client");
-  }
   config;
   middlewareStack = constructStack();
   initConfig;
@@ -12846,15 +12421,11 @@ function schemaLogFilter(schema, data) {
   }
   return data;
 }
-__name(schemaLogFilter, "schemaLogFilter");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/command.js
 init_schema();
 var operationEventStreamMarker = /* @__PURE__ */ Symbol.for("@smithy/op-event-stream");
 var Command = class {
-  static {
-    __name(this, "Command");
-  }
   middlewareStack = constructStack();
   schema;
   static classBuilder() {
@@ -12909,13 +12480,10 @@ var Command = class {
   }
 };
 var ClassBuilder = class {
-  static {
-    __name(this, "ClassBuilder");
-  }
-  _init = /* @__PURE__ */ __name(() => {
-  }, "_init");
+  _init = () => {
+  };
   _ep = {};
-  _middlewareFn = /* @__PURE__ */ __name(() => [], "_middlewareFn");
+  _middlewareFn = () => [];
   _commandName = "";
   _clientName = "";
   _additionalContext = {};
@@ -12975,9 +12543,6 @@ var ClassBuilder = class {
     const closure = this;
     let CommandRef;
     return CommandRef = class extends Command {
-      static {
-        __name(this, "CommandRef");
-      }
       input;
       static getEndpointParameterInstructions() {
         return closure._ep;
@@ -13014,9 +12579,6 @@ var SENSITIVE_STRING2 = "***SensitiveInformation***";
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/exceptions.js
 var ServiceException = class _ServiceException extends Error {
-  static {
-    __name(this, "ServiceException");
-  }
   static shapeId = "smithy.ts.sdk.synthetic.nonamespace.client#ServiceException";
   $fault;
   $response;
@@ -13085,7 +12647,7 @@ var ServiceException = class _ServiceException extends Error {
     return false;
   }
 };
-var decorateServiceException = /* @__PURE__ */ __name((exception, additions = {}) => {
+var decorateServiceException = (exception, additions = {}) => {
   Object.entries(additions).filter(([, v2]) => v2 !== void 0).forEach(([k2, v2]) => {
     if (exception[k2] == void 0 || exception[k2] === "") {
       exception[k2] = v2;
@@ -13095,10 +12657,10 @@ var decorateServiceException = /* @__PURE__ */ __name((exception, additions = {}
   exception.message = message;
   delete exception.Message;
   return exception;
-}, "decorateServiceException");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/default-error-handler.js
-var throwDefaultError = /* @__PURE__ */ __name(({ output, parsedBody, exceptionCtor, errorCode }) => {
+var throwDefaultError = ({ output, parsedBody, exceptionCtor, errorCode }) => {
   const $metadata = deserializeMetadata(output);
   const statusCode = $metadata.httpStatusCode ? $metadata.httpStatusCode + "" : void 0;
   const response = new exceptionCtor({
@@ -13107,21 +12669,21 @@ var throwDefaultError = /* @__PURE__ */ __name(({ output, parsedBody, exceptionC
     $metadata
   });
   throw decorateServiceException(response, parsedBody);
-}, "throwDefaultError");
-var withBaseException = /* @__PURE__ */ __name((ExceptionCtor) => {
+};
+var withBaseException = (ExceptionCtor) => {
   return ({ output, parsedBody, errorCode }) => {
     throwDefaultError({ output, parsedBody, exceptionCtor: ExceptionCtor, errorCode });
   };
-}, "withBaseException");
-var deserializeMetadata = /* @__PURE__ */ __name((output) => ({
+};
+var deserializeMetadata = (output) => ({
   httpStatusCode: output.statusCode,
   requestId: output.headers["x-amzn-requestid"] ?? output.headers["x-amzn-request-id"] ?? output.headers["x-amz-request-id"],
   extendedRequestId: output.headers["x-amz-id-2"],
   cfId: output.headers["x-amz-cf-id"]
-}), "deserializeMetadata");
+});
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/defaults-mode.js
-var loadConfigsForDefaultMode = /* @__PURE__ */ __name((mode) => {
+var loadConfigsForDefaultMode = (mode) => {
   switch (mode) {
     case "standard":
       return {
@@ -13146,13 +12708,13 @@ var loadConfigsForDefaultMode = /* @__PURE__ */ __name((mode) => {
     default:
       return {};
   }
-}, "loadConfigsForDefaultMode");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/extensions/checksum.js
 init_transport();
 init_dist_es();
 var knownAlgorithms = Object.values(AlgorithmId);
-var getChecksumConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
+var getChecksumConfiguration = (runtimeConfig) => {
   const checksumAlgorithms = [];
   for (const id in AlgorithmId) {
     if (!hasOwn(AlgorithmId, id)) {
@@ -13163,14 +12725,14 @@ var getChecksumConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
       continue;
     }
     checksumAlgorithms.push({
-      algorithmId: /* @__PURE__ */ __name(() => algorithmId, "algorithmId"),
-      checksumConstructor: /* @__PURE__ */ __name(() => runtimeConfig[algorithmId], "checksumConstructor")
+      algorithmId: () => algorithmId,
+      checksumConstructor: () => runtimeConfig[algorithmId]
     });
   }
   for (const [id, ChecksumCtor] of Object.entries(runtimeConfig.checksumAlgorithms ?? {})) {
     checksumAlgorithms.push({
-      algorithmId: /* @__PURE__ */ __name(() => id, "algorithmId"),
-      checksumConstructor: /* @__PURE__ */ __name(() => ChecksumCtor, "checksumConstructor")
+      algorithmId: () => id,
+      checksumConstructor: () => ChecksumCtor
     });
   }
   return {
@@ -13189,8 +12751,8 @@ var getChecksumConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
       return checksumAlgorithms;
     }
   };
-}, "getChecksumConfiguration");
-var resolveChecksumRuntimeConfig = /* @__PURE__ */ __name((clientConfig) => {
+};
+var resolveChecksumRuntimeConfig = (clientConfig) => {
   const runtimeConfig = {};
   clientConfig.checksumAlgorithms().forEach((checksumAlgorithm) => {
     const id = checksumAlgorithm.algorithmId();
@@ -13199,10 +12761,10 @@ var resolveChecksumRuntimeConfig = /* @__PURE__ */ __name((clientConfig) => {
     }
   });
   return runtimeConfig;
-}, "resolveChecksumRuntimeConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/extensions/retry.js
-var getRetryConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
+var getRetryConfiguration = (runtimeConfig) => {
   return {
     setRetryStrategy(retryStrategy) {
       runtimeConfig.retryStrategy = retryStrategy;
@@ -13211,24 +12773,24 @@ var getRetryConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
       return runtimeConfig.retryStrategy;
     }
   };
-}, "getRetryConfiguration");
-var resolveRetryRuntimeConfig = /* @__PURE__ */ __name((retryStrategyConfiguration) => {
+};
+var resolveRetryRuntimeConfig = (retryStrategyConfiguration) => {
   const runtimeConfig = {};
   runtimeConfig.retryStrategy = retryStrategyConfiguration.retryStrategy();
   return runtimeConfig;
-}, "resolveRetryRuntimeConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/extensions/defaultExtensionConfiguration.js
-var getDefaultExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
+var getDefaultExtensionConfiguration = (runtimeConfig) => {
   return Object.assign(getChecksumConfiguration(runtimeConfig), getRetryConfiguration(runtimeConfig));
-}, "getDefaultExtensionConfiguration");
-var resolveDefaultRuntimeConfig2 = /* @__PURE__ */ __name((config) => {
+};
+var resolveDefaultRuntimeConfig2 = (config) => {
   return Object.assign(resolveChecksumRuntimeConfig(config), resolveRetryRuntimeConfig(config));
-}, "resolveDefaultRuntimeConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/get-value-from-text-node.js
 init_transport();
-var getValueFromTextNode = /* @__PURE__ */ __name((obj) => {
+var getValueFromTextNode = (obj) => {
   const textNodeName = "#text";
   for (const key in obj) {
     if (!hasOwn(obj, key)) {
@@ -13241,18 +12803,15 @@ var getValueFromTextNode = /* @__PURE__ */ __name((obj) => {
     }
   }
   return obj;
-}, "getValueFromTextNode");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/is-serializable-header-value.js
-var isSerializableHeaderValue = /* @__PURE__ */ __name((value) => {
+var isSerializableHeaderValue = (value) => {
   return value != null;
-}, "isSerializableHeaderValue");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/NoOpLogger.js
 var NoOpLogger = class {
-  static {
-    __name(this, "NoOpLogger");
-  }
   trace() {
   }
   debug() {
@@ -13296,8 +12855,7 @@ function map(arg0, arg1, arg2) {
   }
   return target;
 }
-__name(map, "map");
-var mapWithFilter = /* @__PURE__ */ __name((target, filter, instructions) => {
+var mapWithFilter = (target, filter, instructions) => {
   return map(target, Object.entries(instructions).reduce((_instructions, [key, value]) => {
     if (Array.isArray(value)) {
       _instructions[key] = value;
@@ -13310,8 +12868,8 @@ var mapWithFilter = /* @__PURE__ */ __name((target, filter, instructions) => {
     }
     return _instructions;
   }, {}));
-}, "mapWithFilter");
-var applyInstruction = /* @__PURE__ */ __name((target, source, instructions, targetKey) => {
+};
+var applyInstruction = (target, source, instructions, targetKey) => {
   if (source !== null) {
     let instruction = instructions[targetKey];
     if (typeof instruction === "function") {
@@ -13340,17 +12898,17 @@ var applyInstruction = /* @__PURE__ */ __name((target, source, instructions, tar
       target[targetKey] = value;
     }
   }
-}, "applyInstruction");
-var nonNullish = /* @__PURE__ */ __name((_) => _ != null, "nonNullish");
-var pass = /* @__PURE__ */ __name((_) => _, "pass");
+};
+var nonNullish = (_) => _ != null;
+var pass = (_) => _;
 
 // ../../node_modules/@smithy/core/dist-es/submodules/client/smithy-client/ser-utils.js
-var serializeDateTime = /* @__PURE__ */ __name((date) => date.toISOString().replace(".000Z", "Z"), "serializeDateTime");
+var serializeDateTime = (date) => date.toISOString().replace(".000Z", "Z");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/config-resolver/regionConfig/checkRegion.js
 init_transport();
 var validRegions = /* @__PURE__ */ new Set();
-var checkRegion = /* @__PURE__ */ __name((region, check = isValidHostLabel) => {
+var checkRegion = (region, check = isValidHostLabel) => {
   if (!validRegions.has(region) && !check(region)) {
     if (region === "*") {
       console.warn(`@smithy/config-resolver WARN - Please use the caller region instead of "*". See "sigv4a" in https://github.com/aws/aws-sdk-js-v3/blob/main/supplemental-docs/CLIENTS.md.`);
@@ -13360,42 +12918,42 @@ var checkRegion = /* @__PURE__ */ __name((region, check = isValidHostLabel) => {
   } else {
     validRegions.add(region);
   }
-}, "checkRegion");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/config-resolver/regionConfig/isFipsRegion.js
-var isFipsRegion = /* @__PURE__ */ __name((region) => typeof region === "string" && (region.startsWith("fips-") || region.endsWith("-fips")), "isFipsRegion");
+var isFipsRegion = (region) => typeof region === "string" && (region.startsWith("fips-") || region.endsWith("-fips"));
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/config-resolver/regionConfig/getRealRegion.js
-var getRealRegion = /* @__PURE__ */ __name((region) => isFipsRegion(region) ? ["fips-aws-global", "aws-fips"].includes(region) ? "us-east-1" : region.replace(/fips-(dkr-|prod-)?|-fips/, "") : region, "getRealRegion");
+var getRealRegion = (region) => isFipsRegion(region) ? ["fips-aws-global", "aws-fips"].includes(region) ? "us-east-1" : region.replace(/fips-(dkr-|prod-)?|-fips/, "") : region;
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/config-resolver/regionConfig/resolveRegionConfig.js
-var resolveRegionConfig = /* @__PURE__ */ __name((input) => {
+var resolveRegionConfig = (input) => {
   const { region, useFipsEndpoint } = input;
   if (!region) {
     throw new Error("Region is missing");
   }
   return Object.assign(input, {
-    region: /* @__PURE__ */ __name(async () => {
+    region: async () => {
       const providedRegion = typeof region === "function" ? await region() : region;
       const realRegion = getRealRegion(providedRegion);
       checkRegion(realRegion);
       return realRegion;
-    }, "region"),
-    useFipsEndpoint: /* @__PURE__ */ __name(async () => {
+    },
+    useFipsEndpoint: async () => {
       const providedRegion = typeof region === "string" ? region : await region();
       if (isFipsRegion(providedRegion)) {
         return true;
       }
       return typeof useFipsEndpoint !== "function" ? Promise.resolve(!!useFipsEndpoint) : useFipsEndpoint();
-    }, "useFipsEndpoint")
+    }
   });
-}, "resolveRegionConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/defaults-mode/constants.js
 var DEFAULTS_MODE_OPTIONS = ["in-region", "cross-region", "mobile", "standard", "legacy"];
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/defaults-mode/resolveDefaultsModeConfig.browser.js
-var resolveDefaultsModeConfig = /* @__PURE__ */ __name(({ defaultsMode } = {}) => memoize(async () => {
+var resolveDefaultsModeConfig = ({ defaultsMode } = {}) => memoize(async () => {
   const mode = typeof defaultsMode === "function" ? await defaultsMode() : defaultsMode;
   switch (mode?.toLowerCase()) {
     case "auto":
@@ -13411,8 +12969,8 @@ var resolveDefaultsModeConfig = /* @__PURE__ */ __name(({ defaultsMode } = {}) =
     default:
       throw new Error(`Invalid parameter for "defaultsMode", expect ${DEFAULTS_MODE_OPTIONS.join(", ")}, got ${mode}`);
   }
-}), "resolveDefaultsModeConfig");
-var useMobileConfiguration = /* @__PURE__ */ __name(() => {
+});
+var useMobileConfiguration = () => {
   const navigator = window?.navigator;
   if (navigator?.connection) {
     const { effectiveType, rtt, downlink } = navigator.connection;
@@ -13422,17 +12980,17 @@ var useMobileConfiguration = /* @__PURE__ */ __name(() => {
     }
   }
   return navigator?.userAgentData?.mobile || typeof navigator?.maxTouchPoints === "number" && navigator?.maxTouchPoints > 1;
-}, "useMobileConfiguration");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/config/index.browser.js
 var DEFAULT_USE_DUALSTACK_ENDPOINT = false;
 var DEFAULT_USE_FIPS_ENDPOINT = false;
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js
-var resolveAwsSdkSigV4AConfig = /* @__PURE__ */ __name((config) => {
+var resolveAwsSdkSigV4AConfig = (config) => {
   config.sigv4aSigningRegionSet = normalizeProvider2(config.sigv4aSigningRegionSet);
   return config;
-}, "resolveAwsSdkSigV4AConfig");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/SignatureV4.js
 init_index_browser2();
@@ -13441,9 +12999,6 @@ init_index_browser2();
 init_index_browser2();
 init_index_browser2();
 var HeaderFormatter = class {
-  static {
-    __name(this, "HeaderFormatter");
-  }
   format(headers) {
     const chunks = [];
     for (const headerName in headers) {
@@ -13528,9 +13083,6 @@ var HEADER_VALUE_TYPE;
 })(HEADER_VALUE_TYPE || (HEADER_VALUE_TYPE = {}));
 var UUID_PATTERN = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 var Int64 = class _Int64 {
-  static {
-    __name(this, "Int64");
-  }
   bytes;
   constructor(bytes) {
     this.bytes = bytes;
@@ -13574,7 +13126,6 @@ function negate(bytes) {
     }
   }
 }
-__name(negate, "negate");
 
 // ../../node_modules/@smithy/signature-v4/dist-es/SignatureV4Base.js
 init_index_browser2();
@@ -13624,7 +13175,7 @@ var KEY_TYPE_IDENTIFIER = "aws4_request";
 var MAX_PRESIGNED_TTL = 60 * 60 * 24 * 7;
 
 // ../../node_modules/@smithy/signature-v4/dist-es/getCanonicalQuery.js
-var getCanonicalQuery = /* @__PURE__ */ __name(({ query = {} }) => {
+var getCanonicalQuery = ({ query = {} }) => {
   const keys = [];
   const serialized = {};
   for (const key in query) {
@@ -13647,11 +13198,11 @@ var getCanonicalQuery = /* @__PURE__ */ __name(({ query = {} }) => {
     }
   }
   return keys.sort().map((key) => serialized[key]).filter((serialized2) => serialized2).join("&");
-}, "getCanonicalQuery");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/utilDate.js
-var iso8601 = /* @__PURE__ */ __name((time) => toDate(time).toISOString().replace(/\.\d{3}Z$/, "Z"), "iso8601");
-var toDate = /* @__PURE__ */ __name((time) => {
+var iso8601 = (time) => toDate(time).toISOString().replace(/\.\d{3}Z$/, "Z");
+var toDate = (time) => {
   if (typeof time === "number") {
     return new Date(time * 1e3);
   }
@@ -13662,13 +13213,10 @@ var toDate = /* @__PURE__ */ __name((time) => {
     return new Date(time);
   }
   return time;
-}, "toDate");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/SignatureV4Base.js
 var SignatureV4Base = class {
-  static {
-    __name(this, "SignatureV4Base");
-  }
   service;
   regionProvider;
   credentialProvider;
@@ -13745,8 +13293,8 @@ ${toHex(hashedRequest)}`;
 init_index_browser2();
 var signingKeyCache = {};
 var cacheQueue = [];
-var createScope = /* @__PURE__ */ __name((shortDate, region, service) => `${shortDate}/${region}/${service}/${KEY_TYPE_IDENTIFIER}`, "createScope");
-var getSigningKey = /* @__PURE__ */ __name(async (sha256Constructor, credentials, shortDate, region, service) => {
+var createScope = (shortDate, region, service) => `${shortDate}/${region}/${service}/${KEY_TYPE_IDENTIFIER}`;
+var getSigningKey = async (sha256Constructor, credentials, shortDate, region, service) => {
   const credsHash = await hmac(sha256Constructor, credentials.secretAccessKey, credentials.accessKeyId);
   const cacheKey = `${shortDate}:${region}:${service}:${toHex(credsHash)}:${credentials.sessionToken}`;
   if (cacheKey in signingKeyCache) {
@@ -13761,16 +13309,16 @@ var getSigningKey = /* @__PURE__ */ __name(async (sha256Constructor, credentials
     key = await hmac(sha256Constructor, key, signable);
   }
   return signingKeyCache[cacheKey] = key;
-}, "getSigningKey");
-var hmac = /* @__PURE__ */ __name((ctor, secret, data) => {
+};
+var hmac = (ctor, secret, data) => {
   const hash = new ctor(secret);
   hash.update(toUint8Array(data));
   return hash.digest();
-}, "hmac");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/getCanonicalHeaders.js
 init_index_browser2();
-var getCanonicalHeaders = /* @__PURE__ */ __name(({ headers }, unsignableHeaders, signableHeaders) => {
+var getCanonicalHeaders = ({ headers }, unsignableHeaders, signableHeaders) => {
   const canonical = {};
   for (const headerName of Object.keys(headers).sort()) {
     if (headers[headerName] == void 0) {
@@ -13788,12 +13336,12 @@ var getCanonicalHeaders = /* @__PURE__ */ __name(({ headers }, unsignableHeaders
     canonical[canonicalHeaderName] = headers[headerName].replace(/[\r\n]/g, " ").replace(/[ \t]+/g, " ").replace(/^ | $/g, "");
   }
   return canonical;
-}, "getCanonicalHeaders");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/getPayloadHash.js
 init_index_browser2();
 init_index_browser2();
-var getPayloadHash = /* @__PURE__ */ __name(async ({ headers, body }, hashConstructor) => {
+var getPayloadHash = async ({ headers, body }, hashConstructor) => {
   for (const headerName in headers) {
     if (!hasOwn(headers, headerName)) {
       continue;
@@ -13810,11 +13358,11 @@ var getPayloadHash = /* @__PURE__ */ __name(async ({ headers, body }, hashConstr
     return toHex(await hashCtor.digest());
   }
   return UNSIGNED_PAYLOAD;
-}, "getPayloadHash");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/headerUtil.js
 init_index_browser2();
-var hasHeader = /* @__PURE__ */ __name((soughtHeader, headers) => {
+var hasHeader = (soughtHeader, headers) => {
   soughtHeader = soughtHeader.toLowerCase();
   for (const headerName in headers) {
     if (!hasOwn(headers, headerName)) {
@@ -13825,11 +13373,11 @@ var hasHeader = /* @__PURE__ */ __name((soughtHeader, headers) => {
     }
   }
   return false;
-}, "hasHeader");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/moveHeadersToQuery.js
 init_index_browser2();
-var moveHeadersToQuery = /* @__PURE__ */ __name((request, options = {}) => {
+var moveHeadersToQuery = (request, options = {}) => {
   const { headers, query = {} } = HttpRequest.clone(request);
   for (const name in headers) {
     if (!hasOwn(headers, name)) {
@@ -13846,11 +13394,11 @@ var moveHeadersToQuery = /* @__PURE__ */ __name((request, options = {}) => {
     headers,
     query
   };
-}, "moveHeadersToQuery");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/prepareRequest.js
 init_index_browser2();
-var prepareRequest = /* @__PURE__ */ __name((request) => {
+var prepareRequest = (request) => {
   request = HttpRequest.clone(request);
   for (const headerName in request.headers) {
     if (!hasOwn(request.headers, headerName)) {
@@ -13861,13 +13409,10 @@ var prepareRequest = /* @__PURE__ */ __name((request) => {
     }
   }
   return request;
-}, "prepareRequest");
+};
 
 // ../../node_modules/@smithy/signature-v4/dist-es/SignatureV4.js
 var SignatureV4 = class extends SignatureV4Base {
-  static {
-    __name(this, "SignatureV4");
-  }
   headerFormatter = new HeaderFormatter();
   constructor({ applyChecksum, credentials, region, service, sha256, uriEscapePath = true }) {
     super({
@@ -13992,7 +13537,7 @@ var SignatureV4 = class extends SignatureV4Base {
 };
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js
-var resolveAwsSdkSigV4Config = /* @__PURE__ */ __name((config) => {
+var resolveAwsSdkSigV4Config = (config) => {
   let isUserSupplied = false;
   let credentialsProvider;
   if (config.credentials) {
@@ -14005,18 +13550,18 @@ var resolveAwsSdkSigV4Config = /* @__PURE__ */ __name((config) => {
         parentClientConfig: config
       })));
     } else {
-      credentialsProvider = /* @__PURE__ */ __name(async () => {
+      credentialsProvider = async () => {
         throw new Error("`credentials` is missing");
-      }, "credentialsProvider");
+      };
     }
   }
-  const boundCredentialsProvider = /* @__PURE__ */ __name(async () => credentialsProvider({ callerClientConfig: config }), "boundCredentialsProvider");
+  const boundCredentialsProvider = async () => credentialsProvider({ callerClientConfig: config });
   const { signingEscapePath = true, systemClockOffset = config.systemClockOffset || 0, sha256 } = config;
   let signer;
   if (config.signer) {
     signer = normalizeProvider2(config.signer);
   } else if (config.regionInfoProvider) {
-    signer = /* @__PURE__ */ __name(() => normalizeProvider2(config.region)().then(async (region) => [
+    signer = () => normalizeProvider2(config.region)().then(async (region) => [
       await config.regionInfoProvider(region, {
         useFipsEndpoint: await config.useFipsEndpoint(),
         useDualstackEndpoint: await config.useDualstackEndpoint()
@@ -14036,9 +13581,9 @@ var resolveAwsSdkSigV4Config = /* @__PURE__ */ __name((config) => {
       };
       const SignerCtor = config.signerConstructor || SignatureV4;
       return new SignerCtor(params);
-    }), "signer");
+    });
   } else {
-    signer = /* @__PURE__ */ __name(async (authScheme) => {
+    signer = async (authScheme) => {
       authScheme = Object.assign({}, {
         name: "sigv4",
         signingName: config.signingName || config.defaultSigningName,
@@ -14059,7 +13604,7 @@ var resolveAwsSdkSigV4Config = /* @__PURE__ */ __name((config) => {
       };
       const SignerCtor = config.signerConstructor || SignatureV4;
       return new SignerCtor(params);
-    }, "signer");
+    };
   }
   return {
     ...config,
@@ -14068,13 +13613,13 @@ var resolveAwsSdkSigV4Config = /* @__PURE__ */ __name((config) => {
     credentials: isUserSupplied ? async () => boundCredentialsProvider().then((creds) => setCredentialFeature(creds, "CREDENTIALS_CODE", "e")) : boundCredentialsProvider,
     signer
   };
-}, "resolveAwsSdkSigV4Config");
+};
 
 // ../../node_modules/@smithy/smithy-client/dist-es/index.js
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js
-var collectBodyString = /* @__PURE__ */ __name((streamBody, context) => collectBody(streamBody, context).then((body) => context.utf8Encoder(body)), "collectBodyString");
+var collectBodyString = (streamBody, context) => collectBody(streamBody, context).then((body) => context.utf8Encoder(body));
 
 // ../../node_modules/fast-xml-parser/src/util.js
 var nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
@@ -14096,15 +13641,13 @@ function getAllMatches(string, regex) {
   }
   return matches;
 }
-__name(getAllMatches, "getAllMatches");
-var isName = /* @__PURE__ */ __name(function(string) {
+var isName = function(string) {
   const match2 = regexName.exec(string);
   return !(match2 === null || typeof match2 === "undefined");
-}, "isName");
+};
 function isExist(v2) {
   return typeof v2 !== "undefined";
 }
-__name(isExist, "isExist");
 var DANGEROUS_PROPERTY_NAMES = [
   // '__proto__',
   // 'constructor',
@@ -14260,11 +13803,9 @@ function validate(xmlData, options) {
   }
   return true;
 }
-__name(validate, "validate");
 function isWhiteSpace(char) {
   return char === " " || char === "	" || char === "\n" || char === "\r";
 }
-__name(isWhiteSpace, "isWhiteSpace");
 function readPI(xmlData, i2) {
   const start = i2;
   for (; i2 < xmlData.length; i2++) {
@@ -14282,7 +13823,6 @@ function readPI(xmlData, i2) {
   }
   return i2;
 }
-__name(readPI, "readPI");
 function readCommentAndCDATA(xmlData, i2) {
   if (xmlData.length > i2 + 5 && xmlData[i2 + 1] === "-" && xmlData[i2 + 2] === "-") {
     for (i2 += 3; i2 < xmlData.length; i2++) {
@@ -14313,7 +13853,6 @@ function readCommentAndCDATA(xmlData, i2) {
   }
   return i2;
 }
-__name(readCommentAndCDATA, "readCommentAndCDATA");
 var doubleQuote = '"';
 var singleQuote = "'";
 function readAttributeStr(xmlData, i2) {
@@ -14345,7 +13884,6 @@ function readAttributeStr(xmlData, i2) {
     tagClosed
   };
 }
-__name(readAttributeStr, "readAttributeStr");
 function scanAttributeTokens(attrStr) {
   const tokens = [];
   const len = attrStr.length;
@@ -14393,7 +13931,6 @@ function scanAttributeTokens(attrStr) {
   }
   return tokens;
 }
-__name(scanAttributeTokens, "scanAttributeTokens");
 function validateAttributeString(attrStr, options) {
   const matches = scanAttributeTokens(attrStr);
   const attrNames = {};
@@ -14417,7 +13954,6 @@ function validateAttributeString(attrStr, options) {
   }
   return true;
 }
-__name(validateAttributeString, "validateAttributeString");
 function validateNumberAmpersand(xmlData, i2) {
   let re = /\d/;
   if (xmlData[i2] === "x") {
@@ -14432,7 +13968,6 @@ function validateNumberAmpersand(xmlData, i2) {
   }
   return -1;
 }
-__name(validateNumberAmpersand, "validateNumberAmpersand");
 function validateAmpersand(xmlData, i2) {
   i2++;
   if (xmlData[i2] === ";")
@@ -14451,7 +13986,6 @@ function validateAmpersand(xmlData, i2) {
   }
   return i2;
 }
-__name(validateAmpersand, "validateAmpersand");
 function getErrorObject(code, message, lineNumber) {
   return {
     err: {
@@ -14462,15 +13996,12 @@ function getErrorObject(code, message, lineNumber) {
     }
   };
 }
-__name(getErrorObject, "getErrorObject");
 function validateAttrName(attrName) {
   return isName(attrName);
 }
-__name(validateAttrName, "validateAttrName");
 function validateTagName(tagname) {
   return isName(tagname);
 }
-__name(validateTagName, "validateTagName");
 function getLineNumberForPosition(xmlData, index) {
   const lines = xmlData.substring(0, index).split(/\r?\n/);
   return {
@@ -14479,11 +14010,9 @@ function getLineNumberForPosition(xmlData, index) {
     col: lines[lines.length - 1].length + 1
   };
 }
-__name(getLineNumberForPosition, "getLineNumberForPosition");
 function getPositionFromMatch(match2) {
   return match2.startIndex + match2[1].length;
 }
-__name(getPositionFromMatch, "getPositionFromMatch");
 
 // ../../node_modules/@nodable/entities/src/entities.js
 var CURRENCY = {
@@ -14554,7 +14083,6 @@ function validateEntityName(name) {
   }
   return name;
 }
-__name(validateEntityName, "validateEntityName");
 function mergeEntityMaps(...maps) {
   const out = /* @__PURE__ */ Object.create(null);
   for (const map2 of maps) {
@@ -14573,7 +14101,6 @@ function mergeEntityMaps(...maps) {
   }
   return out;
 }
-__name(mergeEntityMaps, "mergeEntityMaps");
 var LIMIT_TIER_EXTERNAL = "external";
 var LIMIT_TIER_BASE = "base";
 var LIMIT_TIER_ALL = "all";
@@ -14584,7 +14111,6 @@ function parseLimitTiers(raw) {
   if (Array.isArray(raw)) return new Set(raw);
   return /* @__PURE__ */ new Set([LIMIT_TIER_EXTERNAL]);
 }
-__name(parseLimitTiers, "parseLimitTiers");
 var NCR_LEVEL = Object.freeze({ allow: 0, leave: 1, remove: 2, throw: 3 });
 var XML10_ALLOWED_C0 = /* @__PURE__ */ new Set([9, 10, 13]);
 function parseNCRConfig(ncr) {
@@ -14597,11 +14123,7 @@ function parseNCRConfig(ncr) {
   const clampedNull = Math.max(nullLevel, NCR_LEVEL.remove);
   return { xmlVersion, onLevel, nullLevel: clampedNull };
 }
-__name(parseNCRConfig, "parseNCRConfig");
 var EntityDecoder = class {
-  static {
-    __name(this, "EntityDecoder");
-  }
   /**
    * @param {object} [options]
    * @param {object|null}  [options.namedEntities]        — extra named entities merged into base map
@@ -14985,12 +14507,12 @@ var EntityDecoder = class {
 };
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
-var defaultOnDangerousProperty = /* @__PURE__ */ __name((name) => {
+var defaultOnDangerousProperty = (name) => {
   if (DANGEROUS_PROPERTY_NAMES.includes(name)) {
     return "__" + name;
   }
   return name;
-}, "defaultOnDangerousProperty");
+};
 var defaultOptions2 = {
   preserveOrder: false,
   attributeNamePrefix: "@_",
@@ -15013,16 +14535,16 @@ var defaultOptions2 = {
     eNotation: true,
     unicode: false
   },
-  tagValueProcessor: /* @__PURE__ */ __name(function(tagName, val) {
+  tagValueProcessor: function(tagName, val) {
     return val;
-  }, "tagValueProcessor"),
-  attributeValueProcessor: /* @__PURE__ */ __name(function(attrName, val) {
+  },
+  attributeValueProcessor: function(attrName, val) {
     return val;
-  }, "attributeValueProcessor"),
+  },
   stopNodes: [],
   //nested tags will not be parsed even for errors
   alwaysCreateTextNode: false,
-  isArray: /* @__PURE__ */ __name(() => false, "isArray"),
+  isArray: () => false,
   commentPropName: false,
   unpairedTags: [],
   processEntities: true,
@@ -15032,9 +14554,9 @@ var defaultOptions2 = {
   ignorePiTags: false,
   transformTagName: false,
   transformAttributeName: false,
-  updateTag: /* @__PURE__ */ __name(function(tagName, jPath, attrs) {
+  updateTag: function(tagName, jPath, attrs) {
     return tagName;
-  }, "updateTag"),
+  },
   // skipEmptyListItem: false
   captureMetaData: false,
   maxNestedTags: 100,
@@ -15059,7 +14581,6 @@ function validatePropertyName(propertyName, optionName) {
     );
   }
 }
-__name(validatePropertyName, "validatePropertyName");
 function normalizeProcessEntities(value, htmlEntities) {
   if (typeof value === "boolean") {
     return {
@@ -15090,8 +14611,7 @@ function normalizeProcessEntities(value, htmlEntities) {
   }
   return normalizeProcessEntities(true);
 }
-__name(normalizeProcessEntities, "normalizeProcessEntities");
-var buildOptions = /* @__PURE__ */ __name(function(options) {
+var buildOptions = function(options) {
   const built = Object.assign({}, defaultOptions2, options);
   const propertyNameOptions = [
     { value: built.attributeNamePrefix, name: "attributeNamePrefix" },
@@ -15119,7 +14639,7 @@ var buildOptions = /* @__PURE__ */ __name(function(options) {
     });
   }
   return built;
-}, "buildOptions");
+};
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 var METADATA_SYMBOL;
@@ -15129,9 +14649,6 @@ if (typeof Symbol !== "function") {
   METADATA_SYMBOL = /* @__PURE__ */ Symbol("XML Node Metadata");
 }
 var XmlNode = class {
-  static {
-    __name(this, "XmlNode");
-  }
   constructor(tagname) {
     this.tagname = tagname;
     this.child = [];
@@ -15173,7 +14690,7 @@ var nameChar10 = nameStartChar10 + "\\-\\.\\d\xB7\u0300-\u036F\u203F-\u2040";
 var nameStartChar11 = ":A-Za-z_\xC0-\u02FF\u0370-\u037D\u037F-\u0486\u0488-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";
 var nameChar11 = nameStartChar11 + "\\-\\.\\d\xB7\u0300-\u036F\u0487\u203F-\u2040";
 var XML_WS = "\\x20\\x09\\x0D\\x0A";
-var buildRegexes = /* @__PURE__ */ __name((startChar, char, flags2 = "") => {
+var buildRegexes = (startChar, char, flags2 = "") => {
   const ncStart = startChar.replace(":", "");
   const ncChar = char.replace(":", "");
   const ncNamePat = `[${ncStart}][${ncChar}]*`;
@@ -15184,23 +14701,20 @@ var buildRegexes = /* @__PURE__ */ __name((startChar, char, flags2 = "") => {
     nmToken: new RegExp(`^[${char}]+$`, flags2),
     nmTokens: new RegExp(`^[${char}]+(?:[${XML_WS}]+[${char}]+)*$`, flags2)
   };
-}, "buildRegexes");
+};
 var regexes10 = buildRegexes(nameStartChar10, nameChar10);
 var regexes11 = buildRegexes(nameStartChar11, nameChar11, "u");
 var nameStartCharAscii = ":A-Za-z_";
 var nameCharAscii = nameStartCharAscii + "\\-\\.\\d";
 var regexesAscii = buildRegexes(nameStartCharAscii, nameCharAscii);
-var getRegexes = /* @__PURE__ */ __name((xmlVersion = "1.0", asciiOnly = false) => {
+var getRegexes = (xmlVersion = "1.0", asciiOnly = false) => {
   if (asciiOnly) return regexesAscii;
   return xmlVersion === "1.1" ? regexes11 : regexes10;
-}, "getRegexes");
-var qName = /* @__PURE__ */ __name((str, { xmlVersion = "1.0", asciiOnly = false } = {}) => typeof str === "string" && getRegexes(xmlVersion, asciiOnly).qName.test(str), "qName");
+};
+var qName = (str, { xmlVersion = "1.0", asciiOnly = false } = {}) => typeof str === "string" && getRegexes(xmlVersion, asciiOnly).qName.test(str);
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 var DocTypeReader = class {
-  static {
-    __name(this, "DocTypeReader");
-  }
   constructor(options, xmlVersion) {
     this.suppressValidationErr = !options;
     this.options = options;
@@ -15471,26 +14985,24 @@ var DocTypeReader = class {
     };
   }
 };
-var skipWhitespace = /* @__PURE__ */ __name((data, index) => {
+var skipWhitespace = (data, index) => {
   while (index < data.length && /\s/.test(data[index])) {
     index++;
   }
   return index;
-}, "skipWhitespace");
+};
 function hasSeq(data, seq, i2) {
   for (let j2 = 0; j2 < seq.length; j2++) {
     if (seq[j2] !== data[i2 + j2 + 1]) return false;
   }
   return true;
 }
-__name(hasSeq, "hasSeq");
 function validateEntityName2(name, xmlVersion) {
   if (qName(name, { xmlVersion }))
     return name;
   else
     throw new Error(`Invalid entity name ${name}`);
 }
-__name(validateEntityName2, "validateEntityName");
 
 // ../../node_modules/anynum/digitTable.js
 var SCRIPT_ZEROS = [
@@ -15718,7 +15230,6 @@ function anynum(str) {
   }
   return chars2.join("");
 }
-__name(anynum, "anynum");
 var anynum_default = anynum;
 
 // ../../node_modules/strnum/strnum.js
@@ -15798,7 +15309,6 @@ function toNumber(str, options = {}) {
     }
   }
 }
-__name(toNumber, "toNumber");
 var eNotationRegx = /^([-+])?(0*)(\d*(\.\d*)?[eE][-\+]?\d+)$/;
 function resolveEnotation(str, trimmedStr, options) {
   if (!options.eNotation) return str;
@@ -15825,7 +15335,6 @@ function resolveEnotation(str, trimmedStr, options) {
     return str;
   }
 }
-__name(resolveEnotation, "resolveEnotation");
 function trimZeros(numStr) {
   if (numStr && numStr.indexOf(".") !== -1) {
     let end = numStr.length;
@@ -15838,7 +15347,6 @@ function trimZeros(numStr) {
   }
   return numStr;
 }
-__name(trimZeros, "trimZeros");
 function parse_int(numStr, base) {
   const str = numStr.trim();
   if (base === 2 || base === 8) numStr = str.substring(2);
@@ -15847,7 +15355,6 @@ function parse_int(numStr, base) {
   else if (window && window.parseInt) return window.parseInt(numStr, base);
   else throw new Error("parseInt, Number.parseInt, window.parseInt are not supported");
 }
-__name(parse_int, "parse_int");
 function handleInfinity(str, num, options) {
   const isPositive = num === Infinity;
   switch (options.infinity.toLowerCase()) {
@@ -15863,7 +15370,6 @@ function handleInfinity(str, num, options) {
       return str;
   }
 }
-__name(handleInfinity, "handleInfinity");
 
 // ../../node_modules/fast-xml-parser/src/ignoreAttributes.js
 function getIgnoreAttributesFn(ignoreAttributes) {
@@ -15884,13 +15390,9 @@ function getIgnoreAttributesFn(ignoreAttributes) {
   }
   return () => false;
 }
-__name(getIgnoreAttributesFn, "getIgnoreAttributesFn");
 
 // ../../node_modules/path-expression-matcher/src/Expression.js
 var Expression = class {
-  static {
-    __name(this, "Expression");
-  }
   /**
    * Create a new Expression
    * @param {string} pattern - Pattern string (e.g., "root.users.user", "..user[id]")
@@ -16054,9 +15556,6 @@ var Expression = class {
 
 // ../../node_modules/path-expression-matcher/src/ExpressionSet.js
 var ExpressionSet = class {
-  static {
-    __name(this, "ExpressionSet");
-  }
   constructor() {
     this._byDepthAndTag = /* @__PURE__ */ new Map();
     this._wildcardByDepth = /* @__PURE__ */ new Map();
@@ -16226,9 +15725,6 @@ var ExpressionSet = class {
 
 // ../../node_modules/path-expression-matcher/src/Matcher.js
 var MatcherView = class {
-  static {
-    __name(this, "MatcherView");
-  }
   /**
    * @param {Matcher} matcher - The parent Matcher instance to read from.
    */
@@ -16364,9 +15860,6 @@ var MatcherView = class {
   }
 };
 var Matcher = class {
-  static {
-    __name(this, "Matcher");
-  }
   /**
    * Create a new Matcher.
    * @param {Object} [options={}]
@@ -17414,7 +16907,6 @@ function decodeEntities(input) {
     return String.fromCodePoint(cp2);
   });
 }
-__name(decodeEntities, "decodeEntities");
 
 // ../../node_modules/is-unsafe/src/index.js
 html_default.label = "HTML";
@@ -17447,7 +16939,6 @@ function assertString(value) {
     );
   }
 }
-__name(assertString, "assertString");
 function assertContext(context) {
   if (context instanceof RegExp) return;
   if (Array.isArray(context)) {
@@ -17469,19 +16960,16 @@ function assertContext(context) {
     `is-unsafe: second argument must be a PatternList (e.g. HTML), an array of PatternLists (e.g. [HTML, XML]), or a RegExp. Got: ${typeof context}`
   );
 }
-__name(assertContext, "assertContext");
 function normalise(context) {
   if (context instanceof RegExp) return { lists: null, regex: context };
   if (Array.isArray(context[0])) return { lists: context, regex: null };
   return { lists: [context], regex: null };
 }
-__name(normalise, "normalise");
 function decodedCopy(value, list) {
   if (!list.decodeEntities) return null;
   const decoded = decodeEntities(value);
   return decoded === value ? null : decoded;
 }
-__name(decodedCopy, "decodedCopy");
 function matchList(value, list) {
   const label = list.label ?? "CUSTOM";
   const decoded = decodedCopy(value, list);
@@ -17492,7 +16980,6 @@ function matchList(value, list) {
   }
   return null;
 }
-__name(matchList, "matchList");
 function isUnsafe(value, context) {
   assertString(value);
   assertContext(context);
@@ -17503,7 +16990,6 @@ function isUnsafe(value, context) {
   }
   return false;
 }
-__name(isUnsafe, "isUnsafe");
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 function extractRawAttributes(prefixedAttrs, options) {
@@ -17521,7 +17007,6 @@ function extractRawAttributes(prefixedAttrs, options) {
   }
   return rawAttrs;
 }
-__name(extractRawAttributes, "extractRawAttributes");
 function extractNamespace(rawTagName) {
   if (!rawTagName || typeof rawTagName !== "string") return void 0;
   const colonIndex = rawTagName.indexOf(":");
@@ -17533,11 +17018,7 @@ function extractNamespace(rawTagName) {
   }
   return void 0;
 }
-__name(extractNamespace, "extractNamespace");
 var OrderedObjParser = class {
-  static {
-    __name(this, "OrderedObjParser");
-  }
   constructor(options, externalEntities) {
     this.options = options;
     this.currentNode = null;
@@ -17570,10 +17051,10 @@ var OrderedObjParser = class {
           applyLimitsTo: this.options.processEntities.appliesTo
         },
         // onExternalEntity: (name, value) => isUnsafe(value) ? 'block' : 'allow',
-        onInputEntity: /* @__PURE__ */ __name((name, value) => (
+        onInputEntity: (name, value) => (
           //TODO: VALID_CONTEXTS.HTML should be set only if this.options.htmlEntities
           isUnsafe(value, [html_default, xml_default]) ? ENTITY_ACTION.BLOCK : ENTITY_ACTION.ALLOW
-        ), "onInputEntity")
+        )
         //postCheck: resolved => resolved
       });
     }
@@ -17622,7 +17103,6 @@ function parseTextData(val, tagName, jPath, dontTrim, hasAttributes, isLeafNode,
     }
   }
 }
-__name(parseTextData, "parseTextData");
 function resolveNameSpace(tagname) {
   if (this.options.removeNSPrefix) {
     const tags = tagname.split(":");
@@ -17636,12 +17116,10 @@ function resolveNameSpace(tagname) {
   }
   return tagname;
 }
-__name(resolveNameSpace, "resolveNameSpace");
 var attrsRegx = /([^\s=]+)\s*(=\s*(?:"([^"]*)"|'([^']*)'))?/gm;
 function attrValue(match2) {
   return match2[3] !== void 0 ? match2[3] : match2[4];
 }
-__name(attrValue, "attrValue");
 function buildAttributesMap(attrStr, jPath, tagName, force = false) {
   const options = this.options;
   if (force === true || options.ignoreAttributes !== true && typeof attrStr === "string") {
@@ -17703,8 +17181,7 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
     return attrs;
   }
 }
-__name(buildAttributesMap, "buildAttributesMap");
-var parseXml = /* @__PURE__ */ __name(function(xmlData) {
+var parseXml = function(xmlData) {
   const options = this.options;
   const crlfPositions = options.captureMetaData ? [] : void 0;
   xmlData = xmlData.replace(/\r\n?/g, options.captureMetaData ? (newline, index) => {
@@ -17929,7 +17406,7 @@ var parseXml = /* @__PURE__ */ __name(function(xmlData) {
     }
   }
   return xmlObj.child;
-}, "parseXml");
+};
 function getOriginalIndex(index, crlfPositions) {
   let low = 0;
   let high = crlfPositions.length;
@@ -17940,7 +17417,6 @@ function getOriginalIndex(index, crlfPositions) {
   }
   return index + low;
 }
-__name(getOriginalIndex, "getOriginalIndex");
 function addChild(currentNode, childNode, matcher, startIndex) {
   if (!this.options.captureMetaData) startIndex = void 0;
   const jPathOrMatcher = this.options.jPath ? matcher.toString() : matcher;
@@ -17953,7 +17429,6 @@ function addChild(currentNode, childNode, matcher, startIndex) {
     currentNode.addChild(childNode, startIndex);
   }
 }
-__name(addChild, "addChild");
 function replaceEntitiesValue(val, tagName, jPath) {
   const entityConfig = this.options.processEntities;
   if (!entityConfig || !entityConfig.enabled) {
@@ -17974,7 +17449,6 @@ function replaceEntitiesValue(val, tagName, jPath) {
   }
   return this.entityDecoder.decode(val);
 }
-__name(replaceEntitiesValue, "replaceEntitiesValue");
 function saveTextToParentTag(textData, parentNode, matcher, isLeafNode) {
   if (textData) {
     if (isLeafNode === void 0) isLeafNode = parentNode.child.length === 0;
@@ -17992,12 +17466,10 @@ function saveTextToParentTag(textData, parentNode, matcher, isLeafNode) {
   }
   return textData;
 }
-__name(saveTextToParentTag, "saveTextToParentTag");
 function isItStopNode() {
   if (this.stopNodeExpressionsSet.size === 0) return false;
   return this.matcher.matchesAny(this.stopNodeExpressionsSet);
 }
-__name(isItStopNode, "isItStopNode");
 function tagExpWithClosingIndex(xmlData, i2, closingChar = ">") {
   const len = xmlData.length;
   const closeCode0 = closingChar.charCodeAt(0);
@@ -18025,7 +17497,6 @@ function tagExpWithClosingIndex(xmlData, i2, closingChar = ">") {
     }
   }
 }
-__name(tagExpWithClosingIndex, "tagExpWithClosingIndex");
 function findClosingIndex(xmlData, str, i2, errMsg) {
   const closingIndex = xmlData.indexOf(str, i2);
   if (closingIndex === -1) {
@@ -18034,13 +17505,11 @@ function findClosingIndex(xmlData, str, i2, errMsg) {
     return closingIndex + str.length - 1;
   }
 }
-__name(findClosingIndex, "findClosingIndex");
 function findClosingChar(xmlData, char, i2, errMsg) {
   const closingIndex = xmlData.indexOf(char, i2);
   if (closingIndex === -1) throw new Error(errMsg);
   return closingIndex;
 }
-__name(findClosingChar, "findClosingChar");
 function readTagExp(xmlData, i2, removeNSPrefix, closingChar = ">") {
   const result = tagExpWithClosingIndex(xmlData, i2 + 1, closingChar);
   if (!result) return;
@@ -18069,7 +17538,6 @@ function readTagExp(xmlData, i2, removeNSPrefix, closingChar = ">") {
     rawTagName
   };
 }
-__name(readTagExp, "readTagExp");
 function readStopNodeData(xmlData, tagName, i2) {
   const startIndex = i2;
   let openTagCount = 1;
@@ -18128,7 +17596,6 @@ function readStopNodeData(xmlData, tagName, i2) {
     }
   }
 }
-__name(readStopNodeData, "readStopNodeData");
 function parseValue(val, shouldParse, options) {
   if (shouldParse && typeof val === "string") {
     const newval = val.trim();
@@ -18143,7 +17610,6 @@ function parseValue(val, shouldParse, options) {
     }
   }
 }
-__name(parseValue, "parseValue");
 function transformTagName(fn, tagName, tagExp, options) {
   if (fn) {
     const newTagName = fn(tagName);
@@ -18155,7 +17621,6 @@ function transformTagName(fn, tagName, tagExp, options) {
   tagName = sanitizeName(tagName, options);
   return { tagName, tagExp };
 }
-__name(transformTagName, "transformTagName");
 function sanitizeName(name, options) {
   if (criticalProperties.includes(name)) {
     throw new Error(`[SECURITY] Invalid name: "${name}" is a reserved JavaScript keyword that could cause prototype pollution`);
@@ -18164,7 +17629,6 @@ function sanitizeName(name, options) {
   }
   return name;
 }
-__name(sanitizeName, "sanitizeName");
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/node2json.js
 var METADATA_SYMBOL2 = XmlNode.getMetaDataSymbol();
@@ -18182,11 +17646,9 @@ function stripAttributePrefix(attrs, prefix) {
   }
   return rawAttrs;
 }
-__name(stripAttributePrefix, "stripAttributePrefix");
 function prettify(node2, options, matcher, readonlyMatcher) {
   return compress(node2, options, matcher, readonlyMatcher);
 }
-__name(prettify, "prettify");
 function compress(arr, options, matcher, readonlyMatcher) {
   let text2;
   const compressedObj = {};
@@ -18245,7 +17707,6 @@ function compress(arr, options, matcher, readonlyMatcher) {
   } else if (text2 !== void 0) compressedObj[options.textNodeName] = text2;
   return compressedObj;
 }
-__name(compress, "compress");
 function propName(obj) {
   const keys = Object.keys(obj);
   for (let i2 = 0; i2 < keys.length; i2++) {
@@ -18253,7 +17714,6 @@ function propName(obj) {
     if (key !== ":@") return key;
   }
 }
-__name(propName, "propName");
 function assignAttributes(obj, attrMap, readonlyMatcher, options) {
   if (attrMap) {
     const keys = Object.keys(attrMap);
@@ -18270,7 +17730,6 @@ function assignAttributes(obj, attrMap, readonlyMatcher, options) {
     }
   }
 }
-__name(assignAttributes, "assignAttributes");
 function isLeafTag(obj, options) {
   const { textNodeName } = options;
   const propCount = Object.keys(obj).length;
@@ -18282,13 +17741,9 @@ function isLeafTag(obj, options) {
   }
   return false;
 }
-__name(isLeafTag, "isLeafTag");
 
 // ../../node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var XMLParser = class {
-  static {
-    __name(this, "XMLParser");
-  }
   constructor(options) {
     this.externalEntities = {};
     this.options = buildOptions(options);
@@ -18352,7 +17807,7 @@ var XMLParser = class {
 };
 
 // ../../node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js
-var parseXmlBody = /* @__PURE__ */ __name((streamBody, context) => collectBodyString(streamBody, context).then((encoded) => {
+var parseXmlBody = (streamBody, context) => collectBodyString(streamBody, context).then((encoded) => {
   if (encoded.length) {
     const parser = new XMLParser({
       attributeNamePrefix: "",
@@ -18361,7 +17816,7 @@ var parseXmlBody = /* @__PURE__ */ __name((streamBody, context) => collectBodySt
       ignoreDeclaration: true,
       parseTagValue: false,
       trimValues: false,
-      tagValueProcessor: /* @__PURE__ */ __name((_, val) => val.trim() === "" && val.includes("\n") ? "" : void 0, "tagValueProcessor")
+      tagValueProcessor: (_, val) => val.trim() === "" && val.includes("\n") ? "" : void 0
     });
     parser.addEntity("#xD", "\r");
     parser.addEntity("#10", "\n");
@@ -18386,15 +17841,15 @@ var parseXmlBody = /* @__PURE__ */ __name((streamBody, context) => collectBodySt
     return getValueFromTextNode(parsedObjToReturn);
   }
   return {};
-}), "parseXmlBody");
-var parseXmlErrorBody = /* @__PURE__ */ __name(async (errorBody, context) => {
+});
+var parseXmlErrorBody = async (errorBody, context) => {
   const value = await parseXmlBody(errorBody, context);
   if (value.Error) {
     value.Error.message = value.Error.message ?? value.Error.Message;
   }
   return value;
-}, "parseXmlErrorBody");
-var loadRestXmlErrorCode = /* @__PURE__ */ __name((output, data) => {
+};
+var loadRestXmlErrorCode = (output, data) => {
   if (data?.Error?.Code !== void 0) {
     return data.Error.Code;
   }
@@ -18404,7 +17859,7 @@ var loadRestXmlErrorCode = /* @__PURE__ */ __name((output, data) => {
   if (output.statusCode == 404) {
     return "NotFound";
   }
-}, "loadRestXmlErrorCode");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/types.js
 var CLIENT_SUPPORTED_ALGORITHMS = [
@@ -18421,7 +17876,7 @@ var PRIORITY_ORDER_ALGORITHMS = [
 ];
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getChecksumAlgorithmForRequest.js
-var getChecksumAlgorithmForRequest = /* @__PURE__ */ __name((input, { requestChecksumRequired, requestAlgorithmMember }, isS3Express) => {
+var getChecksumAlgorithmForRequest = (input, { requestChecksumRequired, requestAlgorithmMember }, isS3Express) => {
   const defaultAlgorithm = isS3Express ? S3_EXPRESS_DEFAULT_CHECKSUM_ALGORITHM : DEFAULT_CHECKSUM_ALGORITHM;
   if (!requestAlgorithmMember || !input[requestAlgorithmMember]) {
     return requestChecksumRequired ? defaultAlgorithm : void 0;
@@ -18431,13 +17886,13 @@ var getChecksumAlgorithmForRequest = /* @__PURE__ */ __name((input, { requestChe
     throw new Error(`The checksum algorithm "${checksumAlgorithm}" is not supported by the client. Select one of ${CLIENT_SUPPORTED_ALGORITHMS}.`);
   }
   return checksumAlgorithm;
-}, "getChecksumAlgorithmForRequest");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getChecksumLocationName.js
-var getChecksumLocationName = /* @__PURE__ */ __name((algorithm) => algorithm === ChecksumAlgorithm.MD5 ? "content-md5" : `x-amz-checksum-${algorithm.toLowerCase()}`, "getChecksumLocationName");
+var getChecksumLocationName = (algorithm) => algorithm === ChecksumAlgorithm.MD5 ? "content-md5" : `x-amz-checksum-${algorithm.toLowerCase()}`;
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/hasHeader.js
-var hasHeader2 = /* @__PURE__ */ __name((header, headers) => {
+var hasHeader2 = (header, headers) => {
   const soughtHeader = header.toLowerCase();
   for (const headerName of Object.keys(headers)) {
     if (soughtHeader === headerName.toLowerCase()) {
@@ -18445,10 +17900,10 @@ var hasHeader2 = /* @__PURE__ */ __name((header, headers) => {
     }
   }
   return false;
-}, "hasHeader");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/hasHeaderWithPrefix.js
-var hasHeaderWithPrefix = /* @__PURE__ */ __name((headerPrefix, headers) => {
+var hasHeaderWithPrefix = (headerPrefix, headers) => {
   const soughtHeaderPrefix = headerPrefix.toLowerCase();
   for (const headerName of Object.keys(headers)) {
     if (headerName.toLowerCase().startsWith(soughtHeaderPrefix)) {
@@ -18456,13 +17911,13 @@ var hasHeaderWithPrefix = /* @__PURE__ */ __name((headerPrefix, headers) => {
     }
   }
   return false;
-}, "hasHeaderWithPrefix");
+};
 
 // ../../node_modules/@smithy/is-array-buffer/dist-es/index.js
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/isStreaming.js
-var isStreaming = /* @__PURE__ */ __name((body) => body !== void 0 && typeof body !== "string" && !ArrayBuffer.isView(body) && !isArrayBuffer(body), "isStreaming");
+var isStreaming = (body) => body !== void 0 && typeof body !== "string" && !ArrayBuffer.isView(body) && !isArrayBuffer(body);
 
 // ../../node_modules/tslib/tslib.es6.mjs
 function __awaiter(thisArg, _arguments, P2, generator) {
@@ -18471,7 +17926,6 @@ function __awaiter(thisArg, _arguments, P2, generator) {
       resolve(value);
     });
   }
-  __name(adopt, "adopt");
   return new (P2 || (P2 = Promise))(function(resolve, reject) {
     function fulfilled(value) {
       try {
@@ -18480,7 +17934,6 @@ function __awaiter(thisArg, _arguments, P2, generator) {
         reject(e2);
       }
     }
-    __name(fulfilled, "fulfilled");
     function rejected(value) {
       try {
         step(generator["throw"](value));
@@ -18488,20 +17941,17 @@ function __awaiter(thisArg, _arguments, P2, generator) {
         reject(e2);
       }
     }
-    __name(rejected, "rejected");
     function step(result) {
       result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
     }
-    __name(step, "step");
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 }
-__name(__awaiter, "__awaiter");
 function __generator(thisArg, body) {
-  var _ = { label: 0, sent: /* @__PURE__ */ __name(function() {
+  var _ = { label: 0, sent: function() {
     if (t2[0] & 1) throw t2[1];
     return t2[1];
-  }, "sent"), trys: [], ops: [] }, f2, y2, t2, g2 = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+  }, trys: [], ops: [] }, f2, y2, t2, g2 = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
   return g2.next = verb(0), g2["throw"] = verb(1), g2["return"] = verb(2), typeof Symbol === "function" && (g2[Symbol.iterator] = function() {
     return this;
   }), g2;
@@ -18510,7 +17960,6 @@ function __generator(thisArg, body) {
       return step([n2, v2]);
     };
   }
-  __name(verb, "verb");
   function step(op) {
     if (f2) throw new TypeError("Generator is already executing.");
     while (g2 && (g2 = 0, op[0] && (_ = 0)), _) try {
@@ -18566,24 +18015,21 @@ function __generator(thisArg, body) {
     if (op[0] & 5) throw op[1];
     return { value: op[0] ? op[1] : void 0, done: true };
   }
-  __name(step, "step");
 }
-__name(__generator, "__generator");
 function __values(o2) {
   var s2 = typeof Symbol === "function" && Symbol.iterator, m2 = s2 && o2[s2], i2 = 0;
   if (m2) return m2.call(o2);
   if (o2 && typeof o2.length === "number") return {
-    next: /* @__PURE__ */ __name(function() {
+    next: function() {
       if (o2 && i2 >= o2.length) o2 = void 0;
       return { value: o2 && o2[i2++], done: !o2 };
-    }, "next")
+    }
   };
   throw new TypeError(s2 ? "Object is not iterable." : "Symbol.iterator is not defined.");
 }
-__name(__values, "__values");
 
 // ../../node_modules/@aws-crypto/util/node_modules/@smithy/util-utf8/dist-es/fromUtf8.browser.js
-var fromUtf82 = /* @__PURE__ */ __name((input) => new TextEncoder().encode(input), "fromUtf8");
+var fromUtf82 = (input) => new TextEncoder().encode(input);
 
 // ../../node_modules/@aws-crypto/util/build/module/convertToBuffer.js
 var fromUtf83 = typeof Buffer !== "undefined" && Buffer.from ? function(input) {
@@ -18600,7 +18046,6 @@ function convertToBuffer(data) {
   }
   return new Uint8Array(data);
 }
-__name(convertToBuffer, "convertToBuffer");
 
 // ../../node_modules/@aws-crypto/util/build/module/isEmptyData.js
 function isEmptyData(data) {
@@ -18609,7 +18054,6 @@ function isEmptyData(data) {
   }
   return data.byteLength === 0;
 }
-__name(isEmptyData, "isEmptyData");
 
 // ../../node_modules/@aws-crypto/util/build/module/numToUint8.js
 function numToUint8(num) {
@@ -18620,7 +18064,6 @@ function numToUint8(num) {
     num & 255
   ]);
 }
-__name(numToUint8, "numToUint8");
 
 // ../../node_modules/@aws-crypto/util/build/module/uint32ArrayFrom.js
 function uint32ArrayFrom(a_lookUpTable2) {
@@ -18635,7 +18078,6 @@ function uint32ArrayFrom(a_lookUpTable2) {
   }
   return Uint32Array.from(a_lookUpTable2);
 }
-__name(uint32ArrayFrom, "uint32ArrayFrom");
 
 // ../../node_modules/@aws-crypto/crc32c/build/module/aws_crc32c.js
 var AwsCrc32c = (
@@ -18644,7 +18086,6 @@ var AwsCrc32c = (
     function AwsCrc32c2() {
       this.crc32c = new Crc32c();
     }
-    __name(AwsCrc32c2, "AwsCrc32c");
     AwsCrc32c2.prototype.update = function(toHash) {
       if (isEmptyData(toHash))
         return;
@@ -18671,7 +18112,6 @@ var Crc32c = (
     function Crc32c2() {
       this.checksum = 4294967295;
     }
-    __name(Crc32c2, "Crc32c");
     Crc32c2.prototype.update = function(data) {
       var e_1, _a;
       try {
@@ -18963,7 +18403,6 @@ var AwsCrc32 = (
     function AwsCrc322() {
       this.crc32 = new Crc32();
     }
-    __name(AwsCrc322, "AwsCrc32");
     AwsCrc322.prototype.update = function(toHash) {
       if (isEmptyData(toHash))
         return;
@@ -18990,7 +18429,6 @@ var Crc32 = (
     function Crc322() {
       this.checksum = 4294967295;
     }
-    __name(Crc322, "Crc32");
     Crc322.prototype.update = function(data) {
       var e_1, _a;
       try {
@@ -19276,10 +18714,10 @@ var a_lookUpTable = [
 var lookupTable2 = uint32ArrayFrom(a_lookUpTable);
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getCrc32ChecksumAlgorithmFunction.browser.js
-var getCrc32ChecksumAlgorithmFunction = /* @__PURE__ */ __name(() => AwsCrc32, "getCrc32ChecksumAlgorithmFunction");
+var getCrc32ChecksumAlgorithmFunction = () => AwsCrc32;
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/selectChecksumAlgorithmFunction.js
-var selectChecksumAlgorithmFunction = /* @__PURE__ */ __name((checksumAlgorithm, config) => {
+var selectChecksumAlgorithmFunction = (checksumAlgorithm, config) => {
   switch (checksumAlgorithm) {
     case ChecksumAlgorithm.MD5:
       return config.md5;
@@ -19294,17 +18732,17 @@ var selectChecksumAlgorithmFunction = /* @__PURE__ */ __name((checksumAlgorithm,
     default:
       throw new Error(`Unsupported checksum algorithm: ${checksumAlgorithm}`);
   }
-}, "selectChecksumAlgorithmFunction");
+};
 
 // ../../node_modules/@smithy/util-utf8/dist-es/index.js
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/stringHasher.js
-var stringHasher = /* @__PURE__ */ __name((checksumAlgorithmFn, body) => {
+var stringHasher = (checksumAlgorithmFn, body) => {
   const hash = new checksumAlgorithmFn();
   hash.update(toUint8Array(body || ""));
   return hash.digest();
-}, "stringHasher");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/flexibleChecksumsMiddleware.js
 var flexibleChecksumsMiddlewareOptions = {
@@ -19313,7 +18751,7 @@ var flexibleChecksumsMiddlewareOptions = {
   tags: ["BODY_CHECKSUM"],
   override: true
 };
-var flexibleChecksumsMiddleware = /* @__PURE__ */ __name((config, middlewareConfig) => (next, context) => async (args) => {
+var flexibleChecksumsMiddleware = (config, middlewareConfig) => (next, context) => async (args) => {
   if (!HttpRequest.isInstance(args.request)) {
     return next(args);
   }
@@ -19382,10 +18820,10 @@ var flexibleChecksumsMiddleware = /* @__PURE__ */ __name((config, middlewareConf
     }
   });
   return result;
-}, "flexibleChecksumsMiddleware");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getChecksumAlgorithmListForResponse.js
-var getChecksumAlgorithmListForResponse = /* @__PURE__ */ __name((responseAlgorithms = []) => {
+var getChecksumAlgorithmListForResponse = (responseAlgorithms = []) => {
   const validChecksumAlgorithms = [];
   for (const algorithm of PRIORITY_ORDER_ALGORITHMS) {
     if (!responseAlgorithms.includes(algorithm) || !CLIENT_SUPPORTED_ALGORITHMS.includes(algorithm)) {
@@ -19394,10 +18832,10 @@ var getChecksumAlgorithmListForResponse = /* @__PURE__ */ __name((responseAlgori
     validChecksumAlgorithms.push(algorithm);
   }
   return validChecksumAlgorithms;
-}, "getChecksumAlgorithmListForResponse");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/isChecksumWithPartNumber.js
-var isChecksumWithPartNumber = /* @__PURE__ */ __name((checksum) => {
+var isChecksumWithPartNumber = (checksum) => {
   const lastHyphenIndex = checksum.lastIndexOf("-");
   if (lastHyphenIndex !== -1) {
     const numberPart = checksum.slice(lastHyphenIndex + 1);
@@ -19409,22 +18847,21 @@ var isChecksumWithPartNumber = /* @__PURE__ */ __name((checksum) => {
     }
   }
   return false;
-}, "isChecksumWithPartNumber");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/streams/create-read-stream-on-buffer.browser.js
 function createReadStreamOnBuffer(buffer) {
   return new Blob([buffer]).stream();
 }
-__name(createReadStreamOnBuffer, "createReadStreamOnBuffer");
 
 // ../../node_modules/@smithy/util-stream/dist-es/index.js
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getChecksum.js
-var getChecksum = /* @__PURE__ */ __name(async (body, { checksumAlgorithmFn, base64Encoder }) => base64Encoder(await stringHasher(checksumAlgorithmFn, body)), "getChecksum");
+var getChecksum = async (body, { checksumAlgorithmFn, base64Encoder }) => base64Encoder(await stringHasher(checksumAlgorithmFn, body));
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/validateChecksumFromResponse.js
-var validateChecksumFromResponse = /* @__PURE__ */ __name(async (response, { config, responseAlgorithms }) => {
+var validateChecksumFromResponse = async (response, { config, responseAlgorithms }) => {
   const checksumAlgorithms = getChecksumAlgorithmListForResponse(responseAlgorithms);
   const { body: responseBody, headers: responseHeaders } = response;
   for (const algorithm of checksumAlgorithms) {
@@ -19450,7 +18887,7 @@ var validateChecksumFromResponse = /* @__PURE__ */ __name(async (response, { con
       throw new Error(`Checksum mismatch: expected "${checksum}" but received "${checksumFromResponse}" in response header "${responseHeader}".`);
     }
   }
-}, "validateChecksumFromResponse");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/flexibleChecksumsResponseMiddleware.js
 var flexibleChecksumsResponseMiddlewareOptions = {
@@ -19460,7 +18897,7 @@ var flexibleChecksumsResponseMiddlewareOptions = {
   tags: ["BODY_CHECKSUM"],
   override: true
 };
-var flexibleChecksumsResponseMiddleware = /* @__PURE__ */ __name((config, middlewareConfig) => (next, context) => async (args) => {
+var flexibleChecksumsResponseMiddleware = (config, middlewareConfig) => (next, context) => async (args) => {
   if (!HttpRequest.isInstance(args.request)) {
     return next(args);
   }
@@ -19493,29 +18930,28 @@ var flexibleChecksumsResponseMiddleware = /* @__PURE__ */ __name((config, middle
     }
   }
   return result;
-}, "flexibleChecksumsResponseMiddleware");
+};
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/getFlexibleChecksumsPlugin.js
-var getFlexibleChecksumsPlugin = /* @__PURE__ */ __name((config, middlewareConfig) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getFlexibleChecksumsPlugin = (config, middlewareConfig) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(flexibleChecksumsMiddleware(config, middlewareConfig), flexibleChecksumsMiddlewareOptions);
     clientStack.addRelativeTo(flexibleChecksumsResponseMiddleware(config, middlewareConfig), flexibleChecksumsResponseMiddlewareOptions);
-  }, "applyToStack")
-}), "getFlexibleChecksumsPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-flexible-checksums/dist-es/resolveFlexibleChecksumsConfig.js
-var resolveFlexibleChecksumsConfig = /* @__PURE__ */ __name((input) => ({
+var resolveFlexibleChecksumsConfig = (input) => ({
   ...input,
   requestChecksumCalculation: normalizeProvider(input.requestChecksumCalculation ?? DEFAULT_REQUEST_CHECKSUM_CALCULATION),
   responseChecksumValidation: normalizeProvider(input.responseChecksumValidation ?? DEFAULT_RESPONSE_CHECKSUM_VALIDATION)
-}), "resolveFlexibleChecksumsConfig");
+});
 
 // ../../node_modules/@aws-sdk/middleware-host-header/dist-es/index.js
 function resolveHostHeaderConfig(input) {
   return input;
 }
-__name(resolveHostHeaderConfig, "resolveHostHeaderConfig");
-var hostHeaderMiddleware = /* @__PURE__ */ __name((options) => (next) => async (args) => {
+var hostHeaderMiddleware = (options) => (next) => async (args) => {
   if (!HttpRequest.isInstance(args.request))
     return next(args);
   const { request } = args;
@@ -19530,7 +18966,7 @@ var hostHeaderMiddleware = /* @__PURE__ */ __name((options) => (next) => async (
     request.headers["host"] = host;
   }
   return next(args);
-}, "hostHeaderMiddleware");
+};
 var hostHeaderMiddlewareOptions = {
   name: "hostHeaderMiddleware",
   step: "build",
@@ -19538,14 +18974,14 @@ var hostHeaderMiddlewareOptions = {
   tags: ["HOST"],
   override: true
 };
-var getHostHeaderPlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getHostHeaderPlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(hostHeaderMiddleware(options), hostHeaderMiddlewareOptions);
-  }, "applyToStack")
-}), "getHostHeaderPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-logger/dist-es/loggerMiddleware.js
-var loggerMiddleware = /* @__PURE__ */ __name(() => (next, context) => async (args) => {
+var loggerMiddleware = () => (next, context) => async (args) => {
   try {
     const response = await next(args);
     const { clientName, commandName, logger: logger4, dynamoDbDocumentClientOptions = {} } = context;
@@ -19574,31 +19010,31 @@ var loggerMiddleware = /* @__PURE__ */ __name(() => (next, context) => async (ar
     });
     throw error;
   }
-}, "loggerMiddleware");
+};
 var loggerMiddlewareOptions = {
   name: "loggerMiddleware",
   tags: ["LOGGER"],
   step: "initialize",
   override: true
 };
-var getLoggerPlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getLoggerPlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(loggerMiddleware(), loggerMiddlewareOptions);
-  }, "applyToStack")
-}), "getLoggerPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-recursion-detection/dist-es/index.js
 var TRACE_ID_HEADER_NAME = "X-Amzn-Trace-Id";
 var ENV_LAMBDA_FUNCTION_NAME = "AWS_LAMBDA_FUNCTION_NAME";
 var ENV_TRACE_ID = "_X_AMZN_TRACE_ID";
-var recursionDetectionMiddleware = /* @__PURE__ */ __name((options) => (next) => async (args) => {
+var recursionDetectionMiddleware = (options) => (next) => async (args) => {
   const { request } = args;
   if (!HttpRequest.isInstance(request) || options.runtime !== "node" || request.headers.hasOwnProperty(TRACE_ID_HEADER_NAME)) {
     return next(args);
   }
   const functionName = process.env[ENV_LAMBDA_FUNCTION_NAME];
   const traceId = process.env[ENV_TRACE_ID];
-  const nonEmptyString = /* @__PURE__ */ __name((str) => typeof str === "string" && str.length > 0, "nonEmptyString");
+  const nonEmptyString = (str) => typeof str === "string" && str.length > 0;
   if (nonEmptyString(functionName) && nonEmptyString(traceId)) {
     request.headers[TRACE_ID_HEADER_NAME] = traceId;
   }
@@ -19606,7 +19042,7 @@ var recursionDetectionMiddleware = /* @__PURE__ */ __name((options) => (next) =>
     ...args,
     request
   });
-}, "recursionDetectionMiddleware");
+};
 var addRecursionDetectionMiddlewareOptions = {
   step: "build",
   tags: ["RECURSION_DETECTION"],
@@ -19614,11 +19050,11 @@ var addRecursionDetectionMiddlewareOptions = {
   override: true,
   priority: "low"
 };
-var getRecursionDetectionPlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getRecursionDetectionPlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(recursionDetectionMiddleware(options), addRecursionDetectionMiddlewareOptions);
-  }, "applyToStack")
-}), "getRecursionDetectionPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/check-content-length-header.js
 var CONTENT_LENGTH_HEADER2 = "content-length";
@@ -19638,37 +19074,36 @@ function checkContentLengthHeader() {
     return next({ ...args });
   };
 }
-__name(checkContentLengthHeader, "checkContentLengthHeader");
 var checkContentLengthHeaderMiddlewareOptions = {
   step: "finalizeRequest",
   tags: ["CHECK_CONTENT_LENGTH_HEADER"],
   name: "getCheckContentLengthHeaderPlugin",
   override: true
 };
-var getCheckContentLengthHeaderPlugin = /* @__PURE__ */ __name((unused) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getCheckContentLengthHeaderPlugin = (unused) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(checkContentLengthHeader(), checkContentLengthHeaderMiddlewareOptions);
-  }, "applyToStack")
-}), "getCheckContentLengthHeaderPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/region-redirect-endpoint-middleware.js
-var regionRedirectEndpointMiddleware = /* @__PURE__ */ __name((config) => {
+var regionRedirectEndpointMiddleware = (config) => {
   return (next, context) => async (args) => {
     const originalRegion = await config.region();
     const regionProviderRef = config.region;
-    let unlock = /* @__PURE__ */ __name(() => {
-    }, "unlock");
+    let unlock = () => {
+    };
     if (context.__s3RegionRedirect) {
       Object.defineProperty(config, "region", {
         writable: false,
-        value: /* @__PURE__ */ __name(async () => {
+        value: async () => {
           return context.__s3RegionRedirect;
-        }, "value")
+        }
       });
-      unlock = /* @__PURE__ */ __name(() => Object.defineProperty(config, "region", {
+      unlock = () => Object.defineProperty(config, "region", {
         writable: true,
         value: regionProviderRef
-      }), "unlock");
+      });
     }
     try {
       const result = await next(args);
@@ -19685,7 +19120,7 @@ var regionRedirectEndpointMiddleware = /* @__PURE__ */ __name((config) => {
       throw e2;
     }
   };
-}, "regionRedirectEndpointMiddleware");
+};
 var regionRedirectEndpointMiddlewareOptions = {
   tags: ["REGION_REDIRECT", "S3"],
   name: "regionRedirectEndpointMiddleware",
@@ -19716,22 +19151,21 @@ function regionRedirectMiddleware(clientConfig) {
     }
   };
 }
-__name(regionRedirectMiddleware, "regionRedirectMiddleware");
 var regionRedirectMiddlewareOptions = {
   step: "initialize",
   tags: ["REGION_REDIRECT", "S3"],
   name: "regionRedirectMiddleware",
   override: true
 };
-var getRegionRedirectMiddlewarePlugin = /* @__PURE__ */ __name((clientConfig) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getRegionRedirectMiddlewarePlugin = (clientConfig) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(regionRedirectMiddleware(clientConfig), regionRedirectMiddlewareOptions);
     clientStack.addRelativeTo(regionRedirectEndpointMiddleware(clientConfig), regionRedirectEndpointMiddlewareOptions);
-  }, "applyToStack")
-}), "getRegionRedirectMiddlewarePlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-expires-middleware.js
-var s3ExpiresMiddleware = /* @__PURE__ */ __name((config) => {
+var s3ExpiresMiddleware = (config) => {
   return (next, context) => async (args) => {
     const result = await next(args);
     const { response } = result;
@@ -19748,7 +19182,7 @@ var s3ExpiresMiddleware = /* @__PURE__ */ __name((config) => {
     }
     return result;
   };
-}, "s3ExpiresMiddleware");
+};
 var s3ExpiresMiddlewareOptions = {
   tags: ["S3"],
   name: "s3ExpiresMiddleware",
@@ -19756,17 +19190,14 @@ var s3ExpiresMiddlewareOptions = {
   relation: "after",
   toMiddleware: "deserializerMiddleware"
 };
-var getS3ExpiresMiddlewarePlugin = /* @__PURE__ */ __name((clientConfig) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getS3ExpiresMiddlewarePlugin = (clientConfig) => ({
+  applyToStack: (clientStack) => {
     clientStack.addRelativeTo(s3ExpiresMiddleware(clientConfig), s3ExpiresMiddlewareOptions);
-  }, "applyToStack")
-}), "getS3ExpiresMiddlewarePlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/classes/S3ExpressIdentityCache.js
 var S3ExpressIdentityCache = class _S3ExpressIdentityCache {
-  static {
-    __name(this, "S3ExpressIdentityCache");
-  }
   data;
   lastPurgeTime = Date.now();
   static EXPIRED_CREDENTIAL_PURGE_INTERVAL_MS = 3e4;
@@ -19808,9 +19239,6 @@ var S3ExpressIdentityCache = class _S3ExpressIdentityCache {
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/classes/S3ExpressIdentityCacheEntry.js
 var S3ExpressIdentityCacheEntry = class {
-  static {
-    __name(this, "S3ExpressIdentityCacheEntry");
-  }
   _identity;
   isRefreshing;
   accessed;
@@ -19827,9 +19255,6 @@ var S3ExpressIdentityCacheEntry = class {
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/classes/S3ExpressIdentityProviderImpl.js
 var S3ExpressIdentityProviderImpl = class _S3ExpressIdentityProviderImpl {
-  static {
-    __name(this, "S3ExpressIdentityProviderImpl");
-  }
   createSessionFn;
   cache;
   static REFRESH_WINDOW_MS = 6e4;
@@ -19886,9 +19311,6 @@ var SESSION_TOKEN_HEADER = SESSION_TOKEN_QUERY_PARAM.toLowerCase();
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/classes/SignatureV4S3Express.js
 var SignatureV4S3Express = class extends SignatureV4 {
-  static {
-    __name(this, "SignatureV4S3Express");
-  }
   async signWithCredentials(requestToSign, credentials, options) {
     const credentialsWithoutSessionToken = getCredentialsWithoutSessionToken(credentials);
     requestToSign.headers[SESSION_TOKEN_HEADER] = credentials.sessionToken;
@@ -19915,23 +19337,21 @@ function getCredentialsWithoutSessionToken(credentials) {
   };
   return credentialsWithoutSessionToken;
 }
-__name(getCredentialsWithoutSessionToken, "getCredentialsWithoutSessionToken");
 function setSingleOverride(privateAccess, credentialsWithoutSessionToken) {
   const id = setTimeout(() => {
     throw new Error("SignatureV4S3Express credential override was created but not called.");
   }, 10);
   const currentCredentialProvider = privateAccess.credentialProvider;
-  const overrideCredentialsProviderOnce = /* @__PURE__ */ __name(() => {
+  const overrideCredentialsProviderOnce = () => {
     clearTimeout(id);
     privateAccess.credentialProvider = currentCredentialProvider;
     return Promise.resolve(credentialsWithoutSessionToken);
-  }, "overrideCredentialsProviderOnce");
+  };
   privateAccess.credentialProvider = overrideCredentialsProviderOnce;
 }
-__name(setSingleOverride, "setSingleOverride");
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/functions/s3ExpressMiddleware.js
-var s3ExpressMiddleware = /* @__PURE__ */ __name((options) => {
+var s3ExpressMiddleware = (options) => {
   return (next, context) => async (args) => {
     if (context.endpointV2) {
       const endpoint = context.endpointV2;
@@ -19956,35 +19376,35 @@ var s3ExpressMiddleware = /* @__PURE__ */ __name((options) => {
     }
     return next(args);
   };
-}, "s3ExpressMiddleware");
+};
 var s3ExpressMiddlewareOptions = {
   name: "s3ExpressMiddleware",
   step: "build",
   tags: ["S3", "S3_EXPRESS"],
   override: true
 };
-var getS3ExpressPlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getS3ExpressPlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(s3ExpressMiddleware(options), s3ExpressMiddlewareOptions);
-  }, "applyToStack")
-}), "getS3ExpressPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/functions/signS3Express.js
-var signS3Express = /* @__PURE__ */ __name(async (s3ExpressIdentity, signingOptions, request, sigV4MultiRegionSigner) => {
+var signS3Express = async (s3ExpressIdentity, signingOptions, request, sigV4MultiRegionSigner) => {
   const signedRequest = await sigV4MultiRegionSigner.signWithCredentials(request, s3ExpressIdentity, {});
   if (signedRequest.headers["X-Amz-Security-Token"] || signedRequest.headers["x-amz-security-token"]) {
     throw new Error("X-Amz-Security-Token must not be set for s3-express requests.");
   }
   return signedRequest;
-}, "signS3Express");
+};
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3-express/functions/s3ExpressHttpSigningMiddleware.js
-var defaultErrorHandler2 = /* @__PURE__ */ __name((signingProperties) => (error) => {
+var defaultErrorHandler2 = (signingProperties) => (error) => {
   throw error;
-}, "defaultErrorHandler");
-var defaultSuccessHandler2 = /* @__PURE__ */ __name((httpResponse, signingProperties) => {
-}, "defaultSuccessHandler");
-var s3ExpressHttpSigningMiddleware = /* @__PURE__ */ __name((config) => (next, context) => async (args) => {
+};
+var defaultSuccessHandler2 = (httpResponse, signingProperties) => {
+};
+var s3ExpressHttpSigningMiddleware = (config) => (next, context) => async (args) => {
   if (!HttpRequest.isInstance(args.request)) {
     return next(args);
   }
@@ -20006,15 +19426,15 @@ var s3ExpressHttpSigningMiddleware = /* @__PURE__ */ __name((config) => (next, c
   }).catch((signer.errorHandler || defaultErrorHandler2)(signingProperties));
   (signer.successHandler || defaultSuccessHandler2)(output.response, signingProperties);
   return output;
-}, "s3ExpressHttpSigningMiddleware");
-var getS3ExpressHttpSigningPlugin = /* @__PURE__ */ __name((config) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+};
+var getS3ExpressHttpSigningPlugin = (config) => ({
+  applyToStack: (clientStack) => {
     clientStack.addRelativeTo(s3ExpressHttpSigningMiddleware(config), httpSigningMiddlewareOptions);
-  }, "applyToStack")
-}), "getS3ExpressHttpSigningPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/s3Configuration.js
-var resolveS3Config = /* @__PURE__ */ __name((input, { session }) => {
+var resolveS3Config = (input, { session }) => {
   const [s3ClientProvider, CreateSessionCommandCtor] = session;
   return {
     ...input,
@@ -20028,7 +19448,7 @@ var resolveS3Config = /* @__PURE__ */ __name((input, { session }) => {
     }))),
     bucketEndpoint: input.bucketEndpoint ?? false
   };
-}, "resolveS3Config");
+};
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/throw-200-exceptions.js
 var THROW_IF_EMPTY_BODY = {
@@ -20037,7 +19457,7 @@ var THROW_IF_EMPTY_BODY = {
   CompleteMultipartUploadCommand: true
 };
 var MAX_BYTES_TO_INSPECT = 3e3;
-var throw200ExceptionsMiddleware = /* @__PURE__ */ __name((config) => (next, context) => async (args) => {
+var throw200ExceptionsMiddleware = (config) => (next, context) => async (args) => {
   const result = await next(args);
   const { response } = result;
   if (!HttpResponse.isInstance(response)) {
@@ -20058,9 +19478,9 @@ var throw200ExceptionsMiddleware = /* @__PURE__ */ __name((config) => (next, con
   }
   response.body = body;
   const bodyBytes = await collectBody2(bodyCopy, {
-    streamCollector: /* @__PURE__ */ __name(async (stream) => {
+    streamCollector: async (stream) => {
       return headStream(stream, MAX_BYTES_TO_INSPECT);
-    }, "streamCollector")
+    }
   });
   if (typeof bodyCopy?.destroy === "function") {
     bodyCopy.destroy();
@@ -20075,13 +19495,13 @@ var throw200ExceptionsMiddleware = /* @__PURE__ */ __name((config) => (next, con
     response.statusCode = 400;
   }
   return result;
-}, "throw200ExceptionsMiddleware");
-var collectBody2 = /* @__PURE__ */ __name((streamBody = new Uint8Array(), context) => {
+};
+var collectBody2 = (streamBody = new Uint8Array(), context) => {
   if (streamBody instanceof Uint8Array) {
     return Promise.resolve(streamBody);
   }
   return context.streamCollector(streamBody) || Promise.resolve(new Uint8Array());
-}, "collectBody");
+};
 var throw200ExceptionsMiddlewareOptions = {
   relation: "after",
   toMiddleware: "deserializerMiddleware",
@@ -20089,14 +19509,14 @@ var throw200ExceptionsMiddlewareOptions = {
   name: "throw200ExceptionsMiddleware",
   override: true
 };
-var getThrow200ExceptionsPlugin = /* @__PURE__ */ __name((config) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getThrow200ExceptionsPlugin = (config) => ({
+  applyToStack: (clientStack) => {
     clientStack.addRelativeTo(throw200ExceptionsMiddleware(config), throw200ExceptionsMiddlewareOptions);
-  }, "applyToStack")
-}), "getThrow200ExceptionsPlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/util-arn-parser/dist-es/index.js
-var validate2 = /* @__PURE__ */ __name((str) => typeof str === "string" && str.indexOf("arn:") === 0 && str.split(":").length >= 6, "validate");
+var validate2 = (str) => typeof str === "string" && str.indexOf("arn:") === 0 && str.split(":").length >= 6;
 
 // ../../node_modules/@aws-sdk/middleware-sdk-s3/dist-es/bucket-endpoint-middleware.js
 function bucketEndpointMiddleware(options) {
@@ -20127,7 +19547,6 @@ function bucketEndpointMiddleware(options) {
     return next(args);
   };
 }
-__name(bucketEndpointMiddleware, "bucketEndpointMiddleware");
 var bucketEndpointMiddlewareOptions = {
   name: "bucketEndpointMiddleware",
   override: true,
@@ -20147,19 +19566,18 @@ function validateBucketNameMiddleware({ bucketEndpoint }) {
     return next({ ...args });
   };
 }
-__name(validateBucketNameMiddleware, "validateBucketNameMiddleware");
 var validateBucketNameMiddlewareOptions = {
   step: "initialize",
   tags: ["VALIDATE_BUCKET_NAME"],
   name: "validateBucketNameMiddleware",
   override: true
 };
-var getValidateBucketNamePlugin = /* @__PURE__ */ __name((options) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getValidateBucketNamePlugin = (options) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(validateBucketNameMiddleware(options), validateBucketNameMiddlewareOptions);
     clientStack.addRelativeTo(bucketEndpointMiddleware(options), bucketEndpointMiddlewareOptions);
-  }, "applyToStack")
-}), "getValidateBucketNamePlugin");
+  }
+});
 
 // ../../node_modules/@aws-sdk/middleware-user-agent/dist-es/configurations.js
 var DEFAULT_UA_APP_ID = void 0;
@@ -20169,13 +19587,12 @@ function isValidUserAgentAppId(appId) {
   }
   return typeof appId === "string" && appId.length <= 50;
 }
-__name(isValidUserAgentAppId, "isValidUserAgentAppId");
 function resolveUserAgentConfig(input) {
   const normalizedAppIdProvider = normalizeProvider2(input.userAgentAppId ?? DEFAULT_UA_APP_ID);
   return {
     ...input,
     customUserAgent: typeof input.customUserAgent === "string" ? [[input.customUserAgent]] : input.customUserAgent,
-    userAgentAppId: /* @__PURE__ */ __name(async () => {
+    userAgentAppId: async () => {
       const appId = await normalizedAppIdProvider();
       if (!isValidUserAgentAppId(appId)) {
         const logger4 = input.logger?.constructor?.name === "NoOpLogger" || !input.logger ? console : input.logger;
@@ -20186,16 +19603,15 @@ function resolveUserAgentConfig(input) {
         }
       }
       return appId;
-    }, "userAgentAppId")
+    }
   };
 }
-__name(resolveUserAgentConfig, "resolveUserAgentConfig");
 
 // ../../node_modules/@smithy/util-endpoints/dist-es/index.js
 init_index_browser();
 
 // ../../node_modules/@aws-sdk/util-endpoints/dist-es/lib/aws/isVirtualHostableS3Bucket.js
-var isVirtualHostableS3Bucket = /* @__PURE__ */ __name((value, allowSubDomains = false) => {
+var isVirtualHostableS3Bucket = (value, allowSubDomains = false) => {
   if (allowSubDomains) {
     for (const label of value.split(".")) {
       if (!isVirtualHostableS3Bucket(label)) {
@@ -20217,12 +19633,12 @@ var isVirtualHostableS3Bucket = /* @__PURE__ */ __name((value, allowSubDomains =
     return false;
   }
   return true;
-}, "isVirtualHostableS3Bucket");
+};
 
 // ../../node_modules/@aws-sdk/util-endpoints/dist-es/lib/aws/parseArn.js
 var ARN_DELIMITER = ":";
 var RESOURCE_DELIMITER = "/";
-var parseArn = /* @__PURE__ */ __name((value) => {
+var parseArn = (value) => {
   const segments = value.split(ARN_DELIMITER);
   if (segments.length < 6)
     return null;
@@ -20237,7 +19653,7 @@ var parseArn = /* @__PURE__ */ __name((value) => {
     accountId,
     resourceId
   };
-}, "parseArn");
+};
 
 // ../../node_modules/@aws-sdk/util-endpoints/dist-es/lib/aws/partitions.json
 var partitions_default = {
@@ -20470,7 +19886,7 @@ var partitions_default = {
 // ../../node_modules/@aws-sdk/util-endpoints/dist-es/lib/aws/partition.js
 var selectedPartitionsInfo = partitions_default;
 var selectedUserAgentPrefix = "";
-var partition = /* @__PURE__ */ __name((value) => {
+var partition = (value) => {
   const { partitions } = selectedPartitionsInfo;
   for (const partition2 of partitions) {
     const { regions, outputs } = partition2;
@@ -20498,8 +19914,8 @@ var partition = /* @__PURE__ */ __name((value) => {
   return {
     ...DEFAULT_PARTITION.outputs
   };
-}, "partition");
-var getUserAgentPrefix = /* @__PURE__ */ __name(() => selectedUserAgentPrefix, "getUserAgentPrefix");
+};
+var getUserAgentPrefix = () => selectedUserAgentPrefix;
 
 // ../../node_modules/@aws-sdk/util-endpoints/dist-es/aws.js
 var awsEndpointFunctions = {
@@ -20556,7 +19972,6 @@ async function checkFeatures(context, config, args) {
     }
   }
 }
-__name(checkFeatures, "checkFeatures");
 
 // ../../node_modules/@aws-sdk/middleware-user-agent/dist-es/constants.js
 var USER_AGENT = "user-agent";
@@ -20585,10 +20000,9 @@ function encodeFeatures(features) {
   }
   return buffer;
 }
-__name(encodeFeatures, "encodeFeatures");
 
 // ../../node_modules/@aws-sdk/middleware-user-agent/dist-es/user-agent-middleware.js
-var userAgentMiddleware = /* @__PURE__ */ __name((options) => (next, context) => async (args) => {
+var userAgentMiddleware = (options) => (next, context) => async (args) => {
   const { request } = args;
   if (!HttpRequest.isInstance(request)) {
     return next(args);
@@ -20622,8 +20036,8 @@ var userAgentMiddleware = /* @__PURE__ */ __name((options) => (next, context) =>
     ...args,
     request
   });
-}, "userAgentMiddleware");
-var escapeUserAgent = /* @__PURE__ */ __name((userAgentPair) => {
+};
+var escapeUserAgent = (userAgentPair) => {
   const name = userAgentPair[0].split(UA_NAME_SEPARATOR).map((part) => part.replace(UA_NAME_ESCAPE_REGEX, UA_ESCAPE_CHAR)).join(UA_NAME_SEPARATOR);
   const version = userAgentPair[1]?.replace(UA_VALUE_ESCAPE_REGEX, UA_ESCAPE_CHAR);
   const prefixSeparatorIndex = name.indexOf(UA_NAME_SEPARATOR);
@@ -20642,7 +20056,7 @@ var escapeUserAgent = /* @__PURE__ */ __name((userAgentPair) => {
         return `${acc}#${item}`;
     }
   }, "");
-}, "escapeUserAgent");
+};
 var getUserAgentMiddlewareOptions = {
   name: "getUserAgentMiddleware",
   step: "build",
@@ -20650,11 +20064,11 @@ var getUserAgentMiddlewareOptions = {
   tags: ["SET_USER_AGENT", "USER_AGENT"],
   override: true
 };
-var getUserAgentPlugin = /* @__PURE__ */ __name((config) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getUserAgentPlugin = (config) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(userAgentMiddleware(config), getUserAgentMiddlewareOptions);
-  }, "applyToStack")
-}), "getUserAgentPlugin");
+  }
+});
 
 // ../../node_modules/@smithy/eventstream-serde-config-resolver/dist-es/index.js
 init_index_browser4();
@@ -20663,7 +20077,7 @@ init_index_browser4();
 init_index_browser();
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/middleware-retry/isStreamingPayload/isStreamingPayload.browser.js
-var isStreamingPayload = /* @__PURE__ */ __name((request) => request?.body instanceof ReadableStream, "isStreamingPayload");
+var isStreamingPayload = (request) => request?.body instanceof ReadableStream;
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/middleware-retry/retryMiddleware.js
 init_index_browser2();
@@ -20692,10 +20106,10 @@ var NODEJS_TIMEOUT_ERROR_CODES = ["ECONNRESET", "ECONNREFUSED", "EPIPE", "ETIMED
 var NODEJS_NETWORK_ERROR_CODES = ["EHOSTUNREACH", "ENETUNREACH", "ENOTFOUND", "EAI_AGAIN"];
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/service-error-classification/service-error-classification.js
-var isRetryableByTrait = /* @__PURE__ */ __name((error) => error?.$retryable !== void 0, "isRetryableByTrait");
-var isClockSkewCorrectedError = /* @__PURE__ */ __name((error) => error.$metadata?.clockSkewCorrected, "isClockSkewCorrectedError");
-var isCredentialsInvalidatedError = /* @__PURE__ */ __name((error) => error.$metadata?.credentialsInvalidated, "isCredentialsInvalidatedError");
-var isBrowserNetworkError = /* @__PURE__ */ __name((error) => {
+var isRetryableByTrait = (error) => error?.$retryable !== void 0;
+var isClockSkewCorrectedError = (error) => error.$metadata?.clockSkewCorrected;
+var isCredentialsInvalidatedError = (error) => error.$metadata?.credentialsInvalidated;
+var isBrowserNetworkError = (error) => {
   const errorMessages = /* @__PURE__ */ new Set([
     "Failed to fetch",
     "NetworkError when attempting to fetch resource.",
@@ -20708,10 +20122,10 @@ var isBrowserNetworkError = /* @__PURE__ */ __name((error) => {
     return false;
   }
   return errorMessages.has(error.message);
-}, "isBrowserNetworkError");
-var isThrottlingError = /* @__PURE__ */ __name((error) => error.$metadata?.httpStatusCode === 429 || THROTTLING_ERROR_CODES.includes(error.name) || error.$retryable?.throttling == true, "isThrottlingError");
-var isTransientError = /* @__PURE__ */ __name((error, depth = 0) => error?.name !== "AbortError" && (isRetryableByTrait(error) || isClockSkewCorrectedError(error) || isCredentialsInvalidatedError(error) || error.name === "InvalidSignatureException" && error.message?.includes("Signature expired") || TRANSIENT_ERROR_CODES.includes(error.name) || NODEJS_TIMEOUT_ERROR_CODES.includes(error?.code || "") || NODEJS_NETWORK_ERROR_CODES.includes(error?.code || "") || TRANSIENT_ERROR_STATUS_CODES.includes(error.$metadata?.httpStatusCode || 0) || isBrowserNetworkError(error) || isNodeJsHttp2TransientError(error) || error.cause !== void 0 && depth <= 10 && isTransientError(error.cause, depth + 1)), "isTransientError");
-var isServerError = /* @__PURE__ */ __name((error) => {
+};
+var isThrottlingError = (error) => error.$metadata?.httpStatusCode === 429 || THROTTLING_ERROR_CODES.includes(error.name) || error.$retryable?.throttling == true;
+var isTransientError = (error, depth = 0) => error?.name !== "AbortError" && (isRetryableByTrait(error) || isClockSkewCorrectedError(error) || isCredentialsInvalidatedError(error) || error.name === "InvalidSignatureException" && error.message?.includes("Signature expired") || TRANSIENT_ERROR_CODES.includes(error.name) || NODEJS_TIMEOUT_ERROR_CODES.includes(error?.code || "") || NODEJS_NETWORK_ERROR_CODES.includes(error?.code || "") || TRANSIENT_ERROR_STATUS_CODES.includes(error.$metadata?.httpStatusCode || 0) || isBrowserNetworkError(error) || isNodeJsHttp2TransientError(error) || error.cause !== void 0 && depth <= 10 && isTransientError(error.cause, depth + 1));
+var isServerError = (error) => {
   if (error.$metadata?.httpStatusCode !== void 0) {
     const statusCode = error.$metadata.httpStatusCode;
     if (500 <= statusCode && statusCode <= 599 && !isTransientError(error)) {
@@ -20720,40 +20134,39 @@ var isServerError = /* @__PURE__ */ __name((error) => {
     return false;
   }
   return false;
-}, "isServerError");
+};
 function isNodeJsHttp2TransientError(error) {
   return error.code === "ERR_HTTP2_STREAM_ERROR" && error.message.includes("NGHTTP2_REFUSED_STREAM");
 }
-__name(isNodeJsHttp2TransientError, "isNodeJsHttp2TransientError");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/race.js
-var race = /* @__PURE__ */ __name((promise, signal) => {
+var race = (promise, signal) => {
   if (!signal) {
     return promise;
   }
-  let cleanup = /* @__PURE__ */ __name(() => {
-  }, "cleanup");
+  let cleanup = () => {
+  };
   const aborted = new Promise((_, reject) => {
-    const handler2 = /* @__PURE__ */ __name(() => reject(createAbortError(signal)), "handler");
+    const handler2 = () => reject(createAbortError(signal));
     if (signal.aborted) {
       handler2();
     } else if (typeof signal.addEventListener === "function") {
       signal.addEventListener("abort", handler2, { once: true });
-      cleanup = /* @__PURE__ */ __name(() => signal.removeEventListener("abort", handler2), "cleanup");
+      cleanup = () => signal.removeEventListener("abort", handler2);
     } else {
       signal.onabort = handler2;
     }
   });
   return Promise.race([promise, aborted]).finally(cleanup);
-}, "race");
-var createAbortError = /* @__PURE__ */ __name((signal) => {
+};
+var createAbortError = (signal) => {
   const reason = signal.reason;
   if (reason instanceof Error) {
     return Object.assign(new Error("Request aborted"), { name: "AbortError", cause: reason });
   }
   return Object.assign(new Error(reason ? String(reason) : "Request aborted"), { name: "AbortError" });
-}, "createAbortError");
-var isAbortError = /* @__PURE__ */ __name((error) => typeof error === "object" && error !== null && "name" in error && error.name === "AbortError", "isAbortError");
+};
+var isAbortError = (error) => typeof error === "object" && error !== null && "name" in error && error.name === "AbortError";
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/constants.js
 var MAXIMUM_RETRY_DELAY = 20 * 1e3;
@@ -20807,10 +20220,9 @@ function parseRetryAfterHeader2(response, logger4) {
     }
   }
 }
-__name(parseRetryAfterHeader2, "parseRetryAfterHeader");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/middleware-retry/util.js
-var asSdkError = /* @__PURE__ */ __name((error) => {
+var asSdkError = (error) => {
   if (error instanceof Error) {
     return error;
   }
@@ -20821,7 +20233,7 @@ var asSdkError = /* @__PURE__ */ __name((error) => {
     return new Error(error);
   }
   return new Error(`AWS SDK error wrapper for ${error}`);
-}, "asSdkError");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/middleware-retry/retryMiddleware.js
 function bindRetryMiddleware(isStreamingPayload2) {
@@ -20891,9 +20303,8 @@ function bindRetryMiddleware(isStreamingPayload2) {
     }
   };
 }
-__name(bindRetryMiddleware, "bindRetryMiddleware");
-var isRetryStrategyV2 = /* @__PURE__ */ __name((retryStrategy) => typeof retryStrategy.acquireInitialRetryToken !== "undefined" && typeof retryStrategy.refreshRetryTokenForRetry !== "undefined" && typeof retryStrategy.recordSuccess !== "undefined", "isRetryStrategyV2");
-var getRetryErrorInfo = /* @__PURE__ */ __name((error, logger4) => {
+var isRetryStrategyV2 = (retryStrategy) => typeof retryStrategy.acquireInitialRetryToken !== "undefined" && typeof retryStrategy.refreshRetryTokenForRetry !== "undefined" && typeof retryStrategy.recordSuccess !== "undefined";
+var getRetryErrorInfo = (error, logger4) => {
   const errorInfo = {
     error,
     errorType: getRetryErrorType(error)
@@ -20903,8 +20314,8 @@ var getRetryErrorInfo = /* @__PURE__ */ __name((error, logger4) => {
     errorInfo.retryAfterHint = retryAfterHint;
   }
   return errorInfo;
-}, "getRetryErrorInfo");
-var getRetryErrorType = /* @__PURE__ */ __name((error) => {
+};
+var getRetryErrorType = (error) => {
   if (isThrottlingError(error)) {
     return "THROTTLING";
   }
@@ -20915,7 +20326,7 @@ var getRetryErrorType = /* @__PURE__ */ __name((error) => {
     return "SERVER_ERROR";
   }
   return "CLIENT_ERROR";
-}, "getRetryErrorType");
+};
 var retryMiddlewareOptions = {
   name: "retryMiddleware",
   tags: ["RETRY"],
@@ -20926,19 +20337,15 @@ var retryMiddlewareOptions = {
 function bindGetRetryPlugin(isStreamingPayload2) {
   const retryMiddleware2 = bindRetryMiddleware(isStreamingPayload2);
   return (options) => ({
-    applyToStack: /* @__PURE__ */ __name((clientStack) => {
+    applyToStack: (clientStack) => {
       clientStack.add(retryMiddleware2(options), retryMiddlewareOptions);
-    }, "applyToStack")
+    }
   });
 }
-__name(bindGetRetryPlugin, "bindGetRetryPlugin");
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/DefaultRateLimiter.js
 var DefaultRateLimiter = class _DefaultRateLimiter {
-  static {
-    __name(this, "DefaultRateLimiter");
-  }
-  static setTimeoutFn = /* @__PURE__ */ __name((fn, delay) => setTimeout(fn, delay), "setTimeoutFn");
+  static setTimeoutFn = (fn, delay) => setTimeout(fn, delay);
   beta;
   minCapacity;
   minFillRate;
@@ -21049,9 +20456,6 @@ var DefaultRateLimiter = class _DefaultRateLimiter {
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/retries-2026-config.js
 var Retry = class {
-  static {
-    __name(this, "Retry");
-  }
   static v2026 = true;
   static delay() {
     return 50;
@@ -21072,9 +20476,6 @@ var Retry = class {
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/DefaultRetryBackoffStrategy.js
 var DefaultRetryBackoffStrategy = class {
-  static {
-    __name(this, "DefaultRetryBackoffStrategy");
-  }
   x = Retry.delay();
   computeNextBackoffDelay(i2) {
     const b2 = Math.random();
@@ -21089,9 +20490,6 @@ var DefaultRetryBackoffStrategy = class {
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/DefaultRetryToken.js
 var DefaultRetryToken = class {
-  static {
-    __name(this, "DefaultRetryToken");
-  }
   delay;
   count;
   cost;
@@ -21135,9 +20533,6 @@ var refusal = {
   capacity: 3
 };
 var StandardRetryStrategy = class {
-  static {
-    __name(this, "StandardRetryStrategy");
-  }
   mode = RETRY_MODES.STANDARD;
   retryBackoffStrategy;
   capacity = INITIAL_RETRY_TOKENS;
@@ -21223,9 +20618,6 @@ var StandardRetryStrategy = class {
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/util-retry/AdaptiveRetryStrategy.js
 var AdaptiveRetryStrategy = class {
-  static {
-    __name(this, "AdaptiveRetryStrategy");
-  }
   mode = RETRY_MODES.ADAPTIVE;
   rateLimiter;
   standardRetryStrategy;
@@ -21258,12 +20650,12 @@ var AdaptiveRetryStrategy = class {
 };
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/middleware-retry/configurations.js
-var resolveRetryConfig = /* @__PURE__ */ __name((input, defaults) => {
+var resolveRetryConfig = (input, defaults) => {
   const { retryStrategy, retryMode } = input;
   const { defaultMaxAttempts = DEFAULT_MAX_ATTEMPTS, defaultBaseDelay = Retry.delay() } = defaults ?? {};
   const maxAttemptsProvider = normalizeProvider(input.maxAttempts ?? defaultMaxAttempts);
   let controller = retryStrategy ? Promise.resolve(retryStrategy) : void 0;
-  const getDefault = /* @__PURE__ */ __name(async () => {
+  const getDefault = async () => {
     const maxAttempts = await maxAttemptsProvider();
     const adaptive = await normalizeProvider(retryMode)() === RETRY_MODES.ADAPTIVE;
     if (adaptive) {
@@ -21276,12 +20668,12 @@ var resolveRetryConfig = /* @__PURE__ */ __name((input, defaults) => {
       maxAttempts,
       baseDelay: defaultBaseDelay
     });
-  }, "getDefault");
+  };
   return Object.assign(input, {
     maxAttempts: maxAttemptsProvider,
-    retryStrategy: /* @__PURE__ */ __name(() => controller ??= getDefault(), "retryStrategy")
+    retryStrategy: () => controller ??= getDefault()
   });
-}, "resolveRetryConfig");
+};
 
 // ../../node_modules/@smithy/core/dist-es/submodules/retry/index.browser.js
 var retryMiddleware = bindRetryMiddleware(isStreamingPayload);
@@ -21294,9 +20686,6 @@ var signatureV4CrtContainer = {
 
 // ../../node_modules/@aws-sdk/signature-v4-multi-region/dist-es/SignatureV4MultiRegion.js
 var SignatureV4MultiRegion = class {
-  static {
-    __name(this, "SignatureV4MultiRegion");
-  }
   sigv4aSigner;
   sigv4Signer;
   signerOptions;
@@ -21561,16 +20950,16 @@ var cache = new EndpointCache({
     "UseS3ExpressControlEndpoint"
   ]
 });
-var defaultEndpointResolver = /* @__PURE__ */ __name((endpointParams, context = {}) => {
+var defaultEndpointResolver = (endpointParams, context = {}) => {
   return cache.get(endpointParams, () => resolveEndpoint(ruleSet, {
     endpointParams,
     logger: context.logger
   }));
-}, "defaultEndpointResolver");
+};
 customEndpointFunctions.aws = awsEndpointFunctions;
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/auth/httpAuthSchemeProvider.js
-var createEndpointRuleSetHttpAuthSchemeParametersProvider = /* @__PURE__ */ __name((defaultHttpAuthSchemeParametersProvider) => async (config, context, input) => {
+var createEndpointRuleSetHttpAuthSchemeParametersProvider = (defaultHttpAuthSchemeParametersProvider) => async (config, context, input) => {
   if (!input) {
     throw new Error(`Could not find \`input\` for \`defaultEndpointRuleSetHttpAuthSchemeParametersProvider\``);
   }
@@ -21581,15 +20970,15 @@ var createEndpointRuleSetHttpAuthSchemeParametersProvider = /* @__PURE__ */ __na
   }
   const endpointParameters = await resolveParams(input, { getEndpointParameterInstructions: instructionsFn }, config);
   return Object.assign(defaultParameters, endpointParameters);
-}, "createEndpointRuleSetHttpAuthSchemeParametersProvider");
-var _defaultS3HttpAuthSchemeParametersProvider = /* @__PURE__ */ __name(async (config, context, input) => {
+};
+var _defaultS3HttpAuthSchemeParametersProvider = async (config, context, input) => {
   return {
     operation: getSmithyContext(context).operation,
     region: await normalizeProvider(config.region)() || (() => {
       throw new Error("expected `region` to be configured for `aws.auth#sigv4`");
     })()
   };
-}, "_defaultS3HttpAuthSchemeParametersProvider");
+};
 var defaultS3HttpAuthSchemeParametersProvider = createEndpointRuleSetHttpAuthSchemeParametersProvider(_defaultS3HttpAuthSchemeParametersProvider);
 function createAwsAuthSigv4HttpAuthOption(authParameters) {
   return {
@@ -21598,15 +20987,14 @@ function createAwsAuthSigv4HttpAuthOption(authParameters) {
       name: "s3",
       region: authParameters.region
     },
-    propertiesExtractor: /* @__PURE__ */ __name((config, context) => ({
+    propertiesExtractor: (config, context) => ({
       signingProperties: {
         config,
         context
       }
-    }), "propertiesExtractor")
+    })
   };
 }
-__name(createAwsAuthSigv4HttpAuthOption, "createAwsAuthSigv4HttpAuthOption");
 function createAwsAuthSigv4aHttpAuthOption(authParameters) {
   return {
     schemeId: "aws.auth#sigv4a",
@@ -21614,17 +21002,16 @@ function createAwsAuthSigv4aHttpAuthOption(authParameters) {
       name: "s3",
       region: authParameters.region
     },
-    propertiesExtractor: /* @__PURE__ */ __name((config, context) => ({
+    propertiesExtractor: (config, context) => ({
       signingProperties: {
         config,
         context
       }
-    }), "propertiesExtractor")
+    })
   };
 }
-__name(createAwsAuthSigv4aHttpAuthOption, "createAwsAuthSigv4aHttpAuthOption");
-var createEndpointRuleSetHttpAuthSchemeProvider = /* @__PURE__ */ __name((defaultEndpointResolver2, defaultHttpAuthSchemeResolver, createHttpAuthOptionFunctions) => {
-  const endpointRuleSetHttpAuthSchemeProvider = /* @__PURE__ */ __name((authParameters) => {
+var createEndpointRuleSetHttpAuthSchemeProvider = (defaultEndpointResolver2, defaultHttpAuthSchemeResolver, createHttpAuthOptionFunctions) => {
+  const endpointRuleSetHttpAuthSchemeProvider = (authParameters) => {
     const endpoint = defaultEndpointResolver2(authParameters);
     const authSchemes = endpoint.properties?.authSchemes;
     if (!authSchemes) {
@@ -21662,10 +21049,10 @@ var createEndpointRuleSetHttpAuthSchemeProvider = /* @__PURE__ */ __name((defaul
       options.push(option);
     }
     return options;
-  }, "endpointRuleSetHttpAuthSchemeProvider");
+  };
   return endpointRuleSetHttpAuthSchemeProvider;
-}, "createEndpointRuleSetHttpAuthSchemeProvider");
-var _defaultS3HttpAuthSchemeProvider = /* @__PURE__ */ __name((authParameters) => {
+};
+var _defaultS3HttpAuthSchemeProvider = (authParameters) => {
   const options = [];
   switch (authParameters.operation) {
     default: {
@@ -21674,24 +21061,24 @@ var _defaultS3HttpAuthSchemeProvider = /* @__PURE__ */ __name((authParameters) =
     }
   }
   return options;
-}, "_defaultS3HttpAuthSchemeProvider");
+};
 var defaultS3HttpAuthSchemeProvider = createEndpointRuleSetHttpAuthSchemeProvider(defaultEndpointResolver, _defaultS3HttpAuthSchemeProvider, {
   "aws.auth#sigv4": createAwsAuthSigv4HttpAuthOption,
   "aws.auth#sigv4a": createAwsAuthSigv4aHttpAuthOption
 });
-var resolveHttpAuthSchemeConfig = /* @__PURE__ */ __name((config) => {
+var resolveHttpAuthSchemeConfig = (config) => {
   const config_0 = resolveAwsSdkSigV4Config(config);
   const config_1 = resolveAwsSdkSigV4AConfig(config_0);
   return {
     ...config_1
   };
-}, "resolveHttpAuthSchemeConfig");
+};
 
 // ../../node_modules/@smithy/middleware-serde/dist-es/index.js
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/endpoint/EndpointParameters.js
-var resolveClientEndpointParameters = /* @__PURE__ */ __name((options) => {
+var resolveClientEndpointParameters = (options) => {
   return {
     ...options,
     useFipsEndpoint: options.useFipsEndpoint ?? false,
@@ -21702,7 +21089,7 @@ var resolveClientEndpointParameters = /* @__PURE__ */ __name((options) => {
     disableMultiregionAccessPoints: options.disableMultiregionAccessPoints ?? false,
     defaultSigningName: "s3"
   };
-}, "resolveClientEndpointParameters");
+};
 var commonParams = {
   ForcePathStyle: { type: "clientContextParams", name: "forcePathStyle" },
   UseArnRegion: { type: "clientContextParams", name: "useArnRegion" },
@@ -21718,9 +21105,6 @@ var commonParams = {
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/models/S3ServiceException.js
 var S3ServiceException = class _S3ServiceException extends ServiceException {
-  static {
-    __name(this, "S3ServiceException");
-  }
   constructor(options) {
     super(options);
     Object.setPrototypeOf(this, _S3ServiceException.prototype);
@@ -21729,9 +21113,6 @@ var S3ServiceException = class _S3ServiceException extends ServiceException {
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/models/models_0.js
 var NoSuchUpload = class _NoSuchUpload extends S3ServiceException {
-  static {
-    __name(this, "NoSuchUpload");
-  }
   name = "NoSuchUpload";
   $fault = "client";
   constructor(opts) {
@@ -21744,9 +21125,6 @@ var NoSuchUpload = class _NoSuchUpload extends S3ServiceException {
   }
 };
 var ObjectNotInActiveTierError = class _ObjectNotInActiveTierError extends S3ServiceException {
-  static {
-    __name(this, "ObjectNotInActiveTierError");
-  }
   name = "ObjectNotInActiveTierError";
   $fault = "client";
   constructor(opts) {
@@ -21759,9 +21137,6 @@ var ObjectNotInActiveTierError = class _ObjectNotInActiveTierError extends S3Ser
   }
 };
 var BucketAlreadyExists = class _BucketAlreadyExists extends S3ServiceException {
-  static {
-    __name(this, "BucketAlreadyExists");
-  }
   name = "BucketAlreadyExists";
   $fault = "client";
   constructor(opts) {
@@ -21774,9 +21149,6 @@ var BucketAlreadyExists = class _BucketAlreadyExists extends S3ServiceException 
   }
 };
 var BucketAlreadyOwnedByYou = class _BucketAlreadyOwnedByYou extends S3ServiceException {
-  static {
-    __name(this, "BucketAlreadyOwnedByYou");
-  }
   name = "BucketAlreadyOwnedByYou";
   $fault = "client";
   constructor(opts) {
@@ -21789,9 +21161,6 @@ var BucketAlreadyOwnedByYou = class _BucketAlreadyOwnedByYou extends S3ServiceEx
   }
 };
 var NoSuchBucket = class _NoSuchBucket extends S3ServiceException {
-  static {
-    __name(this, "NoSuchBucket");
-  }
   name = "NoSuchBucket";
   $fault = "client";
   constructor(opts) {
@@ -21830,9 +21199,6 @@ var MetricsFilter;
   };
 })(MetricsFilter || (MetricsFilter = {}));
 var InvalidObjectState = class _InvalidObjectState extends S3ServiceException {
-  static {
-    __name(this, "InvalidObjectState");
-  }
   name = "InvalidObjectState";
   $fault = "client";
   StorageClass;
@@ -21849,9 +21215,6 @@ var InvalidObjectState = class _InvalidObjectState extends S3ServiceException {
   }
 };
 var NoSuchKey = class _NoSuchKey extends S3ServiceException {
-  static {
-    __name(this, "NoSuchKey");
-  }
   name = "NoSuchKey";
   $fault = "client";
   constructor(opts) {
@@ -21864,9 +21227,6 @@ var NoSuchKey = class _NoSuchKey extends S3ServiceException {
   }
 };
 var NotFound = class _NotFound extends S3ServiceException {
-  static {
-    __name(this, "NotFound");
-  }
   name = "NotFound";
   $fault = "client";
   constructor(opts) {
@@ -21878,87 +21238,82 @@ var NotFound = class _NotFound extends S3ServiceException {
     Object.setPrototypeOf(this, _NotFound.prototype);
   }
 };
-var CompleteMultipartUploadOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+var CompleteMultipartUploadOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 }
-}), "CompleteMultipartUploadOutputFilterSensitiveLog");
-var CompleteMultipartUploadRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CompleteMultipartUploadRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 }
-}), "CompleteMultipartUploadRequestFilterSensitiveLog");
-var CopyObjectOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CopyObjectOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "CopyObjectOutputFilterSensitiveLog");
-var CopyObjectRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CopyObjectRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 },
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 },
   ...obj.CopySourceSSECustomerKey && { CopySourceSSECustomerKey: SENSITIVE_STRING2 }
-}), "CopyObjectRequestFilterSensitiveLog");
-var CreateMultipartUploadOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CreateMultipartUploadOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "CreateMultipartUploadOutputFilterSensitiveLog");
-var CreateMultipartUploadRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CreateMultipartUploadRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 },
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "CreateMultipartUploadRequestFilterSensitiveLog");
-var SessionCredentialsFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var SessionCredentialsFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SecretAccessKey && { SecretAccessKey: SENSITIVE_STRING2 },
   ...obj.SessionToken && { SessionToken: SENSITIVE_STRING2 }
-}), "SessionCredentialsFilterSensitiveLog");
-var CreateSessionOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CreateSessionOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 },
   ...obj.Credentials && { Credentials: SessionCredentialsFilterSensitiveLog(obj.Credentials) }
-}), "CreateSessionOutputFilterSensitiveLog");
-var CreateSessionRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var CreateSessionRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "CreateSessionRequestFilterSensitiveLog");
-var GetObjectOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var GetObjectOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 }
-}), "GetObjectOutputFilterSensitiveLog");
-var GetObjectRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var GetObjectRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 }
-}), "GetObjectRequestFilterSensitiveLog");
-var HeadObjectOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var HeadObjectOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 }
-}), "HeadObjectOutputFilterSensitiveLog");
-var HeadObjectRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var HeadObjectRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 }
-}), "HeadObjectRequestFilterSensitiveLog");
+});
 
 // ../../node_modules/@aws-sdk/xml-builder/dist-es/escape-attribute.js
 function escapeAttribute(value) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-__name(escapeAttribute, "escapeAttribute");
 
 // ../../node_modules/@aws-sdk/xml-builder/dist-es/escape-element.js
 function escapeElement(value) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&apos;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r/g, "&#x0D;").replace(/\n/g, "&#x0A;").replace(/\u0085/g, "&#x85;").replace(/\u2028/, "&#x2028;");
 }
-__name(escapeElement, "escapeElement");
 
 // ../../node_modules/@aws-sdk/xml-builder/dist-es/XmlText.js
 var XmlText = class {
-  static {
-    __name(this, "XmlText");
-  }
   value;
   constructor(value) {
     this.value = value;
@@ -21970,9 +21325,6 @@ var XmlText = class {
 
 // ../../node_modules/@aws-sdk/xml-builder/dist-es/XmlNode.js
 var XmlNode2 = class _XmlNode {
-  static {
-    __name(this, "XmlNode");
-  }
   name;
   children;
   attributes = {};
@@ -22061,9 +21413,6 @@ var XmlNode2 = class _XmlNode {
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/models/models_1.js
 var EncryptionTypeMismatch = class _EncryptionTypeMismatch extends S3ServiceException {
-  static {
-    __name(this, "EncryptionTypeMismatch");
-  }
   name = "EncryptionTypeMismatch";
   $fault = "client";
   constructor(opts) {
@@ -22076,9 +21425,6 @@ var EncryptionTypeMismatch = class _EncryptionTypeMismatch extends S3ServiceExce
   }
 };
 var InvalidRequest = class _InvalidRequest extends S3ServiceException {
-  static {
-    __name(this, "InvalidRequest");
-  }
   name = "InvalidRequest";
   $fault = "client";
   constructor(opts) {
@@ -22091,9 +21437,6 @@ var InvalidRequest = class _InvalidRequest extends S3ServiceException {
   }
 };
 var InvalidWriteOffset = class _InvalidWriteOffset extends S3ServiceException {
-  static {
-    __name(this, "InvalidWriteOffset");
-  }
   name = "InvalidWriteOffset";
   $fault = "client";
   constructor(opts) {
@@ -22106,9 +21449,6 @@ var InvalidWriteOffset = class _InvalidWriteOffset extends S3ServiceException {
   }
 };
 var TooManyParts = class _TooManyParts extends S3ServiceException {
-  static {
-    __name(this, "TooManyParts");
-  }
   name = "TooManyParts";
   $fault = "client";
   constructor(opts) {
@@ -22121,9 +21461,6 @@ var TooManyParts = class _TooManyParts extends S3ServiceException {
   }
 };
 var ObjectAlreadyInActiveTierError = class _ObjectAlreadyInActiveTierError extends S3ServiceException {
-  static {
-    __name(this, "ObjectAlreadyInActiveTierError");
-  }
   name = "ObjectAlreadyInActiveTierError";
   $fault = "client";
   constructor(opts) {
@@ -22151,28 +21488,28 @@ var SelectObjectContentEventStream;
     return visitor._(value.$unknown[0], value.$unknown[1]);
   };
 })(SelectObjectContentEventStream || (SelectObjectContentEventStream = {}));
-var PutObjectOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+var PutObjectOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "PutObjectOutputFilterSensitiveLog");
-var PutObjectRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var PutObjectRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 },
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 },
   ...obj.SSEKMSEncryptionContext && { SSEKMSEncryptionContext: SENSITIVE_STRING2 }
-}), "PutObjectRequestFilterSensitiveLog");
-var UploadPartOutputFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var UploadPartOutputFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSEKMSKeyId && { SSEKMSKeyId: SENSITIVE_STRING2 }
-}), "UploadPartOutputFilterSensitiveLog");
-var UploadPartRequestFilterSensitiveLog = /* @__PURE__ */ __name((obj) => ({
+});
+var UploadPartRequestFilterSensitiveLog = (obj) => ({
   ...obj,
   ...obj.SSECustomerKey && { SSECustomerKey: SENSITIVE_STRING2 }
-}), "UploadPartRequestFilterSensitiveLog");
+});
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/protocols/Aws_restXml.js
-var se_AbortMultipartUploadCommand = /* @__PURE__ */ __name(async (input, context) => {
+var se_AbortMultipartUploadCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_xarp]: input[_RP],
@@ -22189,8 +21526,8 @@ var se_AbortMultipartUploadCommand = /* @__PURE__ */ __name(async (input, contex
   let body;
   b2.m("DELETE").h(headers).q(query).b(body);
   return b2.build();
-}, "se_AbortMultipartUploadCommand");
-var se_CompleteMultipartUploadCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_CompleteMultipartUploadCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     "content-type": "application/xml",
@@ -22223,8 +21560,8 @@ var se_CompleteMultipartUploadCommand = /* @__PURE__ */ __name(async (input, con
   }
   b2.m("POST").h(headers).q(query).b(body);
   return b2.build();
-}, "se_CompleteMultipartUploadCommand");
-var se_CopyObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_CopyObjectCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_xaa]: input[_ACL],
@@ -22279,8 +21616,8 @@ var se_CopyObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
   let body;
   b2.m("PUT").h(headers).q(query).b(body);
   return b2.build();
-}, "se_CopyObjectCommand");
-var se_CreateMultipartUploadCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_CreateMultipartUploadCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_xaa]: input[_ACL],
@@ -22324,8 +21661,8 @@ var se_CreateMultipartUploadCommand = /* @__PURE__ */ __name(async (input, conte
   let body;
   b2.m("POST").h(headers).q(query).b(body);
   return b2.build();
-}, "se_CreateMultipartUploadCommand");
-var se_CreateSessionCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_CreateSessionCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_xacsm]: input[_SM],
@@ -22342,8 +21679,8 @@ var se_CreateSessionCommand = /* @__PURE__ */ __name(async (input, context) => {
   let body;
   b2.m("GET").h(headers).q(query).b(body);
   return b2.build();
-}, "se_CreateSessionCommand");
-var se_DeleteObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_DeleteObjectCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_xam]: input[_MFA],
@@ -22364,8 +21701,8 @@ var se_DeleteObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
   let body;
   b2.m("DELETE").h(headers).q(query).b(body);
   return b2.build();
-}, "se_DeleteObjectCommand");
-var se_GetObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_GetObjectCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_im]: input[_IM],
@@ -22397,8 +21734,8 @@ var se_GetObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
   let body;
   b2.m("GET").h(headers).q(query).b(body);
   return b2.build();
-}, "se_GetObjectCommand");
-var se_HeadObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_HeadObjectCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_im]: input[_IM],
@@ -22429,8 +21766,8 @@ var se_HeadObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
   let body;
   b2.m("HEAD").h(headers).q(query).b(body);
   return b2.build();
-}, "se_HeadObjectCommand");
-var se_PutObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_PutObjectCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     [_ct]: input[_CT] || "application/octet-stream",
@@ -22488,8 +21825,8 @@ var se_PutObjectCommand = /* @__PURE__ */ __name(async (input, context) => {
   }
   b2.m("PUT").h(headers).q(query).b(body);
   return b2.build();
-}, "se_PutObjectCommand");
-var se_UploadPartCommand = /* @__PURE__ */ __name(async (input, context) => {
+};
+var se_UploadPartCommand = async (input, context) => {
   const b2 = requestBuilder(input, context);
   const headers = map({}, isSerializableHeaderValue, {
     "content-type": "application/octet-stream",
@@ -22522,8 +21859,8 @@ var se_UploadPartCommand = /* @__PURE__ */ __name(async (input, context) => {
   }
   b2.m("PUT").h(headers).q(query).b(body);
   return b2.build();
-}, "se_UploadPartCommand");
-var de_AbortMultipartUploadCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_AbortMultipartUploadCommand = async (output, context) => {
   if (output.statusCode !== 204 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22533,8 +21870,8 @@ var de_AbortMultipartUploadCommand = /* @__PURE__ */ __name(async (output, conte
   });
   await collectBody(output.body, context);
   return contents;
-}, "de_AbortMultipartUploadCommand");
-var de_CompleteMultipartUploadCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_CompleteMultipartUploadCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22573,8 +21910,8 @@ var de_CompleteMultipartUploadCommand = /* @__PURE__ */ __name(async (output, co
     contents[_L] = expectString(data[_L]);
   }
   return contents;
-}, "de_CompleteMultipartUploadCommand");
-var de_CopyObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_CopyObjectCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22594,8 +21931,8 @@ var de_CopyObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
   const data = expectObject(await parseXmlBody(output.body, context));
   contents.CopyObjectResult = de_CopyObjectResult(data, context);
   return contents;
-}, "de_CopyObjectCommand");
-var de_CreateMultipartUploadCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_CreateMultipartUploadCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22626,8 +21963,8 @@ var de_CreateMultipartUploadCommand = /* @__PURE__ */ __name(async (output, cont
     contents[_UI] = expectString(data[_UI]);
   }
   return contents;
-}, "de_CreateMultipartUploadCommand");
-var de_CreateSessionCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_CreateSessionCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22643,8 +21980,8 @@ var de_CreateSessionCommand = /* @__PURE__ */ __name(async (output, context) => 
     contents[_C] = de_SessionCredentials(data[_C], context);
   }
   return contents;
-}, "de_CreateSessionCommand");
-var de_DeleteObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_DeleteObjectCommand = async (output, context) => {
   if (output.statusCode !== 204 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22656,8 +21993,8 @@ var de_DeleteObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
   });
   await collectBody(output.body, context);
   return contents;
-}, "de_DeleteObjectCommand");
-var de_GetObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_GetObjectCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22713,8 +22050,8 @@ var de_GetObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
   context.sdkStreamMixin(data);
   contents.Body = data;
   return contents;
-}, "de_GetObjectCommand");
-var de_HeadObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_HeadObjectCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22767,8 +22104,8 @@ var de_HeadObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
   });
   await collectBody(output.body, context);
   return contents;
-}, "de_HeadObjectCommand");
-var de_PutObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_PutObjectCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22792,8 +22129,8 @@ var de_PutObjectCommand = /* @__PURE__ */ __name(async (output, context) => {
   });
   await collectBody(output.body, context);
   return contents;
-}, "de_PutObjectCommand");
-var de_UploadPartCommand = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_UploadPartCommand = async (output, context) => {
   if (output.statusCode !== 200 && output.statusCode >= 300) {
     return de_CommandError(output, context);
   }
@@ -22813,8 +22150,8 @@ var de_UploadPartCommand = /* @__PURE__ */ __name(async (output, context) => {
   });
   await collectBody(output.body, context);
   return contents;
-}, "de_UploadPartCommand");
-var de_CommandError = /* @__PURE__ */ __name(async (output, context) => {
+};
+var de_CommandError = async (output, context) => {
   const parsedOutput = {
     ...output,
     body: await parseXmlErrorBody(output.body, context)
@@ -22868,9 +22205,9 @@ var de_CommandError = /* @__PURE__ */ __name(async (output, context) => {
         errorCode
       });
   }
-}, "de_CommandError");
+};
 var throwDefaultError2 = withBaseException(S3ServiceException);
-var de_BucketAlreadyExistsRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+var de_BucketAlreadyExistsRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new BucketAlreadyExists({
@@ -22878,8 +22215,8 @@ var de_BucketAlreadyExistsRes = /* @__PURE__ */ __name(async (parsedOutput, cont
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_BucketAlreadyExistsRes");
-var de_BucketAlreadyOwnedByYouRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_BucketAlreadyOwnedByYouRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new BucketAlreadyOwnedByYou({
@@ -22887,8 +22224,8 @@ var de_BucketAlreadyOwnedByYouRes = /* @__PURE__ */ __name(async (parsedOutput, 
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_BucketAlreadyOwnedByYouRes");
-var de_EncryptionTypeMismatchRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_EncryptionTypeMismatchRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new EncryptionTypeMismatch({
@@ -22896,8 +22233,8 @@ var de_EncryptionTypeMismatchRes = /* @__PURE__ */ __name(async (parsedOutput, c
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_EncryptionTypeMismatchRes");
-var de_InvalidObjectStateRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_InvalidObjectStateRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   if (data[_AT] != null) {
@@ -22911,8 +22248,8 @@ var de_InvalidObjectStateRes = /* @__PURE__ */ __name(async (parsedOutput, conte
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_InvalidObjectStateRes");
-var de_InvalidRequestRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_InvalidRequestRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new InvalidRequest({
@@ -22920,8 +22257,8 @@ var de_InvalidRequestRes = /* @__PURE__ */ __name(async (parsedOutput, context) 
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_InvalidRequestRes");
-var de_InvalidWriteOffsetRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_InvalidWriteOffsetRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new InvalidWriteOffset({
@@ -22929,8 +22266,8 @@ var de_InvalidWriteOffsetRes = /* @__PURE__ */ __name(async (parsedOutput, conte
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_InvalidWriteOffsetRes");
-var de_NoSuchBucketRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_NoSuchBucketRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new NoSuchBucket({
@@ -22938,8 +22275,8 @@ var de_NoSuchBucketRes = /* @__PURE__ */ __name(async (parsedOutput, context) =>
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_NoSuchBucketRes");
-var de_NoSuchKeyRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_NoSuchKeyRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new NoSuchKey({
@@ -22947,8 +22284,8 @@ var de_NoSuchKeyRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_NoSuchKeyRes");
-var de_NoSuchUploadRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_NoSuchUploadRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new NoSuchUpload({
@@ -22956,8 +22293,8 @@ var de_NoSuchUploadRes = /* @__PURE__ */ __name(async (parsedOutput, context) =>
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_NoSuchUploadRes");
-var de_NotFoundRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_NotFoundRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new NotFound({
@@ -22965,8 +22302,8 @@ var de_NotFoundRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_NotFoundRes");
-var de_ObjectAlreadyInActiveTierErrorRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_ObjectAlreadyInActiveTierErrorRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new ObjectAlreadyInActiveTierError({
@@ -22974,8 +22311,8 @@ var de_ObjectAlreadyInActiveTierErrorRes = /* @__PURE__ */ __name(async (parsedO
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_ObjectAlreadyInActiveTierErrorRes");
-var de_ObjectNotInActiveTierErrorRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_ObjectNotInActiveTierErrorRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new ObjectNotInActiveTierError({
@@ -22983,8 +22320,8 @@ var de_ObjectNotInActiveTierErrorRes = /* @__PURE__ */ __name(async (parsedOutpu
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_ObjectNotInActiveTierErrorRes");
-var de_TooManyPartsRes = /* @__PURE__ */ __name(async (parsedOutput, context) => {
+};
+var de_TooManyPartsRes = async (parsedOutput, context) => {
   const contents = map({});
   const data = parsedOutput.body;
   const exception = new TooManyParts({
@@ -22992,13 +22329,13 @@ var de_TooManyPartsRes = /* @__PURE__ */ __name(async (parsedOutput, context) =>
     ...contents
   });
   return decorateServiceException(exception, parsedOutput.body);
-}, "de_TooManyPartsRes");
-var se_CompletedMultipartUpload = /* @__PURE__ */ __name((input, context) => {
+};
+var se_CompletedMultipartUpload = (input, context) => {
   const bn2 = new XmlNode2(_CMU);
   bn2.l(input, "Parts", "Part", () => se_CompletedPartList(input[_Part], context));
   return bn2;
-}, "se_CompletedMultipartUpload");
-var se_CompletedPart = /* @__PURE__ */ __name((input, context) => {
+};
+var se_CompletedPart = (input, context) => {
   const bn2 = new XmlNode2(_CPo);
   bn2.cc(input, _ETa);
   bn2.cc(input, _CCRC);
@@ -23009,14 +22346,14 @@ var se_CompletedPart = /* @__PURE__ */ __name((input, context) => {
     bn2.c(XmlNode2.of(_PN, String(input[_PN])).n(_PN));
   }
   return bn2;
-}, "se_CompletedPart");
-var se_CompletedPartList = /* @__PURE__ */ __name((input, context) => {
+};
+var se_CompletedPartList = (input, context) => {
   return input.filter((e2) => e2 != null).map((entry) => {
     const n2 = se_CompletedPart(entry, context);
     return n2.n(_me);
   });
-}, "se_CompletedPartList");
-var de_CopyObjectResult = /* @__PURE__ */ __name((output, context) => {
+};
+var de_CopyObjectResult = (output, context) => {
   const contents = {};
   if (output[_ETa] != null) {
     contents[_ETa] = expectString(output[_ETa]);
@@ -23037,8 +22374,8 @@ var de_CopyObjectResult = /* @__PURE__ */ __name((output, context) => {
     contents[_CSHAh] = expectString(output[_CSHAh]);
   }
   return contents;
-}, "de_CopyObjectResult");
-var de_SessionCredentials = /* @__PURE__ */ __name((output, context) => {
+};
+var de_SessionCredentials = (output, context) => {
   const contents = {};
   if (output[_AKI] != null) {
     contents[_AKI] = expectString(output[_AKI]);
@@ -23053,13 +22390,13 @@ var de_SessionCredentials = /* @__PURE__ */ __name((output, context) => {
     contents[_Exp] = expectNonNull(parseRfc3339DateTimeWithOffset(output[_Exp]));
   }
   return contents;
-}, "de_SessionCredentials");
-var deserializeMetadata2 = /* @__PURE__ */ __name((output) => ({
+};
+var deserializeMetadata2 = (output) => ({
   httpStatusCode: output.statusCode,
   requestId: output.headers["x-amzn-requestid"] ?? output.headers["x-amzn-request-id"] ?? output.headers["x-amz-request-id"],
   extendedRequestId: output.headers["x-amz-id-2"],
   cfId: output.headers["x-amz-cf-id"]
-}), "deserializeMetadata");
+});
 var _ACL = "ACL";
 var _AD = "AbortDate";
 var _AKI = "AccessKeyId";
@@ -23259,9 +22596,6 @@ var CreateSessionCommand = class extends Command.classBuilder().ep({
     getThrow200ExceptionsPlugin(config)
   ];
 }).s("AmazonS3", "CreateSession", {}).n("S3Client", "CreateSessionCommand").f(CreateSessionRequestFilterSensitiveLog, CreateSessionOutputFilterSensitiveLog).ser(se_CreateSessionCommand).de(de_CreateSessionCommand).build() {
-  static {
-    __name(this, "CreateSessionCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/package.json
@@ -23392,7 +22726,7 @@ var package_default = {
 };
 
 // ../../node_modules/@aws-crypto/sha1-browser/node_modules/@smithy/util-utf8/dist-es/fromUtf8.browser.js
-var fromUtf84 = /* @__PURE__ */ __name((input) => new TextEncoder().encode(input), "fromUtf8");
+var fromUtf84 = (input) => new TextEncoder().encode(input);
 
 // ../../node_modules/@aws-crypto/sha1-browser/build/module/isEmptyData.js
 function isEmptyData2(data) {
@@ -23401,7 +22735,6 @@ function isEmptyData2(data) {
   }
   return data.byteLength === 0;
 }
-__name(isEmptyData2, "isEmptyData");
 
 // ../../node_modules/@aws-crypto/sha1-browser/build/module/constants.js
 var SHA_1_HASH = { name: "SHA-1" };
@@ -23442,7 +22775,6 @@ function locateWindow() {
   }
   return fallbackWindow;
 }
-__name(locateWindow, "locateWindow");
 
 // ../../node_modules/@aws-crypto/sha1-browser/build/module/webCryptoSha1.js
 var Sha1 = (
@@ -23458,7 +22790,6 @@ var Sha1 = (
         });
       }
     }
-    __name(Sha13, "Sha1");
     Sha13.prototype.update = function(data) {
       if (isEmptyData2(data)) {
         return;
@@ -23502,7 +22833,6 @@ function convertToBuffer2(data) {
   }
   return new Uint8Array(data);
 }
-__name(convertToBuffer2, "convertToBuffer");
 
 // ../../node_modules/@aws-crypto/supports-web-crypto/build/module/supportsWebCrypto.js
 var subtleCryptoMethods = [
@@ -23522,7 +22852,6 @@ function supportsWebCrypto(window2) {
   }
   return false;
 }
-__name(supportsWebCrypto, "supportsWebCrypto");
 function supportsSecureRandom(window2) {
   if (typeof window2 === "object" && typeof window2.crypto === "object") {
     var getRandomValues = window2.crypto.getRandomValues;
@@ -23530,13 +22859,11 @@ function supportsSecureRandom(window2) {
   }
   return false;
 }
-__name(supportsSecureRandom, "supportsSecureRandom");
 function supportsSubtleCrypto(subtle) {
   return subtle && subtleCryptoMethods.every(function(methodName) {
     return typeof subtle[methodName] === "function";
   });
 }
-__name(supportsSubtleCrypto, "supportsSubtleCrypto");
 
 // ../../node_modules/@aws-crypto/sha1-browser/build/module/crossPlatformSha1.js
 var Sha12 = (
@@ -23549,7 +22876,6 @@ var Sha12 = (
         throw new Error("SHA1 not supported");
       }
     }
-    __name(Sha13, "Sha1");
     Sha13.prototype.update = function(data, encoding) {
       this.hash.update(convertToBuffer(data));
     };
@@ -23613,7 +22939,6 @@ var Sha256 = (
       this.secret = secret;
       this.reset();
     }
-    __name(Sha2564, "Sha256");
     Sha2564.prototype.update = function(data) {
       if (isEmptyData(data)) {
         return;
@@ -23750,7 +23075,6 @@ var RawSha256 = (
       this.bytesHashed = 0;
       this.finished = false;
     }
-    __name(RawSha2562, "RawSha256");
     RawSha2562.prototype.update = function(data) {
       if (this.finished) {
         throw new Error("Attempted to update an already finished hash.");
@@ -23846,7 +23170,6 @@ var Sha2562 = (
       this.hash = new RawSha256();
       this.reset();
     }
-    __name(Sha2564, "Sha256");
     Sha2564.prototype.update = function(toHash) {
       if (isEmptyData(toHash) || this.error) {
         return;
@@ -23908,7 +23231,6 @@ function bufferFromSecret(secret) {
   buffer.set(input);
   return buffer;
 }
-__name(bufferFromSecret, "bufferFromSecret");
 
 // ../../node_modules/@aws-crypto/sha256-browser/build/module/crossPlatformSha256.js
 var Sha2563 = (
@@ -23921,7 +23243,6 @@ var Sha2563 = (
         this.hash = new Sha2562(secret);
       }
     }
-    __name(Sha2564, "Sha256");
     Sha2564.prototype.update = function(data, encoding) {
       this.hash.update(convertToBuffer(data));
     };
@@ -24121,25 +23442,24 @@ var ENGINE_MAP = {
 var Utils = /* @__PURE__ */ (function() {
   function Utils2() {
   }
-  __name(Utils2, "Utils");
-  Utils2.getFirstMatch = /* @__PURE__ */ __name(function getFirstMatch(regexp, ua) {
+  Utils2.getFirstMatch = function getFirstMatch(regexp, ua) {
     var match2 = ua.match(regexp);
     return match2 && match2.length > 0 && match2[1] || "";
-  }, "getFirstMatch");
-  Utils2.getSecondMatch = /* @__PURE__ */ __name(function getSecondMatch(regexp, ua) {
+  };
+  Utils2.getSecondMatch = function getSecondMatch(regexp, ua) {
     var match2 = ua.match(regexp);
     return match2 && match2.length > 1 && match2[2] || "";
-  }, "getSecondMatch");
-  Utils2.matchAndReturnConst = /* @__PURE__ */ __name(function matchAndReturnConst(regexp, ua, _const) {
+  };
+  Utils2.matchAndReturnConst = function matchAndReturnConst(regexp, ua, _const) {
     if (regexp.test(ua)) return _const;
-  }, "matchAndReturnConst");
-  Utils2.isFirefoxOnIpad = /* @__PURE__ */ __name(function isFirefoxOnIpad(ua) {
+  };
+  Utils2.isFirefoxOnIpad = function isFirefoxOnIpad(ua) {
     var macIndex = ua.indexOf("Macintosh");
     if (macIndex === -1) return false;
     var fxiosIndex = ua.indexOf(" FxiOS", macIndex + 9);
     return fxiosIndex !== -1 && ua.indexOf("/", fxiosIndex + 6) !== -1;
-  }, "isFirefoxOnIpad");
-  Utils2.getWindowsVersionName = /* @__PURE__ */ __name(function getWindowsVersionName(version) {
+  };
+  Utils2.getWindowsVersionName = function getWindowsVersionName(version) {
     switch (version) {
       case "NT":
         return "NT";
@@ -24164,8 +23484,8 @@ var Utils = /* @__PURE__ */ (function() {
       default:
         return;
     }
-  }, "getWindowsVersionName");
-  Utils2.getMacOSVersionName = /* @__PURE__ */ __name(function getMacOSVersionName(version) {
+  };
+  Utils2.getMacOSVersionName = function getMacOSVersionName(version) {
     var v2 = version.split(".").splice(0, 2).map(function(s2) {
       return parseInt(s2, 10) || 0;
     });
@@ -24212,8 +23532,8 @@ var Utils = /* @__PURE__ */ (function() {
       default:
         return;
     }
-  }, "getMacOSVersionName");
-  Utils2.getAndroidVersionName = /* @__PURE__ */ __name(function getAndroidVersionName(version) {
+  };
+  Utils2.getAndroidVersionName = function getAndroidVersionName(version) {
     var v2 = version.split(".").splice(0, 2).map(function(s2) {
       return parseInt(s2, 10) || 0;
     });
@@ -24233,11 +23553,11 @@ var Utils = /* @__PURE__ */ (function() {
     if (v2[0] === 7) return "Nougat";
     if (v2[0] === 8) return "Oreo";
     if (v2[0] === 9) return "Pie";
-  }, "getAndroidVersionName");
-  Utils2.getVersionPrecision = /* @__PURE__ */ __name(function getVersionPrecision(version) {
+  };
+  Utils2.getVersionPrecision = function getVersionPrecision(version) {
     return version.split(".").length;
-  }, "getVersionPrecision");
-  Utils2.compareVersions = /* @__PURE__ */ __name(function compareVersions(versionA, versionB, isLoose) {
+  };
+  Utils2.compareVersions = function compareVersions(versionA, versionB, isLoose) {
     if (isLoose === void 0) isLoose = false;
     var versionAPrecision = Utils2.getVersionPrecision(versionA);
     var versionBPrecision = Utils2.getVersionPrecision(versionB);
@@ -24259,15 +23579,15 @@ var Utils = /* @__PURE__ */ (function() {
         precision -= 1;
       } else if (chunks[0][precision] < chunks[1][precision]) return -1;
     }
-  }, "compareVersions");
-  Utils2.map = /* @__PURE__ */ __name(function map2(arr, iterator) {
+  };
+  Utils2.map = function map2(arr, iterator) {
     var result = [];
     var i2;
     if (Array.prototype.map) return Array.prototype.map.call(arr, iterator);
     for (i2 = 0; i2 < arr.length; i2 += 1) result.push(iterator(arr[i2]));
     return result;
-  }, "map");
-  Utils2.find = /* @__PURE__ */ __name(function find(arr, predicate) {
+  };
+  Utils2.find = function find(arr, predicate) {
     var i2;
     var l2;
     if (Array.prototype.find) return Array.prototype.find.call(arr, predicate);
@@ -24275,525 +23595,525 @@ var Utils = /* @__PURE__ */ (function() {
       var value = arr[i2];
       if (predicate(value, i2)) return value;
     }
-  }, "find");
-  Utils2.assign = /* @__PURE__ */ __name(function assign(obj) {
+  };
+  Utils2.assign = function assign(obj) {
     var result = obj;
     var i2;
     var l2;
     for (var _len = arguments.length, assigners = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) assigners[_key - 1] = arguments[_key];
     if (Object.assign) return Object.assign.apply(Object, [obj].concat(assigners));
-    var _loop = /* @__PURE__ */ __name(function _loop2() {
+    var _loop = function _loop2() {
       var assigner = assigners[i2];
       if (typeof assigner === "object" && assigner !== null) Object.keys(assigner).forEach(function(key) {
         result[key] = assigner[key];
       });
-    }, "_loop");
+    };
     for (i2 = 0, l2 = assigners.length; i2 < l2; i2 += 1) _loop();
     return obj;
-  }, "assign");
-  Utils2.getBrowserAlias = /* @__PURE__ */ __name(function getBrowserAlias(browserName) {
+  };
+  Utils2.getBrowserAlias = function getBrowserAlias(browserName) {
     return BROWSER_ALIASES_MAP[browserName];
-  }, "getBrowserAlias");
-  Utils2.getBrowserTypeByAlias = /* @__PURE__ */ __name(function getBrowserTypeByAlias(browserAlias) {
+  };
+  Utils2.getBrowserTypeByAlias = function getBrowserTypeByAlias(browserAlias) {
     return BROWSER_MAP[browserAlias] || "";
-  }, "getBrowserTypeByAlias");
+  };
   return Utils2;
 })();
 var commonVersionIdentifier = /version\/(\d+(\.?_?\d+)+)/i;
 var browsersList = [{
   test: [/gptbot/i],
-  describe: /* @__PURE__ */ __name(function describe(ua) {
+  describe: function describe(ua) {
     var browser = {
       name: "GPTBot"
     };
     var version = Utils.getFirstMatch(/gptbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/chatgpt-user/i],
-  describe: /* @__PURE__ */ __name(function describe2(ua) {
+  describe: function describe2(ua) {
     var browser = {
       name: "ChatGPT-User"
     };
     var version = Utils.getFirstMatch(/chatgpt-user\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/oai-searchbot/i],
-  describe: /* @__PURE__ */ __name(function describe3(ua) {
+  describe: function describe3(ua) {
     var browser = {
       name: "OAI-SearchBot"
     };
     var version = Utils.getFirstMatch(/oai-searchbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/claudebot/i, /claude-web/i, /claude-user/i, /claude-searchbot/i],
-  describe: /* @__PURE__ */ __name(function describe4(ua) {
+  describe: function describe4(ua) {
     var browser = {
       name: "ClaudeBot"
     };
     var version = Utils.getFirstMatch(/(?:claudebot|claude-web|claude-user|claude-searchbot)\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/omgilibot/i, /webzio-extended/i],
-  describe: /* @__PURE__ */ __name(function describe5(ua) {
+  describe: function describe5(ua) {
     var browser = {
       name: "Omgilibot"
     };
     var version = Utils.getFirstMatch(/(?:omgilibot|webzio-extended)\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/diffbot/i],
-  describe: /* @__PURE__ */ __name(function describe6(ua) {
+  describe: function describe6(ua) {
     var browser = {
       name: "Diffbot"
     };
     var version = Utils.getFirstMatch(/diffbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/perplexitybot/i],
-  describe: /* @__PURE__ */ __name(function describe7(ua) {
+  describe: function describe7(ua) {
     var browser = {
       name: "PerplexityBot"
     };
     var version = Utils.getFirstMatch(/perplexitybot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/perplexity-user/i],
-  describe: /* @__PURE__ */ __name(function describe8(ua) {
+  describe: function describe8(ua) {
     var browser = {
       name: "Perplexity-User"
     };
     var version = Utils.getFirstMatch(/perplexity-user\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/youbot/i],
-  describe: /* @__PURE__ */ __name(function describe9(ua) {
+  describe: function describe9(ua) {
     var browser = {
       name: "YouBot"
     };
     var version = Utils.getFirstMatch(/youbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/meta-webindexer/i],
-  describe: /* @__PURE__ */ __name(function describe10(ua) {
+  describe: function describe10(ua) {
     var browser = {
       name: "Meta-WebIndexer"
     };
     var version = Utils.getFirstMatch(/meta-webindexer\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/meta-externalads/i],
-  describe: /* @__PURE__ */ __name(function describe11(ua) {
+  describe: function describe11(ua) {
     var browser = {
       name: "Meta-ExternalAds"
     };
     var version = Utils.getFirstMatch(/meta-externalads\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/meta-externalagent/i],
-  describe: /* @__PURE__ */ __name(function describe12(ua) {
+  describe: function describe12(ua) {
     var browser = {
       name: "Meta-ExternalAgent"
     };
     var version = Utils.getFirstMatch(/meta-externalagent\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/meta-externalfetcher/i],
-  describe: /* @__PURE__ */ __name(function describe13(ua) {
+  describe: function describe13(ua) {
     var browser = {
       name: "Meta-ExternalFetcher"
     };
     var version = Utils.getFirstMatch(/meta-externalfetcher\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/googlebot/i],
-  describe: /* @__PURE__ */ __name(function describe14(ua) {
+  describe: function describe14(ua) {
     var browser = {
       name: "Googlebot"
     };
     var version = Utils.getFirstMatch(/googlebot\/(\d+(\.\d+))/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/linespider/i],
-  describe: /* @__PURE__ */ __name(function describe15(ua) {
+  describe: function describe15(ua) {
     var browser = {
       name: "Linespider"
     };
     var version = Utils.getFirstMatch(/(?:linespider)(?:-[-\w]{1,64})?[\s/](\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/amazonbot/i],
-  describe: /* @__PURE__ */ __name(function describe16(ua) {
+  describe: function describe16(ua) {
     var browser = {
       name: "AmazonBot"
     };
     var version = Utils.getFirstMatch(/amazonbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/bingbot/i],
-  describe: /* @__PURE__ */ __name(function describe17(ua) {
+  describe: function describe17(ua) {
     var browser = {
       name: "BingCrawler"
     };
     var version = Utils.getFirstMatch(/bingbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/baiduspider/i],
-  describe: /* @__PURE__ */ __name(function describe18(ua) {
+  describe: function describe18(ua) {
     var browser = {
       name: "BaiduSpider"
     };
     var version = Utils.getFirstMatch(/baiduspider\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/duckduckbot/i],
-  describe: /* @__PURE__ */ __name(function describe19(ua) {
+  describe: function describe19(ua) {
     var browser = {
       name: "DuckDuckBot"
     };
     var version = Utils.getFirstMatch(/duckduckbot\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/ia_archiver/i],
-  describe: /* @__PURE__ */ __name(function describe20(ua) {
+  describe: function describe20(ua) {
     var browser = {
       name: "InternetArchiveCrawler"
     };
     var version = Utils.getFirstMatch(/ia_archiver\/(\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/facebookexternalhit/i, /facebookcatalog/i],
-  describe: /* @__PURE__ */ __name(function describe21() {
+  describe: function describe21() {
     return {
       name: "FacebookExternalHit"
     };
-  }, "describe")
+  }
 }, {
   test: [/slackbot/i, /slack-imgProxy/i],
-  describe: /* @__PURE__ */ __name(function describe22(ua) {
+  describe: function describe22(ua) {
     var browser = {
       name: "SlackBot"
     };
     var version = Utils.getFirstMatch(/(?:slackbot|slack-imgproxy)(?:-[-\w]{1,64})?[\s/](\d+(\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/yahoo!?[\s/]*slurp/i],
-  describe: /* @__PURE__ */ __name(function describe23() {
+  describe: function describe23() {
     return {
       name: "YahooSlurp"
     };
-  }, "describe")
+  }
 }, {
   test: [/yandexbot/i, /yandexmobilebot/i],
-  describe: /* @__PURE__ */ __name(function describe24() {
+  describe: function describe24() {
     return {
       name: "YandexBot"
     };
-  }, "describe")
+  }
 }, {
   test: [/pingdom/i],
-  describe: /* @__PURE__ */ __name(function describe25() {
+  describe: function describe25() {
     return {
       name: "PingdomBot"
     };
-  }, "describe")
+  }
 }, {
   test: [/opera/i],
-  describe: /* @__PURE__ */ __name(function describe26(ua) {
+  describe: function describe26(ua) {
     var browser = {
       name: "Opera"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:opera)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/opr\/|opios/i],
-  describe: /* @__PURE__ */ __name(function describe27(ua) {
+  describe: function describe27(ua) {
     var browser = {
       name: "Opera"
     };
     var version = Utils.getFirstMatch(/(?:opr|opios)[\s/](\d+(?:\.\d+)*)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/SamsungBrowser/i],
-  describe: /* @__PURE__ */ __name(function describe28(ua) {
+  describe: function describe28(ua) {
     var browser = {
       name: "Samsung Internet for Android"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:SamsungBrowser)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/Whale/i],
-  describe: /* @__PURE__ */ __name(function describe29(ua) {
+  describe: function describe29(ua) {
     var browser = {
       name: "NAVER Whale Browser"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:whale)[\s/](\d+(?:\.\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/PaleMoon/i],
-  describe: /* @__PURE__ */ __name(function describe30(ua) {
+  describe: function describe30(ua) {
     var browser = {
       name: "Pale Moon"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:PaleMoon)[\s/](\d+(?:\.\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/HeyTapBrowser/i],
-  describe: /* @__PURE__ */ __name(function describe31(ua) {
+  describe: function describe31(ua) {
     var browser = {
       name: "HeyTap Browser"
     };
     var version = Utils.getFirstMatch(/(?:HeyTapBrowser)[\s/](\d+(?:\.\d+)*)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/VivoBrowser/i],
-  describe: /* @__PURE__ */ __name(function describe32(ua) {
+  describe: function describe32(ua) {
     var browser = {
       name: "Vivo Browser"
     };
     var version = Utils.getFirstMatch(/(?:VivoBrowser)[\s/](\d+(?:\.\d+)*)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/MZBrowser/i],
-  describe: /* @__PURE__ */ __name(function describe33(ua) {
+  describe: function describe33(ua) {
     var browser = {
       name: "MZ Browser"
     };
     var version = Utils.getFirstMatch(/(?:MZBrowser)[\s/](\d+(?:\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/focus/i],
-  describe: /* @__PURE__ */ __name(function describe34(ua) {
+  describe: function describe34(ua) {
     var browser = {
       name: "Focus"
     };
     var version = Utils.getFirstMatch(/(?:focus)[\s/](\d+(?:\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/swing/i],
-  describe: /* @__PURE__ */ __name(function describe35(ua) {
+  describe: function describe35(ua) {
     var browser = {
       name: "Swing"
     };
     var version = Utils.getFirstMatch(/(?:swing)[\s/](\d+(?:\.\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/coast/i],
-  describe: /* @__PURE__ */ __name(function describe36(ua) {
+  describe: function describe36(ua) {
     var browser = {
       name: "Opera Coast"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:coast)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/opt\/\d+(?:.?_?\d+)+/i],
-  describe: /* @__PURE__ */ __name(function describe37(ua) {
+  describe: function describe37(ua) {
     var browser = {
       name: "Opera Touch"
     };
     var version = Utils.getFirstMatch(/(?:opt)[\s/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/\sbertina\//i],
-  describe: /* @__PURE__ */ __name(function describe38(ua) {
+  describe: function describe38(ua) {
     var browser = {
       name: "Bertina Browser"
     };
     var version = Utils.getFirstMatch(/(?:bertina)\/(\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/yabrowser/i],
-  describe: /* @__PURE__ */ __name(function describe39(ua) {
+  describe: function describe39(ua) {
     var browser = {
       name: "Yandex Browser"
     };
     var version = Utils.getFirstMatch(/(?:yabrowser)[\s/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/ucbrowser|ucmobile\//i, /\bucpc\//i, /\bubrowser\//i],
-  describe: /* @__PURE__ */ __name(function describe40(ua) {
+  describe: function describe40(ua) {
     var browser = {
       name: "UC Browser"
     };
     var version = Utils.getFirstMatch(/(?:ucbrowser[\s/]?|ucmobile\/|\bucpc\/|\bubrowser\/)(\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/Maxthon|mxios/i],
-  describe: /* @__PURE__ */ __name(function describe41(ua) {
+  describe: function describe41(ua) {
     var browser = {
       name: "Maxthon"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:Maxthon|mxios)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/epiphany/i],
-  describe: /* @__PURE__ */ __name(function describe42(ua) {
+  describe: function describe42(ua) {
     var browser = {
       name: "Epiphany"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:epiphany)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/puffin/i],
-  describe: /* @__PURE__ */ __name(function describe43(ua) {
+  describe: function describe43(ua) {
     var browser = {
       name: "Puffin"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:puffin)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/sleipnir/i],
-  describe: /* @__PURE__ */ __name(function describe44(ua) {
+  describe: function describe44(ua) {
     var browser = {
       name: "Sleipnir"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:sleipnir)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/k-meleon/i],
-  describe: /* @__PURE__ */ __name(function describe45(ua) {
+  describe: function describe45(ua) {
     var browser = {
       name: "K-Meleon"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:k-meleon)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/micromessenger/i],
-  describe: /* @__PURE__ */ __name(function describe46(ua) {
+  describe: function describe46(ua) {
     var browser = {
       name: "WeChat"
     };
     var version = Utils.getFirstMatch(/(?:micromessenger)[\s/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/qqbrowser/i],
-  describe: /* @__PURE__ */ __name(function describe47(ua) {
+  describe: function describe47(ua) {
     var browser = {
       name: /qqbrowserlite/i.test(ua) ? "QQ Browser Lite" : "QQ Browser"
     };
     var version = Utils.getFirstMatch(/(?:qqbrowserlite|qqbrowser)[/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/msie|trident/i],
-  describe: /* @__PURE__ */ __name(function describe48(ua) {
+  describe: function describe48(ua) {
     var browser = {
       name: "Internet Explorer"
     };
     var version = Utils.getFirstMatch(/(?:msie |rv:)(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/\sedg\//i],
-  describe: /* @__PURE__ */ __name(function describe49(ua) {
+  describe: function describe49(ua) {
     var browser = {
       name: "Microsoft Edge"
     };
     var version = Utils.getFirstMatch(/\sedg\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/edg([ea]|ios)\//i],
-  describe: /* @__PURE__ */ __name(function describe50(ua) {
+  describe: function describe50(ua) {
     var browser = {
       name: "Microsoft Edge"
     };
     var version = Utils.getSecondMatch(/edg([ea]|ios)\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test(parser) {
+  test: function test(parser) {
     if (parser.hasBrand("Vivaldi")) return true;
     return parser.test(/vivaldi/i);
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe51(ua, parser) {
+  },
+  describe: function describe51(ua, parser) {
     var browser = {
       name: "Vivaldi"
     };
@@ -24807,140 +24127,140 @@ var browsersList = [{
     var version = Utils.getFirstMatch(/vivaldi\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/seamonkey/i],
-  describe: /* @__PURE__ */ __name(function describe52(ua) {
+  describe: function describe52(ua) {
     var browser = {
       name: "SeaMonkey"
     };
     var version = Utils.getFirstMatch(/seamonkey\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/sailfish/i],
-  describe: /* @__PURE__ */ __name(function describe53(ua) {
+  describe: function describe53(ua) {
     var browser = {
       name: "Sailfish"
     };
     var version = Utils.getFirstMatch(/sailfish\s?browser\/(\d+(\.\d+)?)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/silk/i],
-  describe: /* @__PURE__ */ __name(function describe54(ua) {
+  describe: function describe54(ua) {
     var browser = {
       name: "Amazon Silk"
     };
     var version = Utils.getFirstMatch(/silk\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/phantom/i],
-  describe: /* @__PURE__ */ __name(function describe55(ua) {
+  describe: function describe55(ua) {
     var browser = {
       name: "PhantomJS"
     };
     var version = Utils.getFirstMatch(/phantomjs\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/slimerjs/i],
-  describe: /* @__PURE__ */ __name(function describe56(ua) {
+  describe: function describe56(ua) {
     var browser = {
       name: "SlimerJS"
     };
     var version = Utils.getFirstMatch(/slimerjs\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/blackberry|\bbb\d+/i, /rim\stablet/i],
-  describe: /* @__PURE__ */ __name(function describe57(ua) {
+  describe: function describe57(ua) {
     var browser = {
       name: "BlackBerry"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/blackberry[\d]+\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/(web|hpw)[o0]s/i],
-  describe: /* @__PURE__ */ __name(function describe58(ua) {
+  describe: function describe58(ua) {
     var browser = {
       name: "WebOS Browser"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/w(?:eb)?[o0]sbrowser\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/bada/i],
-  describe: /* @__PURE__ */ __name(function describe59(ua) {
+  describe: function describe59(ua) {
     var browser = {
       name: "Bada"
     };
     var version = Utils.getFirstMatch(/dolfin\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/tizen/i],
-  describe: /* @__PURE__ */ __name(function describe60(ua) {
+  describe: function describe60(ua) {
     var browser = {
       name: "Tizen"
     };
     var version = Utils.getFirstMatch(/(?:tizen\s?)?browser\/(\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/qupzilla/i],
-  describe: /* @__PURE__ */ __name(function describe61(ua) {
+  describe: function describe61(ua) {
     var browser = {
       name: "QupZilla"
     };
     var version = Utils.getFirstMatch(/(?:qupzilla)[\s/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/librewolf/i],
-  describe: /* @__PURE__ */ __name(function describe62(ua) {
+  describe: function describe62(ua) {
     var browser = {
       name: "LibreWolf"
     };
     var version = Utils.getFirstMatch(/(?:librewolf)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/firefox|iceweasel|fxios/i],
-  describe: /* @__PURE__ */ __name(function describe63(ua) {
+  describe: function describe63(ua) {
     var browser = {
       name: "Firefox"
     };
     var version = Utils.getFirstMatch(/(?:firefox|iceweasel|fxios)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/electron/i],
-  describe: /* @__PURE__ */ __name(function describe64(ua) {
+  describe: function describe64(ua) {
     var browser = {
       name: "Electron"
     };
     var version = Utils.getFirstMatch(/(?:electron)\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/sogoumobilebrowser/i, /metasr/i, /se 2\.[x]/i],
-  describe: /* @__PURE__ */ __name(function describe65(ua) {
+  describe: function describe65(ua) {
     var browser = {
       name: "Sogou Browser"
     };
@@ -24950,23 +24270,23 @@ var browsersList = [{
     var version = sogouMobileVersion || chromiumVersion || seVersion;
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/MiuiBrowser/i],
-  describe: /* @__PURE__ */ __name(function describe66(ua) {
+  describe: function describe66(ua) {
     var browser = {
       name: "Miui"
     };
     var version = Utils.getFirstMatch(/(?:MiuiBrowser)[\s/](\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test2(parser) {
+  test: function test2(parser) {
     if (parser.hasBrand("DuckDuckGo")) return true;
     return parser.test(/\sDdg\/[\d.]+$/i);
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe67(ua, parser) {
+  },
+  describe: function describe67(ua, parser) {
     var browser = {
       name: "DuckDuckGo"
     };
@@ -24980,12 +24300,12 @@ var browsersList = [{
     var uaVersion = Utils.getFirstMatch(/\sDdg\/([\d.]+)$/i, ua);
     if (uaVersion) browser.version = uaVersion;
     return browser;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test3(parser) {
+  test: function test3(parser) {
     return parser.hasBrand("Brave");
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe68(ua, parser) {
+  },
+  describe: function describe68(ua, parser) {
     var browser = {
       name: "Brave"
     };
@@ -24997,122 +24317,122 @@ var browsersList = [{
       }
     }
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/chromium/i],
-  describe: /* @__PURE__ */ __name(function describe69(ua) {
+  describe: function describe69(ua) {
     var browser = {
       name: "Chromium"
     };
     var version = Utils.getFirstMatch(/(?:chromium)[\s/](\d+(\.?_?\d+)+)/i, ua) || Utils.getFirstMatch(commonVersionIdentifier, ua) || Utils.getFirstMatch(/(?:chrome)\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/ladybird/i],
-  describe: /* @__PURE__ */ __name(function describe70(ua) {
+  describe: function describe70(ua) {
     var browser = {
       name: "Ladybird"
     };
     var version = Utils.getFirstMatch(/ladybird\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/chrome|crios|crmo/i],
-  describe: /* @__PURE__ */ __name(function describe71(ua) {
+  describe: function describe71(ua) {
     var browser = {
       name: "Chrome"
     };
     var version = Utils.getFirstMatch(/(?:chrome|crios|crmo)\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/\bGSA\//i],
-  describe: /* @__PURE__ */ __name(function describe72(ua) {
+  describe: function describe72(ua) {
     var browser = {
       name: "Google Search"
     };
     var version = Utils.getFirstMatch(/(?:GSA)\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test4(parser) {
+  test: function test4(parser) {
     var notLikeAndroid = !parser.test(/like android/i);
     var butAndroid = parser.test(/android/i);
     return notLikeAndroid && butAndroid;
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe73(ua) {
+  },
+  describe: function describe73(ua) {
     var browser = {
       name: "Android Browser"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/playstation 4/i],
-  describe: /* @__PURE__ */ __name(function describe74(ua) {
+  describe: function describe74(ua) {
     var browser = {
       name: "PlayStation 4"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/freebox/i],
-  describe: /* @__PURE__ */ __name(function describe75(ua) {
+  describe: function describe75(ua) {
     var browser = {
       name: "Freebox"
     };
     var version = Utils.getFirstMatch(/navigateur web\/(\d+(\.\d+)+)/i, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/safari|applewebkit/i],
-  describe: /* @__PURE__ */ __name(function describe76(ua) {
+  describe: function describe76(ua) {
     var browser = {
       name: "Safari"
     };
     var version = Utils.getFirstMatch(commonVersionIdentifier, ua);
     if (version) browser.version = version;
     return browser;
-  }, "describe")
+  }
 }, {
   test: [/.*/i],
-  describe: /* @__PURE__ */ __name(function describe77(ua) {
+  describe: function describe77(ua) {
     var regexp = ua.search("\\(") !== -1 ? /^(.*)\/([^/]*)[ \t]\((.*)/ : /^(.*)\/([^/]*) /;
     return {
       name: Utils.getFirstMatch(regexp, ua),
       version: Utils.getSecondMatch(regexp, ua)
     };
-  }, "describe")
+  }
 }];
 var parser_os_default = [{
   test: [/Roku\/DVP/],
-  describe: /* @__PURE__ */ __name(function describe78(ua) {
+  describe: function describe78(ua) {
     var version = Utils.getFirstMatch(/Roku\/DVP-(\d+\.\d+)/i, ua);
     return {
       name: OS_MAP.Roku,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/windows phone/i],
-  describe: /* @__PURE__ */ __name(function describe79(ua) {
+  describe: function describe79(ua) {
     var version = Utils.getFirstMatch(/windows phone (?:os)?\s?(\d+(\.\d+)*)/i, ua);
     return {
       name: OS_MAP.WindowsPhone,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/windows /i],
-  describe: /* @__PURE__ */ __name(function describe80(ua) {
+  describe: function describe80(ua) {
     var version = Utils.getFirstMatch(/Windows ((NT|XP)( \d\d?.\d)?)/i, ua);
     var versionName = Utils.getWindowsVersionName(version);
     return {
@@ -25120,22 +24440,22 @@ var parser_os_default = [{
       version,
       versionName
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test5(parser) {
+  test: function test5(parser) {
     return Utils.isFirefoxOnIpad(parser.getUA());
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe81(ua) {
+  },
+  describe: function describe81(ua) {
     var result = {
       name: OS_MAP.iOS
     };
     var version = Utils.getSecondMatch(/(Version\/)(\d[\d.]+)/, ua);
     if (version) result.version = version;
     return result;
-  }, "describe")
+  }
 }, {
   test: [/macintosh/i],
-  describe: /* @__PURE__ */ __name(function describe82(ua) {
+  describe: function describe82(ua) {
     var version = Utils.getFirstMatch(/mac os x (\d+(\.?_?\d+)+)/i, ua).replace(/[_\s]/g, ".");
     var versionName = Utils.getMacOSVersionName(version);
     var os = {
@@ -25144,10 +24464,10 @@ var parser_os_default = [{
     };
     if (versionName) os.versionName = versionName;
     return os;
-  }, "describe")
+  }
 }, {
   test: [/(ipod|iphone|ipad)/i],
-  describe: /* @__PURE__ */ __name(function describe83(ua) {
+  describe: function describe83(ua) {
     var version = Utils.getFirstMatch(/os (\d+([_\s]\d+)*) like mac os x/i, ua).replace(/[_\s]/g, ".");
     var safariVersion = Utils.getFirstMatch(/version\/(\d+(\.\d+)*) mobile\/\w+ safari\//i, ua);
     if (/^18(\.|$)/.test(version) && parseInt(safariVersion, 10) >= 26) version = safariVersion;
@@ -25155,23 +24475,23 @@ var parser_os_default = [{
       name: OS_MAP.iOS,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/OpenHarmony/i],
-  describe: /* @__PURE__ */ __name(function describe84(ua) {
+  describe: function describe84(ua) {
     var version = Utils.getFirstMatch(/OpenHarmony\s+(\d+(\.\d+)*)/i, ua);
     return {
       name: OS_MAP.HarmonyOS,
       version
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test6(parser) {
+  test: function test6(parser) {
     var notLikeAndroid = !parser.test(/like android/i);
     var butAndroid = parser.test(/android/i);
     return notLikeAndroid && butAndroid;
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe85(ua) {
+  },
+  describe: function describe85(ua) {
     var version = Utils.getFirstMatch(/android[\s/-](\d+(\.\d+)*)/i, ua);
     var versionName = Utils.getAndroidVersionName(version);
     var os = {
@@ -25180,271 +24500,271 @@ var parser_os_default = [{
     };
     if (versionName) os.versionName = versionName;
     return os;
-  }, "describe")
+  }
 }, {
   test: [/(web|hpw)[o0]s/i],
-  describe: /* @__PURE__ */ __name(function describe86(ua) {
+  describe: function describe86(ua) {
     var version = Utils.getFirstMatch(/(?:web|hpw)[o0]s\/(\d+(\.\d+)*)/i, ua);
     var os = {
       name: OS_MAP.WebOS
     };
     if (version && version.length) os.version = version;
     return os;
-  }, "describe")
+  }
 }, {
   test: [/blackberry|\bbb\d+/i, /rim\stablet/i],
-  describe: /* @__PURE__ */ __name(function describe87(ua) {
+  describe: function describe87(ua) {
     var version = Utils.getFirstMatch(/rim\stablet\sos\s(\d+(\.\d+)*)/i, ua) || Utils.getFirstMatch(/blackberry\d+\/(\d+([_\s]\d+)*)/i, ua) || Utils.getFirstMatch(/\bbb(\d+)/i, ua);
     return {
       name: OS_MAP.BlackBerry,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/bada/i],
-  describe: /* @__PURE__ */ __name(function describe88(ua) {
+  describe: function describe88(ua) {
     var version = Utils.getFirstMatch(/bada\/(\d+(\.\d+)*)/i, ua);
     return {
       name: OS_MAP.Bada,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/tizen/i],
-  describe: /* @__PURE__ */ __name(function describe89(ua) {
+  describe: function describe89(ua) {
     var version = Utils.getFirstMatch(/tizen[/\s](\d+(\.\d+)*)/i, ua);
     return {
       name: OS_MAP.Tizen,
       version
     };
-  }, "describe")
+  }
 }, {
   test: [/linux/i],
-  describe: /* @__PURE__ */ __name(function describe90() {
+  describe: function describe90() {
     return {
       name: OS_MAP.Linux
     };
-  }, "describe")
+  }
 }, {
   test: [/CrOS/],
-  describe: /* @__PURE__ */ __name(function describe91() {
+  describe: function describe91() {
     return {
       name: OS_MAP.ChromeOS
     };
-  }, "describe")
+  }
 }, {
   test: [/PlayStation 4/],
-  describe: /* @__PURE__ */ __name(function describe92(ua) {
+  describe: function describe92(ua) {
     var version = Utils.getFirstMatch(/PlayStation 4[/\s](\d+(\.\d+)*)/i, ua);
     return {
       name: OS_MAP.PlayStation4,
       version
     };
-  }, "describe")
+  }
 }];
 var parser_platforms_default = [{
   test: [/googlebot/i],
-  describe: /* @__PURE__ */ __name(function describe93() {
+  describe: function describe93() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Google"
     };
-  }, "describe")
+  }
 }, {
   test: [/linespider/i],
-  describe: /* @__PURE__ */ __name(function describe94() {
+  describe: function describe94() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Line"
     };
-  }, "describe")
+  }
 }, {
   test: [/amazonbot/i],
-  describe: /* @__PURE__ */ __name(function describe95() {
+  describe: function describe95() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Amazon"
     };
-  }, "describe")
+  }
 }, {
   test: [/gptbot/i],
-  describe: /* @__PURE__ */ __name(function describe96() {
+  describe: function describe96() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "OpenAI"
     };
-  }, "describe")
+  }
 }, {
   test: [/chatgpt-user/i],
-  describe: /* @__PURE__ */ __name(function describe97() {
+  describe: function describe97() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "OpenAI"
     };
-  }, "describe")
+  }
 }, {
   test: [/oai-searchbot/i],
-  describe: /* @__PURE__ */ __name(function describe98() {
+  describe: function describe98() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "OpenAI"
     };
-  }, "describe")
+  }
 }, {
   test: [/baiduspider/i],
-  describe: /* @__PURE__ */ __name(function describe99() {
+  describe: function describe99() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Baidu"
     };
-  }, "describe")
+  }
 }, {
   test: [/bingbot/i],
-  describe: /* @__PURE__ */ __name(function describe100() {
+  describe: function describe100() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Bing"
     };
-  }, "describe")
+  }
 }, {
   test: [/duckduckbot/i],
-  describe: /* @__PURE__ */ __name(function describe101() {
+  describe: function describe101() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "DuckDuckGo"
     };
-  }, "describe")
+  }
 }, {
   test: [/claudebot/i, /claude-web/i, /claude-user/i, /claude-searchbot/i],
-  describe: /* @__PURE__ */ __name(function describe102() {
+  describe: function describe102() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Anthropic"
     };
-  }, "describe")
+  }
 }, {
   test: [/omgilibot/i, /webzio-extended/i],
-  describe: /* @__PURE__ */ __name(function describe103() {
+  describe: function describe103() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Webz.io"
     };
-  }, "describe")
+  }
 }, {
   test: [/diffbot/i],
-  describe: /* @__PURE__ */ __name(function describe104() {
+  describe: function describe104() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Diffbot"
     };
-  }, "describe")
+  }
 }, {
   test: [/perplexitybot/i],
-  describe: /* @__PURE__ */ __name(function describe105() {
+  describe: function describe105() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Perplexity AI"
     };
-  }, "describe")
+  }
 }, {
   test: [/perplexity-user/i],
-  describe: /* @__PURE__ */ __name(function describe106() {
+  describe: function describe106() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Perplexity AI"
     };
-  }, "describe")
+  }
 }, {
   test: [/youbot/i],
-  describe: /* @__PURE__ */ __name(function describe107() {
+  describe: function describe107() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "You.com"
     };
-  }, "describe")
+  }
 }, {
   test: [/ia_archiver/i],
-  describe: /* @__PURE__ */ __name(function describe108() {
+  describe: function describe108() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Internet Archive"
     };
-  }, "describe")
+  }
 }, {
   test: [/meta-webindexer/i],
-  describe: /* @__PURE__ */ __name(function describe109() {
+  describe: function describe109() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Meta"
     };
-  }, "describe")
+  }
 }, {
   test: [/meta-externalads/i],
-  describe: /* @__PURE__ */ __name(function describe110() {
+  describe: function describe110() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Meta"
     };
-  }, "describe")
+  }
 }, {
   test: [/meta-externalagent/i],
-  describe: /* @__PURE__ */ __name(function describe111() {
+  describe: function describe111() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Meta"
     };
-  }, "describe")
+  }
 }, {
   test: [/meta-externalfetcher/i],
-  describe: /* @__PURE__ */ __name(function describe112() {
+  describe: function describe112() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Meta"
     };
-  }, "describe")
+  }
 }, {
   test: [/facebookexternalhit/i, /facebookcatalog/i],
-  describe: /* @__PURE__ */ __name(function describe113() {
+  describe: function describe113() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Meta"
     };
-  }, "describe")
+  }
 }, {
   test: [/slackbot/i, /slack-imgProxy/i],
-  describe: /* @__PURE__ */ __name(function describe114() {
+  describe: function describe114() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Slack"
     };
-  }, "describe")
+  }
 }, {
   test: [/yahoo/i],
-  describe: /* @__PURE__ */ __name(function describe115() {
+  describe: function describe115() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Yahoo"
     };
-  }, "describe")
+  }
 }, {
   test: [/yandexbot/i, /yandexmobilebot/i],
-  describe: /* @__PURE__ */ __name(function describe116() {
+  describe: function describe116() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Yandex"
     };
-  }, "describe")
+  }
 }, {
   test: [/pingdom/i],
-  describe: /* @__PURE__ */ __name(function describe117() {
+  describe: function describe117() {
     return {
       type: PLATFORMS_MAP.bot,
       vendor: "Pingdom"
     };
-  }, "describe")
+  }
 }, {
   test: [/huawei/i],
-  describe: /* @__PURE__ */ __name(function describe118(ua) {
+  describe: function describe118(ua) {
     var model = Utils.getFirstMatch(/(can-l01)/i, ua) && "Nova";
     var platform = {
       type: PLATFORMS_MAP.mobile,
@@ -25452,84 +24772,84 @@ var parser_platforms_default = [{
     };
     if (model) platform.model = model;
     return platform;
-  }, "describe")
+  }
 }, {
   test: [/nexus\s*(?:7|8|9|10).*/i],
-  describe: /* @__PURE__ */ __name(function describe119() {
+  describe: function describe119() {
     return {
       type: PLATFORMS_MAP.tablet,
       vendor: "Nexus"
     };
-  }, "describe")
+  }
 }, {
   test: [/ipad/i],
-  describe: /* @__PURE__ */ __name(function describe120() {
+  describe: function describe120() {
     return {
       type: PLATFORMS_MAP.tablet,
       vendor: "Apple",
       model: "iPad"
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test7(parser) {
+  test: function test7(parser) {
     return Utils.isFirefoxOnIpad(parser.getUA());
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe121() {
+  },
+  describe: function describe121() {
     return {
       type: PLATFORMS_MAP.tablet,
       vendor: "Apple",
       model: "iPad"
     };
-  }, "describe")
+  }
 }, {
   test: [/kftt build/i],
-  describe: /* @__PURE__ */ __name(function describe122() {
+  describe: function describe122() {
     return {
       type: PLATFORMS_MAP.tablet,
       vendor: "Amazon",
       model: "Kindle Fire HD 7"
     };
-  }, "describe")
+  }
 }, {
   test: [/silk/i],
-  describe: /* @__PURE__ */ __name(function describe123() {
+  describe: function describe123() {
     return {
       type: PLATFORMS_MAP.tablet,
       vendor: "Amazon"
     };
-  }, "describe")
+  }
 }, {
   test: [/tablet(?! pc)/i],
-  describe: /* @__PURE__ */ __name(function describe124() {
+  describe: function describe124() {
     return {
       type: PLATFORMS_MAP.tablet
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test8(parser) {
+  test: function test8(parser) {
     var iDevice = parser.test(/ipod|iphone/i);
     var likeIDevice = parser.test(/like (ipod|iphone)/i);
     return iDevice && !likeIDevice;
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe125(ua) {
+  },
+  describe: function describe125(ua) {
     var model = Utils.getFirstMatch(/(ipod|iphone)/i, ua);
     return {
       type: PLATFORMS_MAP.mobile,
       vendor: "Apple",
       model
     };
-  }, "describe")
+  }
 }, {
   test: [/nexus\s*[0-6].*/i, /galaxy nexus/i],
-  describe: /* @__PURE__ */ __name(function describe126() {
+  describe: function describe126() {
     return {
       type: PLATFORMS_MAP.mobile,
       vendor: "Nexus"
     };
-  }, "describe")
+  }
 }, {
   test: [/Nokia/i],
-  describe: /* @__PURE__ */ __name(function describe127(ua) {
+  describe: function describe127(ua) {
     var model = Utils.getFirstMatch(/Nokia\s+([0-9]+(\.[0-9]+)?)/i, ua);
     var platform = {
       type: PLATFORMS_MAP.mobile,
@@ -25537,137 +24857,137 @@ var parser_platforms_default = [{
     };
     if (model) platform.model = model;
     return platform;
-  }, "describe")
+  }
 }, {
   test: [/[^-]mobi/i],
-  describe: /* @__PURE__ */ __name(function describe128() {
+  describe: function describe128() {
     return {
       type: PLATFORMS_MAP.mobile
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test9(parser) {
+  test: function test9(parser) {
     return parser.getBrowserName(true) === "blackberry";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe129() {
+  },
+  describe: function describe129() {
     return {
       type: PLATFORMS_MAP.mobile,
       vendor: "BlackBerry"
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test10(parser) {
+  test: function test10(parser) {
     return parser.getBrowserName(true) === "bada";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe130() {
+  },
+  describe: function describe130() {
     return {
       type: PLATFORMS_MAP.mobile
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test11(parser) {
+  test: function test11(parser) {
     return parser.getBrowserName() === "windows phone";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe131() {
+  },
+  describe: function describe131() {
     return {
       type: PLATFORMS_MAP.mobile,
       vendor: "Microsoft"
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test12(parser) {
+  test: function test12(parser) {
     var osMajorVersion = Number(String(parser.getOSVersion()).split(".")[0]);
     return parser.getOSName(true) === "android" && osMajorVersion >= 3;
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe132() {
+  },
+  describe: function describe132() {
     return {
       type: PLATFORMS_MAP.tablet
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test13(parser) {
+  test: function test13(parser) {
     return parser.getOSName(true) === "android";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe133() {
+  },
+  describe: function describe133() {
     return {
       type: PLATFORMS_MAP.mobile
     };
-  }, "describe")
+  }
 }, {
   test: [/smart-?tv|smarttv/i],
-  describe: /* @__PURE__ */ __name(function describe134() {
+  describe: function describe134() {
     return {
       type: PLATFORMS_MAP.tv
     };
-  }, "describe")
+  }
 }, {
   test: [/netcast/i],
-  describe: /* @__PURE__ */ __name(function describe135() {
+  describe: function describe135() {
     return {
       type: PLATFORMS_MAP.tv
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test14(parser) {
+  test: function test14(parser) {
     return parser.getOSName(true) === "macos";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe136() {
+  },
+  describe: function describe136() {
     return {
       type: PLATFORMS_MAP.desktop,
       vendor: "Apple"
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test15(parser) {
+  test: function test15(parser) {
     return parser.getOSName(true) === "windows";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe137() {
+  },
+  describe: function describe137() {
     return {
       type: PLATFORMS_MAP.desktop
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test16(parser) {
+  test: function test16(parser) {
     return parser.getOSName(true) === "linux";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe138() {
+  },
+  describe: function describe138() {
     return {
       type: PLATFORMS_MAP.desktop
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test17(parser) {
+  test: function test17(parser) {
     return parser.getOSName(true) === "chrome os";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe139() {
+  },
+  describe: function describe139() {
     return {
       type: PLATFORMS_MAP.desktop
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test18(parser) {
+  test: function test18(parser) {
     return parser.getOSName(true) === "playstation 4";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe140() {
+  },
+  describe: function describe140() {
     return {
       type: PLATFORMS_MAP.tv
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test19(parser) {
+  test: function test19(parser) {
     return parser.getOSName(true) === "roku";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe141() {
+  },
+  describe: function describe141() {
     return {
       type: PLATFORMS_MAP.tv
     };
-  }, "describe")
+  }
 }];
 var parser_engines_default = [{
-  test: /* @__PURE__ */ __name(function test20(parser) {
+  test: function test20(parser) {
     return parser.getBrowserName(true) === "microsoft edge";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe142(ua) {
+  },
+  describe: function describe142(ua) {
     if (/\sedgios\//i.test(ua)) {
       var engine = {
         name: ENGINE_MAP.WebKit
@@ -25684,69 +25004,69 @@ var parser_engines_default = [{
       name: ENGINE_MAP.EdgeHTML,
       version
     };
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test21(parser) {
+  test: function test21(parser) {
     return parser.getBrowserName(true) === "ladybird";
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe143() {
+  },
+  describe: function describe143() {
     return {
       name: ENGINE_MAP.LibWeb
     };
-  }, "describe")
+  }
 }, {
   test: [/trident/i],
-  describe: /* @__PURE__ */ __name(function describe144(ua) {
+  describe: function describe144(ua) {
     var engine = {
       name: ENGINE_MAP.Trident
     };
     var version = Utils.getFirstMatch(/trident\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) engine.version = version;
     return engine;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test22(parser) {
+  test: function test22(parser) {
     return parser.test(/presto/i);
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe145(ua) {
+  },
+  describe: function describe145(ua) {
     var engine = {
       name: ENGINE_MAP.Presto
     };
     var version = Utils.getFirstMatch(/presto\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) engine.version = version;
     return engine;
-  }, "describe")
+  }
 }, {
-  test: /* @__PURE__ */ __name(function test23(parser) {
+  test: function test23(parser) {
     var isGecko = parser.test(/gecko/i);
     var likeGecko = parser.test(/like gecko/i);
     return isGecko && !likeGecko;
-  }, "test"),
-  describe: /* @__PURE__ */ __name(function describe146(ua) {
+  },
+  describe: function describe146(ua) {
     var engine = {
       name: ENGINE_MAP.Gecko
     };
     var version = Utils.getFirstMatch(/gecko\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) engine.version = version;
     return engine;
-  }, "describe")
+  }
 }, {
   test: [/(apple)?webkit\/537\.36/i],
-  describe: /* @__PURE__ */ __name(function describe147() {
+  describe: function describe147() {
     return {
       name: ENGINE_MAP.Blink
     };
-  }, "describe")
+  }
 }, {
   test: [/(apple)?webkit/i],
-  describe: /* @__PURE__ */ __name(function describe148(ua) {
+  describe: function describe148(ua) {
     var engine = {
       name: ENGINE_MAP.WebKit
     };
     var version = Utils.getFirstMatch(/webkit\/(\d+(\.?_?\d+)+)/i, ua);
     if (version) engine.version = version;
     return engine;
-  }, "describe")
+  }
 }];
 var Parser = /* @__PURE__ */ (function() {
   function Parser2(UA, skipParsingOrHints, clientHints) {
@@ -25763,33 +25083,32 @@ var Parser = /* @__PURE__ */ (function() {
     this.parsedResult = {};
     if (skipParsing !== true) this.parse();
   }
-  __name(Parser2, "Parser");
   var _proto = Parser2.prototype;
-  _proto.getHints = /* @__PURE__ */ __name(function getHints() {
+  _proto.getHints = function getHints() {
     return this._hints;
-  }, "getHints");
-  _proto.hasBrand = /* @__PURE__ */ __name(function hasBrand(brandName) {
+  };
+  _proto.hasBrand = function hasBrand(brandName) {
     if (!this._hints || !Array.isArray(this._hints.brands)) return false;
     var brandLower = brandName.toLowerCase();
     return this._hints.brands.some(function(b2) {
       return b2.brand && b2.brand.toLowerCase() === brandLower;
     });
-  }, "hasBrand");
-  _proto.getBrandVersion = /* @__PURE__ */ __name(function getBrandVersion(brandName) {
+  };
+  _proto.getBrandVersion = function getBrandVersion(brandName) {
     if (!this._hints || !Array.isArray(this._hints.brands)) return;
     var brandLower = brandName.toLowerCase();
     var brand = Utils.find(this._hints.brands, function(b2) {
       return b2.brand && b2.brand.toLowerCase() === brandLower;
     });
     return brand ? brand.version : void 0;
-  }, "getBrandVersion");
-  _proto.getUA = /* @__PURE__ */ __name(function getUA() {
+  };
+  _proto.getUA = function getUA() {
     return this._ua;
-  }, "getUA");
-  _proto.test = /* @__PURE__ */ __name(function test24(regex) {
+  };
+  _proto.test = function test24(regex) {
     return regex.test(this._ua);
-  }, "test");
-  _proto.parseBrowser = /* @__PURE__ */ __name(function parseBrowser() {
+  };
+  _proto.parseBrowser = function parseBrowser() {
     var _this = this;
     this.parsedResult.browser = {};
     var browserDescriptor = Utils.find(browsersList, function(_browser) {
@@ -25801,23 +25120,23 @@ var Parser = /* @__PURE__ */ (function() {
     });
     if (browserDescriptor) this.parsedResult.browser = browserDescriptor.describe(this.getUA(), this);
     return this.parsedResult.browser;
-  }, "parseBrowser");
-  _proto.getBrowser = /* @__PURE__ */ __name(function getBrowser() {
+  };
+  _proto.getBrowser = function getBrowser() {
     if (this.parsedResult.browser) return this.parsedResult.browser;
     return this.parseBrowser();
-  }, "getBrowser");
-  _proto.getBrowserName = /* @__PURE__ */ __name(function getBrowserName(toLowerCase) {
+  };
+  _proto.getBrowserName = function getBrowserName(toLowerCase) {
     if (toLowerCase) return String(this.getBrowser().name).toLowerCase() || "";
     return this.getBrowser().name || "";
-  }, "getBrowserName");
-  _proto.getBrowserVersion = /* @__PURE__ */ __name(function getBrowserVersion() {
+  };
+  _proto.getBrowserVersion = function getBrowserVersion() {
     return this.getBrowser().version;
-  }, "getBrowserVersion");
-  _proto.getOS = /* @__PURE__ */ __name(function getOS() {
+  };
+  _proto.getOS = function getOS() {
     if (this.parsedResult.os) return this.parsedResult.os;
     return this.parseOS();
-  }, "getOS");
-  _proto.parseOS = /* @__PURE__ */ __name(function parseOS() {
+  };
+  _proto.parseOS = function parseOS() {
     var _this2 = this;
     this.parsedResult.os = {};
     var os = Utils.find(parser_os_default, function(_os) {
@@ -25829,26 +25148,26 @@ var Parser = /* @__PURE__ */ (function() {
     });
     if (os) this.parsedResult.os = os.describe(this.getUA());
     return this.parsedResult.os;
-  }, "parseOS");
-  _proto.getOSName = /* @__PURE__ */ __name(function getOSName(toLowerCase) {
+  };
+  _proto.getOSName = function getOSName(toLowerCase) {
     var name = this.getOS().name;
     if (toLowerCase) return String(name).toLowerCase() || "";
     return name || "";
-  }, "getOSName");
-  _proto.getOSVersion = /* @__PURE__ */ __name(function getOSVersion() {
+  };
+  _proto.getOSVersion = function getOSVersion() {
     return this.getOS().version;
-  }, "getOSVersion");
-  _proto.getPlatform = /* @__PURE__ */ __name(function getPlatform() {
+  };
+  _proto.getPlatform = function getPlatform() {
     if (this.parsedResult.platform) return this.parsedResult.platform;
     return this.parsePlatform();
-  }, "getPlatform");
-  _proto.getPlatformType = /* @__PURE__ */ __name(function getPlatformType(toLowerCase) {
+  };
+  _proto.getPlatformType = function getPlatformType(toLowerCase) {
     if (toLowerCase === void 0) toLowerCase = false;
     var type = this.getPlatform().type;
     if (toLowerCase) return String(type).toLowerCase() || "";
     return type || "";
-  }, "getPlatformType");
-  _proto.parsePlatform = /* @__PURE__ */ __name(function parsePlatform() {
+  };
+  _proto.parsePlatform = function parsePlatform() {
     var _this3 = this;
     this.parsedResult.platform = {};
     var platform = Utils.find(parser_platforms_default, function(_platform) {
@@ -25860,16 +25179,16 @@ var Parser = /* @__PURE__ */ (function() {
     });
     if (platform) this.parsedResult.platform = platform.describe(this.getUA());
     return this.parsedResult.platform;
-  }, "parsePlatform");
-  _proto.getEngine = /* @__PURE__ */ __name(function getEngine() {
+  };
+  _proto.getEngine = function getEngine() {
     if (this.parsedResult.engine) return this.parsedResult.engine;
     return this.parseEngine();
-  }, "getEngine");
-  _proto.getEngineName = /* @__PURE__ */ __name(function getEngineName(toLowerCase) {
+  };
+  _proto.getEngineName = function getEngineName(toLowerCase) {
     if (toLowerCase) return String(this.getEngine().name).toLowerCase() || "";
     return this.getEngine().name || "";
-  }, "getEngineName");
-  _proto.parseEngine = /* @__PURE__ */ __name(function parseEngine() {
+  };
+  _proto.parseEngine = function parseEngine() {
     var _this4 = this;
     this.parsedResult.engine = {};
     var engine = Utils.find(parser_engines_default, function(_engine) {
@@ -25881,18 +25200,18 @@ var Parser = /* @__PURE__ */ (function() {
     });
     if (engine) this.parsedResult.engine = engine.describe(this.getUA());
     return this.parsedResult.engine;
-  }, "parseEngine");
-  _proto.parse = /* @__PURE__ */ __name(function parse3() {
+  };
+  _proto.parse = function parse3() {
     this.parseBrowser();
     this.parseOS();
     this.parsePlatform();
     this.parseEngine();
     return this;
-  }, "parse");
-  _proto.getResult = /* @__PURE__ */ __name(function getResult() {
+  };
+  _proto.getResult = function getResult() {
     return Utils.assign({}, this.parsedResult);
-  }, "getResult");
-  _proto.satisfies = /* @__PURE__ */ __name(function satisfies(checkTree) {
+  };
+  _proto.satisfies = function satisfies(checkTree) {
     var _this5 = this;
     var platformsAndOSes = {};
     var platformsAndOSCounter = 0;
@@ -25932,23 +25251,23 @@ var Parser = /* @__PURE__ */ (function() {
       });
       if (matchingDefinition !== void 0) return this.compareVersions(browsers[matchingDefinition]);
     }
-  }, "satisfies");
-  _proto.isBrowser = /* @__PURE__ */ __name(function isBrowser(browserName, includingAlias) {
+  };
+  _proto.isBrowser = function isBrowser(browserName, includingAlias) {
     if (includingAlias === void 0) includingAlias = false;
     var defaultBrowserName = this.getBrowserName().toLowerCase();
     var browserNameLower = browserName.toLowerCase();
     var alias = Utils.getBrowserTypeByAlias(browserNameLower);
     if (includingAlias && alias) browserNameLower = alias.toLowerCase();
     return browserNameLower === defaultBrowserName;
-  }, "isBrowser");
-  _proto.compareVersions = /* @__PURE__ */ __name(function compareVersions(versionsOrVersion) {
+  };
+  _proto.compareVersions = function compareVersions(versionsOrVersion) {
     var _this6 = this;
     if (typeof versionsOrVersion === "string") return this.compareVersion(versionsOrVersion);
     return versionsOrVersion.some(function(version) {
       return _this6.compareVersion(version);
     });
-  }, "compareVersions");
-  _proto.compareVersion = /* @__PURE__ */ __name(function compareVersion(version) {
+  };
+  _proto.compareVersion = function compareVersion(version) {
     var expectedResults = [0];
     var comparableVersion = version;
     var isLoose = false;
@@ -25968,27 +25287,27 @@ var Parser = /* @__PURE__ */ (function() {
       comparableVersion = version.substr(1);
     }
     return expectedResults.indexOf(Utils.compareVersions(currentBrowserVersion, comparableVersion, isLoose)) > -1;
-  }, "compareVersion");
-  _proto.isOS = /* @__PURE__ */ __name(function isOS(osName) {
+  };
+  _proto.isOS = function isOS(osName) {
     return this.getOSName(true) === String(osName).toLowerCase();
-  }, "isOS");
-  _proto.isPlatform = /* @__PURE__ */ __name(function isPlatform(platformType) {
+  };
+  _proto.isPlatform = function isPlatform(platformType) {
     return this.getPlatformType(true) === String(platformType).toLowerCase();
-  }, "isPlatform");
-  _proto.isEngine = /* @__PURE__ */ __name(function isEngine(engineName) {
+  };
+  _proto.isEngine = function isEngine(engineName) {
     return this.getEngineName(true) === String(engineName).toLowerCase();
-  }, "isEngine");
-  _proto.is = /* @__PURE__ */ __name(function is(anything, includingAlias) {
+  };
+  _proto.is = function is(anything, includingAlias) {
     if (includingAlias === void 0) includingAlias = false;
     return this.isBrowser(anything, includingAlias) || this.isOS(anything) || this.isPlatform(anything);
-  }, "is");
-  _proto.some = /* @__PURE__ */ __name(function some(anythings) {
+  };
+  _proto.some = function some(anythings) {
     var _this7 = this;
     if (anythings === void 0) anythings = [];
     return anythings.some(function(anything) {
       return _this7.is(anything);
     });
-  }, "some");
+  };
   return Parser2;
 })();
 function _defineProperties(e2, r2) {
@@ -25997,18 +25316,15 @@ function _defineProperties(e2, r2) {
     o2.enumerable = o2.enumerable || false, o2.configurable = true, "value" in o2 && (o2.writable = true), Object.defineProperty(e2, _toPropertyKey(o2.key), o2);
   }
 }
-__name(_defineProperties, "_defineProperties");
 function _createClass(e2, r2, t2) {
   return r2 && _defineProperties(e2.prototype, r2), t2 && _defineProperties(e2, t2), Object.defineProperty(e2, "prototype", {
     writable: false
   }), e2;
 }
-__name(_createClass, "_createClass");
 function _toPropertyKey(t2) {
   var i2 = _toPrimitive(t2, "string");
   return "symbol" == typeof i2 ? i2 : i2 + "";
 }
-__name(_toPropertyKey, "_toPropertyKey");
 function _toPrimitive(t2, r2) {
   if ("object" != typeof t2 || !t2) return t2;
   var e2 = t2[Symbol.toPrimitive];
@@ -26019,48 +25335,46 @@ function _toPrimitive(t2, r2) {
   }
   return ("string" === r2 ? String : Number)(t2);
 }
-__name(_toPrimitive, "_toPrimitive");
 var Bowser = /* @__PURE__ */ (function() {
   function Bowser2() {
   }
-  __name(Bowser2, "Bowser");
-  Bowser2.getParser = /* @__PURE__ */ __name(function getParser2(UA, skipParsingOrHints, clientHints) {
+  Bowser2.getParser = function getParser2(UA, skipParsingOrHints, clientHints) {
     if (skipParsingOrHints === void 0) skipParsingOrHints = false;
     if (clientHints === void 0) clientHints = null;
     if (typeof UA !== "string") throw new Error("UserAgent should be a string");
     return new Parser(UA, skipParsingOrHints, clientHints);
-  }, "getParser");
-  Bowser2.parse = /* @__PURE__ */ __name(function parse3(UA, clientHints) {
+  };
+  Bowser2.parse = function parse3(UA, clientHints) {
     if (clientHints === void 0) clientHints = null;
     return new Parser(UA, clientHints).getResult();
-  }, "parse");
+  };
   return _createClass(Bowser2, null, [{
     key: "BROWSER_MAP",
-    get: /* @__PURE__ */ __name(function get() {
+    get: function get() {
       return BROWSER_MAP;
-    }, "get")
+    }
   }, {
     key: "ENGINE_MAP",
-    get: /* @__PURE__ */ __name(function get() {
+    get: function get() {
       return ENGINE_MAP;
-    }, "get")
+    }
   }, {
     key: "OS_MAP",
-    get: /* @__PURE__ */ __name(function get() {
+    get: function get() {
       return OS_MAP;
-    }, "get")
+    }
   }, {
     key: "PLATFORMS_MAP",
-    get: /* @__PURE__ */ __name(function get() {
+    get: function get() {
       return PLATFORMS_MAP;
-    }, "get")
+    }
   }]);
 })();
 var parse2 = Bowser.parse;
 var getParser = Bowser.getParser;
 
 // ../../node_modules/@aws-sdk/util-user-agent-browser/dist-es/index.js
-var createDefaultUserAgentProvider = /* @__PURE__ */ __name(({ serviceId, clientVersion }) => async (config) => {
+var createDefaultUserAgentProvider = ({ serviceId, clientVersion }) => async (config) => {
   const parsedUA = typeof window !== "undefined" && window?.navigator?.userAgent ? Bowser.parse(window.navigator.userAgent) : void 0;
   const sections = [
     ["aws-sdk-js", clientVersion],
@@ -26077,7 +25391,7 @@ var createDefaultUserAgentProvider = /* @__PURE__ */ __name(({ serviceId, client
     sections.push([`app/${appId}`]);
   }
   return sections;
-}, "createDefaultUserAgentProvider");
+};
 
 // ../../node_modules/@smithy/eventstream-serde-browser/dist-es/index.js
 init_index_browser4();
@@ -26086,7 +25400,6 @@ init_index_browser4();
 function createRequest(url, requestOptions) {
   return new Request(url, requestOptions);
 }
-__name(createRequest, "createRequest");
 
 // ../../node_modules/@smithy/fetch-http-handler/dist-es/request-timeout.js
 function requestTimeout(timeoutInMs = 0) {
@@ -26100,18 +25413,14 @@ function requestTimeout(timeoutInMs = 0) {
       }, timeoutInMs);
     }
   });
-  return { promise, cancel: /* @__PURE__ */ __name(() => clearTimeout(timeoutId), "cancel") };
+  return { promise, cancel: () => clearTimeout(timeoutId) };
 }
-__name(requestTimeout, "requestTimeout");
 
 // ../../node_modules/@smithy/fetch-http-handler/dist-es/fetch-http-handler.js
 var keepAliveSupport = {
   supported: void 0
 };
 var FetchHttpHandler = class _FetchHttpHandler {
-  static {
-    __name(this, "FetchHttpHandler");
-  }
   config;
   configProvider;
   static create(instanceOrOptions) {
@@ -26183,8 +25492,8 @@ var FetchHttpHandler = class _FetchHttpHandler {
     if (typeof this.config.requestInit === "function") {
       Object.assign(requestOptions, this.config.requestInit(request));
     }
-    let removeSignalEventListener = /* @__PURE__ */ __name(() => {
-    }, "removeSignalEventListener");
+    let removeSignalEventListener = () => {
+    };
     const timeout = requestTimeout(requestTimeoutInMs);
     const fetchRequest = createRequest(url, requestOptions);
     const raceOfPromises = [
@@ -26218,14 +25527,14 @@ var FetchHttpHandler = class _FetchHttpHandler {
     ];
     if (abortSignal) {
       raceOfPromises.push(new Promise((resolve, reject) => {
-        const onAbort = /* @__PURE__ */ __name(() => {
+        const onAbort = () => {
           const abortError = buildAbortError(abortSignal);
           reject(abortError);
-        }, "onAbort");
+        };
         if (typeof abortSignal.addEventListener === "function") {
           const signal = abortSignal;
           signal.addEventListener("abort", onAbort, { once: true });
-          removeSignalEventListener = /* @__PURE__ */ __name(() => signal.removeEventListener("abort", onAbort), "removeSignalEventListener");
+          removeSignalEventListener = () => signal.removeEventListener("abort", onAbort);
         } else {
           abortSignal.onabort = onAbort;
         }
@@ -26264,7 +25573,6 @@ function buildAbortError(abortSignal) {
   abortError.name = "AbortError";
   return abortError;
 }
-__name(buildAbortError, "buildAbortError");
 
 // ../../node_modules/@smithy/fetch-http-handler/dist-es/index.js
 init_index_browser2();
@@ -26282,7 +25590,7 @@ init_index_browser2();
 init_index_browser2();
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/runtimeConfig.shared.js
-var getRuntimeConfig = /* @__PURE__ */ __name((config) => {
+var getRuntimeConfig = (config) => {
   return {
     apiVersion: "2006-03-01",
     base64Decoder: config?.base64Decoder ?? fromBase64,
@@ -26295,12 +25603,12 @@ var getRuntimeConfig = /* @__PURE__ */ __name((config) => {
     httpAuthSchemes: config?.httpAuthSchemes ?? [
       {
         schemeId: "aws.auth#sigv4",
-        identityProvider: /* @__PURE__ */ __name((ipc) => ipc.getIdentityProvider("aws.auth#sigv4"), "identityProvider"),
+        identityProvider: (ipc) => ipc.getIdentityProvider("aws.auth#sigv4"),
         signer: new AwsSdkSigV4Signer()
       },
       {
         schemeId: "aws.auth#sigv4a",
-        identityProvider: /* @__PURE__ */ __name((ipc) => ipc.getIdentityProvider("aws.auth#sigv4a"), "identityProvider"),
+        identityProvider: (ipc) => ipc.getIdentityProvider("aws.auth#sigv4a"),
         signer: new AwsSdkSigV4ASigner()
       }
     ],
@@ -26314,12 +25622,12 @@ var getRuntimeConfig = /* @__PURE__ */ __name((config) => {
     utf8Decoder: config?.utf8Decoder ?? fromUtf8,
     utf8Encoder: config?.utf8Encoder ?? toUtf8
   };
-}, "getRuntimeConfig");
+};
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/runtimeConfig.browser.js
-var getRuntimeConfig2 = /* @__PURE__ */ __name((config) => {
+var getRuntimeConfig2 = (config) => {
   const defaultsMode = resolveDefaultsModeConfig(config);
-  const defaultConfigProvider = /* @__PURE__ */ __name(() => defaultsMode().then(loadConfigsForDefaultMode), "defaultConfigProvider");
+  const defaultConfigProvider = () => defaultsMode().then(loadConfigsForDefaultMode);
   const clientSharedValues = getRuntimeConfig(config);
   return {
     ...clientSharedValues,
@@ -26342,11 +25650,11 @@ var getRuntimeConfig2 = /* @__PURE__ */ __name((config) => {
     useDualstackEndpoint: config?.useDualstackEndpoint ?? (() => Promise.resolve(DEFAULT_USE_DUALSTACK_ENDPOINT)),
     useFipsEndpoint: config?.useFipsEndpoint ?? (() => Promise.resolve(DEFAULT_USE_FIPS_ENDPOINT))
   };
-}, "getRuntimeConfig");
+};
 
 // ../../node_modules/@aws-sdk/region-config-resolver/dist-es/extensions/index.js
-var getAwsRegionExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
-  let runtimeConfigRegion = /* @__PURE__ */ __name(async () => {
+var getAwsRegionExtensionConfiguration = (runtimeConfig) => {
+  let runtimeConfigRegion = async () => {
     if (runtimeConfig.region === void 0) {
       throw new Error("Region is missing from runtimeConfig");
     }
@@ -26355,7 +25663,7 @@ var getAwsRegionExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) 
       return region;
     }
     return region();
-  }, "runtimeConfigRegion");
+  };
   return {
     setRegion(region) {
       runtimeConfigRegion = region;
@@ -26364,15 +25672,15 @@ var getAwsRegionExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) 
       return runtimeConfigRegion;
     }
   };
-}, "getAwsRegionExtensionConfiguration");
-var resolveAwsRegionExtensionConfiguration = /* @__PURE__ */ __name((awsRegionExtensionConfiguration) => {
+};
+var resolveAwsRegionExtensionConfiguration = (awsRegionExtensionConfiguration) => {
   return {
     region: awsRegionExtensionConfiguration.region()
   };
-}, "resolveAwsRegionExtensionConfiguration");
+};
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/auth/httpAuthExtensionConfiguration.js
-var getHttpAuthExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) => {
+var getHttpAuthExtensionConfiguration = (runtimeConfig) => {
   const _httpAuthSchemes = runtimeConfig.httpAuthSchemes;
   let _httpAuthSchemeProvider = runtimeConfig.httpAuthSchemeProvider;
   let _credentials = runtimeConfig.credentials;
@@ -26401,18 +25709,18 @@ var getHttpAuthExtensionConfiguration = /* @__PURE__ */ __name((runtimeConfig) =
       return _credentials;
     }
   };
-}, "getHttpAuthExtensionConfiguration");
-var resolveHttpAuthRuntimeConfig = /* @__PURE__ */ __name((config) => {
+};
+var resolveHttpAuthRuntimeConfig = (config) => {
   return {
     httpAuthSchemes: config.httpAuthSchemes(),
     httpAuthSchemeProvider: config.httpAuthSchemeProvider(),
     credentials: config.credentials()
   };
-}, "resolveHttpAuthRuntimeConfig");
+};
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/runtimeExtensions.js
-var asPartial = /* @__PURE__ */ __name((t2) => t2, "asPartial");
-var resolveRuntimeExtensions = /* @__PURE__ */ __name((runtimeConfig, extensions) => {
+var asPartial = (t2) => t2;
+var resolveRuntimeExtensions = (runtimeConfig, extensions) => {
   const extensionConfiguration = {
     ...asPartial(getAwsRegionExtensionConfiguration(runtimeConfig)),
     ...asPartial(getDefaultExtensionConfiguration(runtimeConfig)),
@@ -26427,13 +25735,10 @@ var resolveRuntimeExtensions = /* @__PURE__ */ __name((runtimeConfig, extensions
     ...resolveHttpHandlerRuntimeConfig(extensionConfiguration),
     ...resolveHttpAuthRuntimeConfig(extensionConfiguration)
   };
-}, "resolveRuntimeExtensions");
+};
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/S3Client.js
 var S3Client = class extends Client {
-  static {
-    __name(this, "S3Client");
-  }
   config;
   constructor(...[configuration]) {
     const _config_0 = getRuntimeConfig2(configuration || {});
@@ -26458,10 +25763,10 @@ var S3Client = class extends Client {
     this.middlewareStack.use(getRecursionDetectionPlugin(this.config));
     this.middlewareStack.use(getHttpAuthSchemeEndpointRuleSetPlugin(this.config, {
       httpAuthSchemeParametersProvider: defaultS3HttpAuthSchemeParametersProvider,
-      identityProviderConfigProvider: /* @__PURE__ */ __name(async (config) => new DefaultIdentityProviderConfig({
+      identityProviderConfigProvider: async (config) => new DefaultIdentityProviderConfig({
         "aws.auth#sigv4": config.credentials,
         "aws.auth#sigv4a": config.credentials
-      }), "identityProviderConfigProvider")
+      })
     }));
     this.middlewareStack.use(getHttpSigningPlugin(this.config));
     this.middlewareStack.use(getValidateBucketNamePlugin(this.config));
@@ -26487,9 +25792,6 @@ var AbortMultipartUploadCommand = class extends Command.classBuilder().ep({
     getThrow200ExceptionsPlugin(config)
   ];
 }).s("AmazonS3", "AbortMultipartUpload", {}).n("S3Client", "AbortMultipartUploadCommand").f(void 0, void 0).ser(se_AbortMultipartUploadCommand).de(de_AbortMultipartUploadCommand).build() {
-  static {
-    __name(this, "AbortMultipartUploadCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/middleware-ssec/dist-es/index.js
@@ -26532,18 +25834,17 @@ function ssecMiddleware(options) {
     });
   };
 }
-__name(ssecMiddleware, "ssecMiddleware");
 var ssecMiddlewareOptions = {
   name: "ssecMiddleware",
   step: "initialize",
   tags: ["SSE"],
   override: true
 };
-var getSsecPlugin = /* @__PURE__ */ __name((config) => ({
-  applyToStack: /* @__PURE__ */ __name((clientStack) => {
+var getSsecPlugin = (config) => ({
+  applyToStack: (clientStack) => {
     clientStack.add(ssecMiddleware(config), ssecMiddlewareOptions);
-  }, "applyToStack")
-}), "getSsecPlugin");
+  }
+});
 function isValidBase64EncodedSSECustomerKey(str, options) {
   const base64Regex = /^(?:[A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
   if (!base64Regex.test(str))
@@ -26555,7 +25856,6 @@ function isValidBase64EncodedSSECustomerKey(str, options) {
     return false;
   }
 }
-__name(isValidBase64EncodedSSECustomerKey, "isValidBase64EncodedSSECustomerKey");
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/CompleteMultipartUploadCommand.js
 var CompleteMultipartUploadCommand = class extends Command.classBuilder().ep({
@@ -26570,9 +25870,6 @@ var CompleteMultipartUploadCommand = class extends Command.classBuilder().ep({
     getSsecPlugin(config)
   ];
 }).s("AmazonS3", "CompleteMultipartUpload", {}).n("S3Client", "CompleteMultipartUploadCommand").f(CompleteMultipartUploadRequestFilterSensitiveLog, CompleteMultipartUploadOutputFilterSensitiveLog).ser(se_CompleteMultipartUploadCommand).de(de_CompleteMultipartUploadCommand).build() {
-  static {
-    __name(this, "CompleteMultipartUploadCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/CopyObjectCommand.js
@@ -26590,9 +25887,6 @@ var CopyObjectCommand = class extends Command.classBuilder().ep({
     getSsecPlugin(config)
   ];
 }).s("AmazonS3", "CopyObject", {}).n("S3Client", "CopyObjectCommand").f(CopyObjectRequestFilterSensitiveLog, CopyObjectOutputFilterSensitiveLog).ser(se_CopyObjectCommand).de(de_CopyObjectCommand).build() {
-  static {
-    __name(this, "CopyObjectCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/CreateMultipartUploadCommand.js
@@ -26608,9 +25902,6 @@ var CreateMultipartUploadCommand = class extends Command.classBuilder().ep({
     getSsecPlugin(config)
   ];
 }).s("AmazonS3", "CreateMultipartUpload", {}).n("S3Client", "CreateMultipartUploadCommand").f(CreateMultipartUploadRequestFilterSensitiveLog, CreateMultipartUploadOutputFilterSensitiveLog).ser(se_CreateMultipartUploadCommand).de(de_CreateMultipartUploadCommand).build() {
-  static {
-    __name(this, "CreateMultipartUploadCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/DeleteObjectCommand.js
@@ -26625,9 +25916,6 @@ var DeleteObjectCommand = class extends Command.classBuilder().ep({
     getThrow200ExceptionsPlugin(config)
   ];
 }).s("AmazonS3", "DeleteObject", {}).n("S3Client", "DeleteObjectCommand").f(void 0, void 0).ser(se_DeleteObjectCommand).de(de_DeleteObjectCommand).build() {
-  static {
-    __name(this, "DeleteObjectCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/GetObjectCommand.js
@@ -26648,9 +25936,6 @@ var GetObjectCommand = class extends Command.classBuilder().ep({
     getS3ExpiresMiddlewarePlugin(config)
   ];
 }).s("AmazonS3", "GetObject", {}).n("S3Client", "GetObjectCommand").f(GetObjectRequestFilterSensitiveLog, GetObjectOutputFilterSensitiveLog).ser(se_GetObjectCommand).de(de_GetObjectCommand).build() {
-  static {
-    __name(this, "GetObjectCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/HeadObjectCommand.js
@@ -26667,9 +25952,6 @@ var HeadObjectCommand = class extends Command.classBuilder().ep({
     getS3ExpiresMiddlewarePlugin(config)
   ];
 }).s("AmazonS3", "HeadObject", {}).n("S3Client", "HeadObjectCommand").f(HeadObjectRequestFilterSensitiveLog, HeadObjectOutputFilterSensitiveLog).ser(se_HeadObjectCommand).de(de_HeadObjectCommand).build() {
-  static {
-    __name(this, "HeadObjectCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/PutObjectCommand.js
@@ -26690,9 +25972,6 @@ var PutObjectCommand = class extends Command.classBuilder().ep({
     getSsecPlugin(config)
   ];
 }).s("AmazonS3", "PutObject", {}).n("S3Client", "PutObjectCommand").f(PutObjectRequestFilterSensitiveLog, PutObjectOutputFilterSensitiveLog).ser(se_PutObjectCommand).de(de_PutObjectCommand).build() {
-  static {
-    __name(this, "PutObjectCommand");
-  }
 };
 
 // ../../node_modules/@aws-sdk/client-s3/dist-es/commands/UploadPartCommand.js
@@ -26712,9 +25991,6 @@ var UploadPartCommand = class extends Command.classBuilder().ep({
     getSsecPlugin(config)
   ];
 }).s("AmazonS3", "UploadPart", {}).n("S3Client", "UploadPartCommand").f(UploadPartRequestFilterSensitiveLog, UploadPartOutputFilterSensitiveLog).ser(se_UploadPartCommand).de(de_UploadPartCommand).build() {
-  static {
-    __name(this, "UploadPartCommand");
-  }
 };
 
 // ../../functions/utils/storage/s3Client.js
@@ -26725,7 +26001,6 @@ function normalizeS3UserAgent(value) {
   }
   return value.trim();
 }
-__name(normalizeS3UserAgent, "normalizeS3UserAgent");
 function createS3Client(channel, options = {}) {
   const userAgent = normalizeS3UserAgent(channel.userAgent);
   const client = new S3Client({
@@ -26750,7 +26025,6 @@ function createS3Client(channel, options = {}) {
   }
   return client;
 }
-__name(createS3Client, "createS3Client");
 
 // ../../functions/api/manage/sysConfig/upload.js
 async function onRequest2(context) {
@@ -26806,7 +26080,6 @@ async function onRequest2(context) {
     });
   }
 }
-__name(onRequest2, "onRequest");
 async function getUploadConfig(db, env) {
   const settings = {};
   const settingsStr = await db.get("manage@sysConfig@upload");
@@ -27034,7 +26307,6 @@ async function getUploadConfig(db, env) {
   settings.fileFormat = normalizeUploadFormatConfig(settingsKV.fileFormat);
   return settings;
 }
-__name(getUploadConfig, "getUploadConfig");
 
 // ../../functions/api/manage/sysConfig/security.js
 var security_exports = {};
@@ -27052,7 +26324,6 @@ function generateSalt() {
   crypto.getRandomValues(array);
   return Array.from(array).map((b2) => b2.toString(16).padStart(2, "0")).join("");
 }
-__name(generateSalt, "generateSalt");
 function hexToBytes(hex) {
   const bytes = new Uint8Array(hex.length / 2);
   for (let i2 = 0; i2 < hex.length; i2 += 2) {
@@ -27060,11 +26331,9 @@ function hexToBytes(hex) {
   }
   return bytes;
 }
-__name(hexToBytes, "hexToBytes");
 function bufferToHex(buffer) {
   return Array.from(new Uint8Array(buffer)).map((b2) => b2.toString(16).padStart(2, "0")).join("");
 }
-__name(bufferToHex, "bufferToHex");
 async function hashPassword(password, salt = null) {
   if (!salt) {
     salt = generateSalt();
@@ -27091,7 +26360,6 @@ async function hashPassword(password, salt = null) {
   const hashHex = bufferToHex(derivedBits);
   return `${HASH_PREFIX_PBKDF2}${salt}$${hashHex}`;
 }
-__name(hashPassword, "hashPassword");
 async function hashPasswordSHA256(password, salt) {
   const encoder3 = new TextEncoder();
   const data = encoder3.encode(salt + password);
@@ -27099,15 +26367,12 @@ async function hashPasswordSHA256(password, salt) {
   const hashHex = bufferToHex(hashBuffer);
   return `${HASH_PREFIX_SHA256}${salt}$${hashHex}`;
 }
-__name(hashPasswordSHA256, "hashPasswordSHA256");
 function isHashed(password) {
   return typeof password === "string" && (password.startsWith(HASH_PREFIX_PBKDF2) || password.startsWith(HASH_PREFIX_SHA256));
 }
-__name(isHashed, "isHashed");
 function needsRehash(password) {
   return typeof password === "string" && password.startsWith(HASH_PREFIX_SHA256);
 }
-__name(needsRehash, "needsRehash");
 async function verifyPassword(inputPassword, storedPassword) {
   if (!storedPassword || !inputPassword) {
     return false;
@@ -27132,7 +26397,6 @@ async function verifyPassword(inputPassword, storedPassword) {
     return inputPassword === storedPassword;
   }
 }
-__name(verifyPassword, "verifyPassword");
 function timingSafeEqual(a2, b2) {
   if (a2.length !== b2.length) {
     return false;
@@ -27146,13 +26410,11 @@ function timingSafeEqual(a2, b2) {
   }
   return result === 0;
 }
-__name(timingSafeEqual, "timingSafeEqual");
 function generateSessionToken() {
   const array = new Uint8Array(32);
   crypto.getRandomValues(array);
   return Array.from(array).map((b2) => b2.toString(16).padStart(2, "0")).join("");
 }
-__name(generateSessionToken, "generateSessionToken");
 async function rehashIfNeeded(db, plainPassword, storedPassword, configPath) {
   if (!storedPassword || storedPassword.startsWith(HASH_PREFIX_PBKDF2) && !needsRehash(storedPassword)) {
     return;
@@ -27173,7 +26435,6 @@ async function rehashIfNeeded(db, plainPassword, storedPassword, configPath) {
     console.error(`Failed to rehash password at ${configPath}:`, e2);
   }
 }
-__name(rehashIfNeeded, "rehashIfNeeded");
 
 // ../../functions/utils/auth/sessionConfig.js
 var DEFAULT_SESSION_MAX_AGE_DAYS = 14;
@@ -27191,13 +26452,11 @@ function normalizeSessionMaxAgeDays(value) {
   }
   return normalizedDays;
 }
-__name(normalizeSessionMaxAgeDays, "normalizeSessionMaxAgeDays");
 function sessionMaxAgeDaysToTtl(days) {
   const normalizedDays = normalizeSessionMaxAgeDays(days);
   const ttl = normalizedDays * SECONDS_PER_DAY;
   return Math.min(ttl, MAX_KV_EXPIRATION_TTL);
 }
-__name(sessionMaxAgeDaysToTtl, "sessionMaxAgeDaysToTtl");
 
 // ../../functions/utils/auth/sessionManager.js
 var SESSION_PREFIX = "manage@session@";
@@ -27227,7 +26486,6 @@ async function createSession(env, authType, username = "") {
   const cookie = buildSessionCookie(cookieName, token, maxAge, secure);
   return { token, cookie };
 }
-__name(createSession, "createSession");
 async function validateSession(env, request, authType) {
   const cookieName = COOKIE_NAMES[authType] || "session";
   const token = getCookieValue(request, cookieName);
@@ -27253,7 +26511,6 @@ async function validateSession(env, request, authType) {
     return { valid: false };
   }
 }
-__name(validateSession, "validateSession");
 async function validateAnySession(env, request) {
   const adminResult = await validateSession(env, request, "admin");
   if (adminResult.valid) return adminResult;
@@ -27261,7 +26518,6 @@ async function validateAnySession(env, request) {
   if (userResult.valid) return userResult;
   return { valid: false };
 }
-__name(validateAnySession, "validateAnySession");
 async function destroySession(env, request, authType) {
   const securityConfig = await fetchSecurityConfig(env);
   const secure = securityConfig.access?.sessionSecure ?? false;
@@ -27285,7 +26541,6 @@ async function destroySession(env, request, authType) {
     return cookies;
   }
 }
-__name(destroySession, "destroySession");
 async function destroySessionsByAuthType(env, authType) {
   const db = getDatabase(env);
   let destroyed = 0;
@@ -27318,7 +26573,6 @@ async function destroySessionsByAuthType(env, authType) {
   }
   return destroyed;
 }
-__name(destroySessionsByAuthType, "destroySessionsByAuthType");
 function getCookieValue(request, name) {
   const cookieHeader = request.headers.get("Cookie");
   if (!cookieHeader) return null;
@@ -27326,7 +26580,6 @@ function getCookieValue(request, name) {
   const match2 = cookieHeader.match(regex);
   return match2 ? match2[2] : null;
 }
-__name(getCookieValue, "getCookieValue");
 function buildSessionCookie(name, token, maxAge, secure = false) {
   const parts = [
     `${name}=${token}`,
@@ -27340,7 +26593,6 @@ function buildSessionCookie(name, token, maxAge, secure = false) {
   }
   return parts.join("; ");
 }
-__name(buildSessionCookie, "buildSessionCookie");
 
 // ../../functions/api/manage/sysConfig/security.js
 async function onRequest3(context) {
@@ -27451,7 +26703,6 @@ async function onRequest3(context) {
     });
   }
 }
-__name(onRequest3, "onRequest");
 async function getSecurityConfig(db, env) {
   const settings = {};
   const settingsStr = await db.get("manage@sysConfig@security");
@@ -27515,7 +26766,6 @@ async function getSecurityConfig(db, env) {
   }
   return settings;
 }
-__name(getSecurityConfig, "getSecurityConfig");
 function normalizeImageTransformAllowedSizes(value) {
   if (value === void 0 || value === null || String(value).trim() === "") {
     return { value: "" };
@@ -27536,7 +26786,6 @@ function normalizeImageTransformAllowedSizes(value) {
   }
   return { value: normalized.join(",") };
 }
-__name(normalizeImageTransformAllowedSizes, "normalizeImageTransformAllowedSizes");
 function normalizeIpQueryParams(params) {
   if (!Array.isArray(params) || params.length === 0) {
     return [{ key: "ip", value: "{ip}" }];
@@ -27546,7 +26795,6 @@ function normalizeIpQueryParams(params) {
     value: param?.value || ""
   }));
 }
-__name(normalizeIpQueryParams, "normalizeIpQueryParams");
 function normalizeIpQueryResponseFields(fields) {
   if (!Array.isArray(fields)) {
     return [];
@@ -27556,7 +26804,6 @@ function normalizeIpQueryResponseFields(fields) {
     return field?.path || "";
   });
 }
-__name(normalizeIpQueryResponseFields, "normalizeIpQueryResponseFields");
 
 // ../../functions/api/manage/sysConfig/page.js
 var page_exports = {};
@@ -27600,7 +26847,6 @@ async function onRequest4(context) {
     });
   }
 }
-__name(onRequest4, "onRequest");
 async function getPageConfig(db, env) {
   const settings = {};
   const settingsStr = await db.get("manage@sysConfig@page");
@@ -27898,7 +27144,6 @@ async function getPageConfig(db, env) {
   }
   return settings;
 }
-__name(getPageConfig, "getPageConfig");
 function processAnnouncementInfo(settings, previousSettings) {
   const previousAnnouncement = Array.isArray(previousSettings.config) ? previousSettings.config.find((item) => item?.id === "announcement")?.value ?? "" : "";
   const nextAnnouncement = Array.isArray(settings.config) ? settings.config.find((item) => item?.id === "announcement")?.value ?? "" : "";
@@ -27913,7 +27158,6 @@ function processAnnouncementInfo(settings, previousSettings) {
   }
   return settings;
 }
-__name(processAnnouncementInfo, "processAnnouncementInfo");
 
 // ../../functions/api/manage/sysConfig/others.js
 var others_exports = {};
@@ -27941,7 +27185,6 @@ function isExpired2(expiresAt, now = /* @__PURE__ */ new Date()) {
   const currentTime = now instanceof Date ? now : new Date(now);
   return currentTime.getTime() > expiresDate.getTime();
 }
-__name(isExpired2, "isExpired");
 function filterAutoDeleteTokens(tokens, now = /* @__PURE__ */ new Date()) {
   const toDelete = [];
   const toKeep = [];
@@ -27954,7 +27197,6 @@ function filterAutoDeleteTokens(tokens, now = /* @__PURE__ */ new Date()) {
   }
   return { toDelete, toKeep };
 }
-__name(filterAutoDeleteTokens, "filterAutoDeleteTokens");
 
 // ../../functions/api/manage/apiTokens.js
 async function onRequest5(context) {
@@ -28028,7 +27270,6 @@ async function onRequest5(context) {
   }
   return new Response("Method not allowed", { status: 405 });
 }
-__name(onRequest5, "onRequest");
 async function getApiTokens(db) {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28068,7 +27309,6 @@ async function getApiTokens(db) {
   }));
   return { tokens: tokenList };
 }
-__name(getApiTokens, "getApiTokens");
 async function createApiToken(db, name, permissions, owner, expiresAt = null, autoDelete = false, type = "user") {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28104,7 +27344,6 @@ async function createApiToken(db, name, permissions, owner, expiresAt = null, au
     autoDelete: tokenData.autoDelete
   };
 }
-__name(createApiToken, "createApiToken");
 async function deleteApiToken(db, tokenId) {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28115,7 +27354,6 @@ async function deleteApiToken(db, tokenId) {
   await db.put("manage@sysConfig@security", JSON.stringify(settings));
   return { success: true, message: "Token \u5DF2\u5220\u9664" };
 }
-__name(deleteApiToken, "deleteApiToken");
 async function updateApiToken(db, tokenId, permissions, expiresAt = null, autoDelete = false) {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28133,20 +27371,17 @@ async function updateApiToken(db, tokenId, permissions, expiresAt = null, autoDe
     tokenId
   };
 }
-__name(updateApiToken, "updateApiToken");
 function generateApiToken() {
   const array = new Uint8Array(32);
   crypto.getRandomValues(array);
   const hex = Array.from(array).map((b2) => b2.toString(16).padStart(2, "0")).join("");
   return "imgbed_" + hex;
 }
-__name(generateApiToken, "generateApiToken");
 function generateTokenId() {
   const array = new Uint8Array(12);
   crypto.getRandomValues(array);
   return Array.from(array).map((b2) => b2.toString(16).padStart(2, "0")).join("");
 }
-__name(generateTokenId, "generateTokenId");
 async function getTokenPermissions(db, token) {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28158,7 +27393,6 @@ async function getTokenPermissions(db, token) {
   }
   return null;
 }
-__name(getTokenPermissions, "getTokenPermissions");
 async function getTokenData(db, token) {
   const settingsStr = await db.get("manage@sysConfig@security");
   const settings = settingsStr ? JSON.parse(settingsStr) : {};
@@ -28181,7 +27415,6 @@ async function getTokenData(db, token) {
   }
   return null;
 }
-__name(getTokenData, "getTokenData");
 
 // ../../functions/api/manage/sysConfig/others.js
 async function onRequest6(context) {
@@ -28243,7 +27476,6 @@ async function onRequest6(context) {
     });
   }
 }
-__name(onRequest6, "onRequest");
 async function getOthersConfig(db, env) {
   const settings = {};
   const settingsStr = await db.get("manage@sysConfig@others");
@@ -28285,7 +27517,6 @@ async function getOthersConfig(db, env) {
   };
   return settings;
 }
-__name(getOthersConfig, "getOthersConfig");
 
 // ../../functions/utils/mimeTypes.js
 var IMAGE_TYPES_BY_EXTENSION = /* @__PURE__ */ new Map([
@@ -28427,7 +27658,6 @@ var GENERIC_FILE_TYPES = /* @__PURE__ */ new Set([
 function normalizeMimeType(fileType) {
   return String(fileType || "").split(";", 1)[0].trim().toLowerCase();
 }
-__name(normalizeMimeType, "normalizeMimeType");
 function normalizeFileType(fileType) {
   const value = String(fileType || "").trim();
   const type = normalizeMimeType(value);
@@ -28435,28 +27665,23 @@ function normalizeFileType(fileType) {
   const separator = value.indexOf(";");
   return type + (separator === -1 ? "" : value.slice(separator));
 }
-__name(normalizeFileType, "normalizeFileType");
 function getFileExtension(fileName) {
   if (typeof fileName !== "string") return "";
   const match2 = /\.([^.\/\\]+)$/.exec(fileName.trim());
   return match2 ? match2[1].toLowerCase() : "";
 }
-__name(getFileExtension, "getFileExtension");
 function inferFileType(fileName) {
   return FILE_TYPES_BY_EXTENSION.get(getFileExtension(fileName)) || "";
 }
-__name(inferFileType, "inferFileType");
 function isExtValid(fileExt) {
   return typeof fileExt === "string" && VALID_FILE_EXTENSIONS.has(fileExt.toLowerCase());
 }
-__name(isExtValid, "isExtValid");
 function resolveFileExt(fileName, fileType = "application/octet-stream") {
   const extension = getFileExtension(fileName);
   if (isExtValid(extension)) return extension;
   const type = normalizeMimeType(fileType);
   return EXTENSIONS_BY_FILE_TYPE.get(type) || type.split("/")[1] || "bin";
 }
-__name(resolveFileExt, "resolveFileExt");
 function getFileTypeCategory(fileType) {
   const type = normalizeMimeType(fileType);
   for (const category of ["image", "video", "audio"]) {
@@ -28464,7 +27689,6 @@ function getFileTypeCategory(fileType) {
   }
   return "other";
 }
-__name(getFileTypeCategory, "getFileTypeCategory");
 function resolveFileType(fileName, clientType = "") {
   const type = normalizeFileType(clientType);
   if (type && !GENERIC_FILE_TYPES.has(normalizeMimeType(type))) {
@@ -28473,7 +27697,6 @@ function resolveFileType(fileName, clientType = "") {
   const inferred = inferFileType(fileName);
   return inferred || type || "application/octet-stream";
 }
-__name(resolveFileType, "resolveFileType");
 function matchesFileType(fileType, fileName, wantedTypes) {
   const type = normalizeMimeType(fileType);
   const wanted = Array.isArray(wantedTypes) ? wantedTypes : [];
@@ -28483,7 +27706,6 @@ function matchesFileType(fileType, fileName, wantedTypes) {
   const inferred = inferFileType(fileName);
   return Boolean(inferred) && wanted.some((t2) => inferred.includes(t2));
 }
-__name(matchesFileType, "matchesFileType");
 
 // ../../functions/utils/indexManager.js
 var INDEX_KEY = "manage@index";
@@ -28497,7 +27719,6 @@ function getIndexChunkSize(env) {
   const config = checkDatabaseConfig(env);
   return config.usingD1 ? INDEX_CHUNK_SIZE_D1 : INDEX_CHUNK_SIZE_KV;
 }
-__name(getIndexChunkSize, "getIndexChunkSize");
 async function addFileToIndex(context, fileId, metadata = null) {
   const { env } = context;
   const db = getDatabase(env);
@@ -28517,7 +27738,6 @@ async function addFileToIndex(context, fileId, metadata = null) {
     return { success: false, error: error.message };
   }
 }
-__name(addFileToIndex, "addFileToIndex");
 async function batchAddFilesToIndex(context, files, options = {}) {
   try {
     const { env } = context;
@@ -28560,7 +27780,6 @@ async function batchAddFilesToIndex(context, files, options = {}) {
     };
   }
 }
-__name(batchAddFilesToIndex, "batchAddFilesToIndex");
 async function removeFileFromIndex(context, fileId) {
   try {
     const operationId = await recordOperation(context, "remove", {
@@ -28573,7 +27792,6 @@ async function removeFileFromIndex(context, fileId) {
     return { success: false, error: error.message };
   }
 }
-__name(removeFileFromIndex, "removeFileFromIndex");
 async function batchRemoveFilesFromIndex(context, fileIds) {
   try {
     const operationId = await recordOperation(context, "batch_remove", {
@@ -28594,7 +27812,6 @@ async function batchRemoveFilesFromIndex(context, fileIds) {
     };
   }
 }
-__name(batchRemoveFilesFromIndex, "batchRemoveFilesFromIndex");
 async function moveFileInIndex(context, originalFileId, newFileId, newMetadata = null) {
   try {
     const { env } = context;
@@ -28621,7 +27838,6 @@ async function moveFileInIndex(context, originalFileId, newFileId, newMetadata =
     return { success: false, error: error.message };
   }
 }
-__name(moveFileInIndex, "moveFileInIndex");
 async function batchMoveFilesInIndex(context, moveOperations) {
   try {
     const { env } = context;
@@ -28663,7 +27879,6 @@ async function batchMoveFilesInIndex(context, moveOperations) {
     };
   }
 }
-__name(batchMoveFilesInIndex, "batchMoveFilesInIndex");
 async function mergeOperationsToIndex(context, options = {}) {
   const { request } = context;
   const { cleanupAfterMerge = true } = options;
@@ -28788,7 +28003,6 @@ async function mergeOperationsToIndex(context, options = {}) {
     };
   }
 }
-__name(mergeOperationsToIndex, "mergeOperationsToIndex");
 async function readIndex(context, options = {}) {
   try {
     const {
@@ -28980,7 +28194,6 @@ async function readIndex(context, options = {}) {
     };
   }
 }
-__name(readIndex, "readIndex");
 async function rebuildIndex(context, progressCallback = null) {
   const { env, waitUntil } = context;
   const db = getDatabase(env);
@@ -29046,7 +28259,6 @@ async function rebuildIndex(context, progressCallback = null) {
     };
   }
 }
-__name(rebuildIndex, "rebuildIndex");
 async function getIndexInfo(context, options = {}) {
   try {
     const index = await getIndex(context);
@@ -29091,7 +28303,6 @@ async function getIndexInfo(context, options = {}) {
     return null;
   }
 }
-__name(getIndexInfo, "getIndexInfo");
 var DAY_MS2 = 24 * 60 * 60 * 1e3;
 var DEFAULT_TREND_MAX_POINTS = 90;
 var MAX_TREND_POINTS = 366;
@@ -29101,14 +28312,12 @@ function incrementStat(stats, key) {
   const normalizedKey = normalizeTrendKey(key);
   stats[normalizedKey] = (stats[normalizedKey] || 0) + 1;
 }
-__name(incrementStat, "incrementStat");
 function normalizeChannel(channel) {
   if (channel === "TelegramNew") {
     return "Telegram";
   }
   return normalizeTrendKey(channel, "Telegraph");
 }
-__name(normalizeChannel, "normalizeChannel");
 function normalizeTrendKey(value, fallback = "Unknown") {
   if (typeof value === "string") {
     const trimmed = value.trim();
@@ -29119,7 +28328,6 @@ function normalizeTrendKey(value, fallback = "Unknown") {
   }
   return String(value);
 }
-__name(normalizeTrendKey, "normalizeTrendKey");
 function normalizeInteger(value, defaultValue, min, max) {
   const parsed = Number.parseInt(value, 10);
   if (!Number.isFinite(parsed)) {
@@ -29127,20 +28335,16 @@ function normalizeInteger(value, defaultValue, min, max) {
   }
   return Math.min(max, Math.max(min, parsed));
 }
-__name(normalizeInteger, "normalizeInteger");
 function getLocalDayNumber(timestamp, timezoneOffset) {
   return Math.floor((timestamp - timezoneOffset * 60 * 1e3) / DAY_MS2);
 }
-__name(getLocalDayNumber, "getLocalDayNumber");
 function getValidTimestamp(metadata) {
   const timestamp = Number(metadata?.TimeStamp);
   return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : null;
 }
-__name(getValidTimestamp, "getValidTimestamp");
 function formatTrendDay(dayNumber) {
   return new Date(dayNumber * DAY_MS2).toISOString().slice(0, 10);
 }
-__name(formatTrendDay, "formatTrendDay");
 function parseTrendDate(value) {
   if (typeof value !== "string") {
     return null;
@@ -29158,7 +28362,6 @@ function parseTrendDate(value) {
   }
   return Math.floor(date.getTime() / DAY_MS2);
 }
-__name(parseTrendDate, "parseTrendDate");
 function getTrendDayRange(files, timezoneOffset, options = {}) {
   let newestDay = null;
   let oldestDay = null;
@@ -29191,7 +28394,6 @@ function getTrendDayRange(files, timezoneOffset, options = {}) {
   }
   return { startDay: oldestDay, endDay: newestDay };
 }
-__name(getTrendDayRange, "getTrendDayRange");
 function buildTrendBucketLabels(startDay, endDay, bucketSizeDays, bucketCount) {
   const labels = [];
   for (let i2 = 0; i2 < bucketCount; i2++) {
@@ -29201,7 +28403,6 @@ function buildTrendBucketLabels(startDay, endDay, bucketSizeDays, bucketCount) {
   }
   return labels;
 }
-__name(buildTrendBucketLabels, "buildTrendBucketLabels");
 function createUploadTrendAccumulator(files, options) {
   const timezoneOffset = normalizeInteger(options.timezoneOffset, 0, -14 * 60, 14 * 60);
   const maxPoints = normalizeInteger(options.maxPoints, DEFAULT_TREND_MAX_POINTS, 7, MAX_TREND_POINTS);
@@ -29233,7 +28434,6 @@ function createUploadTrendAccumulator(files, options) {
     channelNameGroups: /* @__PURE__ */ new Map()
   };
 }
-__name(createUploadTrendAccumulator, "createUploadTrendAccumulator");
 function addUploadTrendPoint(accumulator, metadata, channel) {
   if (!accumulator.enabled) {
     return;
@@ -29252,7 +28452,6 @@ function addUploadTrendPoint(accumulator, metadata, channel) {
   addTrendGroupPoint(accumulator.channelGroups, channel, bucketIndex);
   addTrendGroupPoint(accumulator.channelNameGroups, channelName, bucketIndex);
 }
-__name(addUploadTrendPoint, "addUploadTrendPoint");
 function addTrendGroupPoint(groups, key, bucketIndex) {
   const normalizedKey = normalizeTrendKey(key);
   let entry = groups.get(normalizedKey);
@@ -29266,7 +28465,6 @@ function addTrendGroupPoint(groups, key, bucketIndex) {
   entry.total += 1;
   entry.buckets.set(bucketIndex, (entry.buckets.get(bucketIndex) || 0) + 1);
 }
-__name(addTrendGroupPoint, "addTrendGroupPoint");
 function buildTrendSeries(groups, bucketCount, seriesLimit) {
   const selectedEntries = selectTopTrendEntries(groups, seriesLimit);
   const selectedNames = new Set(selectedEntries.map(([name]) => name));
@@ -29300,7 +28498,6 @@ function buildTrendSeries(groups, bucketCount, seriesLimit) {
     limited: groups.size > selectedEntries.length
   };
 }
-__name(buildTrendSeries, "buildTrendSeries");
 function selectTopTrendEntries(groups, seriesLimit) {
   const topEntries = [];
   for (const entry of groups.entries()) {
@@ -29308,7 +28505,6 @@ function selectTopTrendEntries(groups, seriesLimit) {
   }
   return topEntries;
 }
-__name(selectTopTrendEntries, "selectTopTrendEntries");
 function insertTopTrendEntry(topEntries, candidate, seriesLimit) {
   let insertIndex = -1;
   for (let i2 = 0; i2 < topEntries.length; i2++) {
@@ -29328,14 +28524,12 @@ function insertTopTrendEntry(topEntries, candidate, seriesLimit) {
     topEntries.pop();
   }
 }
-__name(insertTopTrendEntry, "insertTopTrendEntry");
 function compareTrendEntry(left, right) {
   if (right[1].total !== left[1].total) {
     return right[1].total - left[1].total;
   }
   return left[0].localeCompare(right[0]);
 }
-__name(compareTrendEntry, "compareTrendEntry");
 function buildTrendSeriesData(entry, bucketCount) {
   const data = Array(bucketCount).fill(0);
   entry.buckets.forEach((count, bucketIndex) => {
@@ -29343,7 +28537,6 @@ function buildTrendSeriesData(entry, bucketCount) {
   });
   return data;
 }
-__name(buildTrendSeriesData, "buildTrendSeriesData");
 function finalizeUploadTrend(accumulator) {
   const emptyGroup = {
     series: [],
@@ -29381,7 +28574,6 @@ function finalizeUploadTrend(accumulator) {
     }
   };
 }
-__name(finalizeUploadTrend, "finalizeUploadTrend");
 async function getIndexMeta(context) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29413,13 +28605,11 @@ async function getIndexMeta(context) {
     };
   }
 }
-__name(getIndexMeta, "getIndexMeta");
 function generateOperationId() {
   const timestamp = Date.now();
   const random = Math.random().toString(36).substring(2, 9);
   return `${timestamp}_${random}`;
 }
-__name(generateOperationId, "generateOperationId");
 async function recordOperation(context, type, data) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29433,7 +28623,6 @@ async function recordOperation(context, type, data) {
   await db.put(operationKey, JSON.stringify(operation));
   return operationId;
 }
-__name(recordOperation, "recordOperation");
 async function getAllPendingOperations(context, lastOperationId = null) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29481,7 +28670,6 @@ async function getAllPendingOperations(context, lastOperationId = null) {
     isAll: isALL
   };
 }
-__name(getAllPendingOperations, "getAllPendingOperations");
 function applyAddOperation(index, data) {
   const { fileId, metadata } = data;
   const existingIndex = index.files.findIndex((file) => file.id === fileId);
@@ -29497,14 +28685,12 @@ function applyAddOperation(index, data) {
     return { added: true, updated: false };
   }
 }
-__name(applyAddOperation, "applyAddOperation");
 function applyRemoveOperation(index, data) {
   const { fileId } = data;
   const initialLength = index.files.length;
   index.files = index.files.filter((file) => file.id !== fileId);
   return index.files.length < initialLength;
 }
-__name(applyRemoveOperation, "applyRemoveOperation");
 function applyMoveOperation(index, data) {
   const { originalFileId, newFileId, metadata } = data;
   const originalIndex = index.files.findIndex((file) => file.id === originalFileId);
@@ -29517,7 +28703,6 @@ function applyMoveOperation(index, data) {
   };
   return true;
 }
-__name(applyMoveOperation, "applyMoveOperation");
 function applyBatchAddOperation(index, data) {
   const { files, options } = data;
   const { skipExisting = false } = options || {};
@@ -29549,7 +28734,6 @@ function applyBatchAddOperation(index, data) {
   }
   return { addedCount, updatedCount };
 }
-__name(applyBatchAddOperation, "applyBatchAddOperation");
 function applyBatchRemoveOperation(index, data) {
   const { fileIds } = data;
   const fileIdSet = new Set(fileIds);
@@ -29557,7 +28741,6 @@ function applyBatchRemoveOperation(index, data) {
   index.files = index.files.filter((file) => !fileIdSet.has(file.id));
   return initialLength - index.files.length;
 }
-__name(applyBatchRemoveOperation, "applyBatchRemoveOperation");
 function applyBatchMoveOperation(index, data) {
   const { operations } = data;
   let movedCount = 0;
@@ -29580,7 +28763,6 @@ function applyBatchMoveOperation(index, data) {
   }
   return movedCount;
 }
-__name(applyBatchMoveOperation, "applyBatchMoveOperation");
 async function cleanupOperations(context, operationIds, concurrency = 10) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29611,7 +28793,6 @@ async function cleanupOperations(context, operationIds, concurrency = 10) {
     console.error("Error cleaning up operations:", error);
   }
 }
-__name(cleanupOperations, "cleanupOperations");
 async function deleteAllOperations(context) {
   const { request, env } = context;
   const db = getDatabase(env);
@@ -29662,7 +28843,6 @@ async function deleteAllOperations(context) {
     console.error("Error deleting all operations:", error);
   }
 }
-__name(deleteAllOperations, "deleteAllOperations");
 async function getIndex(context) {
   const { waitUntil } = context;
   try {
@@ -29684,7 +28864,6 @@ async function getIndex(context) {
     success: false
   };
 }
-__name(getIndex, "getIndex");
 function extractDirectory(filePath) {
   const lastSlashIndex = filePath.lastIndexOf("/");
   if (lastSlashIndex === -1) {
@@ -29692,7 +28871,6 @@ function extractDirectory(filePath) {
   }
   return filePath.substring(0, lastSlashIndex + 1);
 }
-__name(extractDirectory, "extractDirectory");
 function buildTree(directories) {
   const root = {
     name: "/",
@@ -29729,14 +28907,13 @@ function buildTree(directories) {
       }
     }
   }
-  const sortChildren = /* @__PURE__ */ __name((node2) => {
+  const sortChildren = (node2) => {
     node2.children.sort((a2, b2) => a2.name.localeCompare(b2.name));
     node2.children.forEach(sortChildren);
-  }, "sortChildren");
+  };
   sortChildren(root);
   return root;
 }
-__name(buildTree, "buildTree");
 function insertFileInOrder(sortedFiles, fileItem) {
   const fileTimestamp = fileItem.metadata.TimeStamp || 0;
   if (sortedFiles.length === 0 || fileTimestamp >= (sortedFiles[0].metadata.TimeStamp || 0)) {
@@ -29760,7 +28937,6 @@ function insertFileInOrder(sortedFiles, fileItem) {
   }
   sortedFiles.splice(left, 0, fileItem);
 }
-__name(insertFileInOrder, "insertFileInOrder");
 async function promiseLimit(tasks, concurrency = BATCH_SIZE) {
   const results = [];
   const executing = [];
@@ -29783,7 +28959,6 @@ async function promiseLimit(tasks, concurrency = BATCH_SIZE) {
   await Promise.all(executing);
   return results;
 }
-__name(promiseLimit, "promiseLimit");
 async function saveChunkedIndex(context, index) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29831,7 +29006,6 @@ async function saveChunkedIndex(context, index) {
     return false;
   }
 }
-__name(saveChunkedIndex, "saveChunkedIndex");
 async function loadChunkedIndex(context) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29880,7 +29054,6 @@ async function loadChunkedIndex(context) {
     };
   }
 }
-__name(loadChunkedIndex, "loadChunkedIndex");
 async function clearChunkedIndex(context, onlyNonUsed = false) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29940,7 +29113,6 @@ async function clearChunkedIndex(context, onlyNonUsed = false) {
     return false;
   }
 }
-__name(clearChunkedIndex, "clearChunkedIndex");
 async function getIndexStorageStats(context) {
   const { env } = context;
   const db = getDatabase(env);
@@ -29985,7 +29157,6 @@ async function getIndexStorageStats(context) {
     };
   }
 }
-__name(getIndexStorageStats, "getIndexStorageStats");
 async function getDirectoryTree(context) {
   await mergeOperationsToIndex(context);
   const index = await getIndex(context);
@@ -30007,7 +29178,6 @@ async function getDirectoryTree(context) {
   const directories = Array.from(directorySet);
   return buildTree(directories);
 }
-__name(getDirectoryTree, "getDirectoryTree");
 
 // ../../functions/utils/sysConfig.js
 async function filterChannelsByQuota(context, channels) {
@@ -30040,7 +29210,6 @@ async function filterChannelsByQuota(context, channels) {
   }
   return result;
 }
-__name(filterChannelsByQuota, "filterChannelsByQuota");
 async function fetchUploadConfig(env, context = null) {
   try {
     const db = getDatabase(env);
@@ -30069,7 +29238,6 @@ async function fetchUploadConfig(env, context = null) {
     };
   }
 }
-__name(fetchUploadConfig, "fetchUploadConfig");
 async function fetchSecurityConfig(env, options = {}) {
   try {
     const db = getDatabase(env);
@@ -30105,7 +29273,6 @@ async function fetchSecurityConfig(env, options = {}) {
     };
   }
 }
-__name(fetchSecurityConfig, "fetchSecurityConfig");
 async function fetchPageConfig(env) {
   try {
     const db = getDatabase(env);
@@ -30116,7 +29283,6 @@ async function fetchPageConfig(env) {
     return { config: [] };
   }
 }
-__name(fetchPageConfig, "fetchPageConfig");
 async function fetchOthersConfig(env, options = {}) {
   try {
     const db = getDatabase(env);
@@ -30132,7 +29298,6 @@ async function fetchOthersConfig(env, options = {}) {
     };
   }
 }
-__name(fetchOthersConfig, "fetchOthersConfig");
 
 // ../../functions/utils/d1Schema.js
 var D1_SCHEMA_STATEMENTS = [
@@ -30265,7 +29430,6 @@ async function ensureD1Schema(env) {
     return false;
   }
 }
-__name(ensureD1Schema, "ensureD1Schema");
 
 // ../../functions/utils/middleware.js
 var disableTelemetry = false;
@@ -30285,7 +29449,6 @@ async function errorHandling(context) {
   }
   return context.next();
 }
-__name(errorHandling, "errorHandling");
 async function telemetryData(context) {
   const othersConfig2 = await fetchOthersConfig(context.env);
   disableTelemetry = !othersConfig2.telemetry.enabled;
@@ -30335,7 +29498,6 @@ async function telemetryData(context) {
   }
   return context.next();
 }
-__name(telemetryData, "telemetryData");
 async function checkDatabaseConfig2(context) {
   var env = context.env;
   var dbConfig = checkDatabaseConfig(env);
@@ -30359,7 +29521,6 @@ async function checkDatabaseConfig2(context) {
   }
   return await context.next();
 }
-__name(checkDatabaseConfig2, "checkDatabaseConfig");
 
 // ../../functions/+api/_middleware.js
 var onRequest7 = [checkDatabaseConfig2];
@@ -30377,7 +29538,6 @@ function withProjectHeaders(response, ResponseConstructor = Response) {
   result.headers.set("X-Powered-By", "SanyueQi");
   return result;
 }
-__name(withProjectHeaders, "withProjectHeaders");
 
 // ../../functions/_middleware.js
 async function onRequest8(context) {
@@ -30385,7 +29545,6 @@ async function onRequest8(context) {
   context.env.SERVER_RUNTIME = runtime === "node" || runtime === "worker" ? runtime : "pages";
   return withProjectHeaders(await context.next());
 }
-__name(onRequest8, "onRequest");
 
 // ../../functions/api/_middleware.js
 var middleware_exports3 = {};
@@ -30427,7 +29586,6 @@ async function validateApiToken(request, db, requiredPermission) {
   }
   return { valid: true };
 }
-__name(validateApiToken, "validateApiToken");
 
 // ../../functions/utils/auth/authCore.js
 var AUTH_SCOPE = {
@@ -30435,7 +29593,7 @@ var AUTH_SCOPE = {
   USER: "user",
   EITHER: "either"
 };
-var AUTHORIZED = /* @__PURE__ */ __name((authType) => ({ authorized: true, authType }), "AUTHORIZED");
+var AUTHORIZED = (authType) => ({ authorized: true, authType });
 var UNAUTHORIZED = { authorized: false, authType: null };
 async function checkAdmin({ env, request, adminConfigured }) {
   if (!adminConfigured) {
@@ -30447,7 +29605,6 @@ async function checkAdmin({ env, request, adminConfigured }) {
   }
   return null;
 }
-__name(checkAdmin, "checkAdmin");
 async function checkUser({ env, request, url, authCodeConfigured, userAuthCode }) {
   const adminSession = await validateSession(env, request, "admin");
   if (adminSession.valid) {
@@ -30468,7 +29625,6 @@ async function checkUser({ env, request, url, authCodeConfigured, userAuthCode }
   }
   return UNAUTHORIZED;
 }
-__name(checkUser, "checkUser");
 async function authenticate({
   env,
   request,
@@ -30499,7 +29655,6 @@ async function authenticate({
   if (adminResult?.authorized) return adminResult;
   return await checkUser(userCtx);
 }
-__name(authenticate, "authenticate");
 function extractAuthCode(url, request) {
   let authCode = url.searchParams.get("authCode");
   if (!authCode) {
@@ -30525,7 +29680,6 @@ function extractAuthCode(url, request) {
   }
   return authCode;
 }
-__name(extractAuthCode, "extractAuthCode");
 
 // ../../functions/api/manage/_middleware.js
 var DEFAULT_MANAGE_CACHE_CONTROL = "private, no-store, max-age=0";
@@ -30541,7 +29695,6 @@ function withDefaultCacheControl(response) {
     headers
   });
 }
-__name(withDefaultCacheControl, "withDefaultCacheControl");
 async function errorHandling2(context) {
   try {
     return withDefaultCacheControl(await context.next());
@@ -30555,7 +29708,6 @@ async function errorHandling2(context) {
     });
   }
 }
-__name(errorHandling2, "errorHandling");
 function UnauthorizedException(reason) {
   return new Response(reason, {
     status: 401,
@@ -30567,7 +29719,6 @@ function UnauthorizedException(reason) {
     }
   });
 }
-__name(UnauthorizedException, "UnauthorizedException");
 function extractRequiredPermission(pathname) {
   const path = pathname.toLowerCase().replace(/\/$/, "");
   if (path === "/api/manage/delete" || path.startsWith("/api/manage/delete/")) {
@@ -30578,7 +29729,6 @@ function extractRequiredPermission(pathname) {
   }
   return "manage";
 }
-__name(extractRequiredPermission, "extractRequiredPermission");
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, PUT, PATCH, OPTIONS",
@@ -30605,7 +29755,6 @@ async function authentication(context) {
   }
   return context.next();
 }
-__name(authentication, "authentication");
 var onRequest10 = [errorHandling2, authentication];
 
 // ../../functions/dav/_middleware.js
@@ -30639,7 +29788,6 @@ async function cors(context) {
     headers
   });
 }
-__name(cors, "cors");
 var onRequest11 = [cors, checkDatabaseConfig2];
 
 // ../../functions/file/_middleware.js
@@ -30676,7 +29824,6 @@ async function handleOptions(context) {
   }
   return context.next();
 }
-__name(handleOptions, "handleOptions");
 var onRequest14 = [checkDatabaseConfig2, handleOptions, errorHandling, telemetryData];
 
 // ../../functions/api/manage/batch/index/chunk.js
@@ -30701,7 +29848,6 @@ function jsonResponse(data, status = 200) {
     }
   });
 }
-__name(jsonResponse, "jsonResponse");
 function errorResponse(message, status = 400, details = null) {
   const responseData = { success: false, error: message };
   if (details) {
@@ -30709,7 +29855,6 @@ function errorResponse(message, status = 400, details = null) {
   }
   return jsonResponse(responseData, status);
 }
-__name(errorResponse, "errorResponse");
 async function calculateChecksum(data) {
   const text2 = JSON.stringify(data);
   const encoder3 = new TextEncoder();
@@ -30718,7 +29863,6 @@ async function calculateChecksum(data) {
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map((b2) => b2.toString(16).padStart(2, "0")).join("");
 }
-__name(calculateChecksum, "calculateChecksum");
 function calculateFallbackChecksum(data) {
   const text2 = JSON.stringify(data);
   const encoder3 = new TextEncoder();
@@ -30731,7 +29875,6 @@ function calculateFallbackChecksum(data) {
   }
   return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
 }
-__name(calculateFallbackChecksum, "calculateFallbackChecksum");
 function isValidSessionId(sessionId) {
   if (typeof sessionId !== "string" || sessionId.length === 0) {
     return false;
@@ -30742,7 +29885,6 @@ function isValidSessionId(sessionId) {
   const validPattern = /^[a-zA-Z0-9_-]+$/;
   return validPattern.test(sessionId);
 }
-__name(isValidSessionId, "isValidSessionId");
 function isValidChunkId(chunkId) {
   if (typeof chunkId !== "string" || chunkId.length === 0) {
     return false;
@@ -30750,14 +29892,12 @@ function isValidChunkId(chunkId) {
   const num = parseInt(chunkId, 10);
   return !isNaN(num) && num >= 0 && String(num) === chunkId;
 }
-__name(isValidChunkId, "isValidChunkId");
 function sanitizeString(str) {
   if (typeof str !== "string") {
     return str;
   }
   return str.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
 }
-__name(sanitizeString, "sanitizeString");
 function sanitizeObject(obj) {
   if (obj === null || obj === void 0) {
     return obj;
@@ -30777,7 +29917,6 @@ function sanitizeObject(obj) {
   }
   return obj;
 }
-__name(sanitizeObject, "sanitizeObject");
 function validateMetadata(metadata) {
   if (!metadata || typeof metadata !== "object") {
     return { valid: false, error: "metadata must be an object" };
@@ -30808,7 +29947,6 @@ function validateMetadata(metadata) {
   }
   return { valid: true };
 }
-__name(validateMetadata, "validateMetadata");
 function validateRecord(record, index) {
   if (!record || typeof record !== "object") {
     return { valid: false, error: `record[${index}] must be an object` };
@@ -30825,7 +29963,6 @@ function validateRecord(record, index) {
   }
   return { valid: true };
 }
-__name(validateRecord, "validateRecord");
 function validateRequestBody(body) {
   if (!body || typeof body !== "object") {
     return { valid: false, error: "Request body must be a JSON object" };
@@ -30856,7 +29993,6 @@ function validateRequestBody(body) {
   }
   return { valid: true };
 }
-__name(validateRequestBody, "validateRequestBody");
 async function onRequestPost(context) {
   const { request, env } = context;
   try {
@@ -30898,14 +30034,12 @@ async function onRequestPost(context) {
     return errorResponse(`Database write error: ${error.message}`, 500);
   }
 }
-__name(onRequestPost, "onRequestPost");
 async function onRequestOptions() {
   return new Response(null, {
     status: 204,
     headers: corsHeaders4
   });
 }
-__name(onRequestOptions, "onRequestOptions");
 async function onRequest15(context) {
   const { request } = context;
   if (request.method === "POST") {
@@ -30916,7 +30050,6 @@ async function onRequest15(context) {
   }
   return errorResponse("Method not allowed", 405);
 }
-__name(onRequest15, "onRequest");
 
 // ../../functions/api/manage/batch/index/config.js
 var config_exports = {};
@@ -30942,7 +30075,6 @@ function jsonResponse2(data, status = 200) {
     }
   });
 }
-__name(jsonResponse2, "jsonResponse");
 async function onRequestGet(context) {
   const { env } = context;
   try {
@@ -30957,18 +30089,15 @@ async function onRequestGet(context) {
     return jsonResponse2({ success: false, error: error.message }, 500);
   }
 }
-__name(onRequestGet, "onRequestGet");
 async function onRequestOptions2() {
   return new Response(null, { status: 204, headers: corsHeaders5 });
 }
-__name(onRequestOptions2, "onRequestOptions");
 async function onRequest16(context) {
   const { request } = context;
   if (request.method === "GET") return onRequestGet(context);
   if (request.method === "OPTIONS") return onRequestOptions2();
   return jsonResponse2({ success: false, error: "Method not allowed" }, 405);
 }
-__name(onRequest16, "onRequest");
 
 // ../../functions/api/manage/batch/index/finalize.js
 var finalize_exports = {};
@@ -30991,7 +30120,6 @@ function getIndexChunkSize2(env) {
   const config = checkDatabaseConfig(env);
   return config.usingD1 ? INDEX_CHUNK_SIZE_D13 : INDEX_CHUNK_SIZE_KV3;
 }
-__name(getIndexChunkSize2, "getIndexChunkSize");
 function jsonResponse3(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -31001,7 +30129,6 @@ function jsonResponse3(data, status = 200) {
     }
   });
 }
-__name(jsonResponse3, "jsonResponse");
 function errorResponse2(message, status = 400, details = null) {
   const responseData = { success: false, error: message };
   if (details) {
@@ -31009,7 +30136,6 @@ function errorResponse2(message, status = 400, details = null) {
   }
   return jsonResponse3(responseData, status);
 }
-__name(errorResponse2, "errorResponse");
 function isValidSessionId2(sessionId) {
   if (typeof sessionId !== "string" || sessionId.length === 0) {
     return false;
@@ -31020,7 +30146,6 @@ function isValidSessionId2(sessionId) {
   const validPattern = /^[a-zA-Z0-9_-]+$/;
   return validPattern.test(sessionId);
 }
-__name(isValidSessionId2, "isValidSessionId");
 function validateRequestBody2(body) {
   if (!body || typeof body !== "object") {
     return { valid: false, error: "Request body must be a JSON object" };
@@ -31041,7 +30166,6 @@ function validateRequestBody2(body) {
   }
   return { valid: true };
 }
-__name(validateRequestBody2, "validateRequestBody");
 async function readAllChunks(db, sessionId, totalChunks) {
   const chunks = [];
   const missingChunks = [];
@@ -31077,7 +30201,6 @@ async function readAllChunks(db, sessionId, totalChunks) {
   }
   return { success: true, chunks };
 }
-__name(readAllChunks, "readAllChunks");
 function assembleChunks(chunks) {
   chunks.sort((a2, b2) => a2.chunkId - b2.chunkId);
   const allFiles = [];
@@ -31086,7 +30209,6 @@ function assembleChunks(chunks) {
   }
   return allFiles;
 }
-__name(assembleChunks, "assembleChunks");
 async function saveIndex(db, files, env) {
   try {
     const chunkSize = getIndexChunkSize2(env);
@@ -31133,7 +30255,6 @@ async function saveIndex(db, files, env) {
     return { success: false, error: error.message };
   }
 }
-__name(saveIndex, "saveIndex");
 async function cleanupChunks(db, sessionId, totalChunks) {
   const deletePromises = [];
   for (let chunkId = 0; chunkId < totalChunks; chunkId++) {
@@ -31147,7 +30268,6 @@ async function cleanupChunks(db, sessionId, totalChunks) {
   await Promise.all(deletePromises);
   console.log(`Cleaned up ${totalChunks} temporary chunks for session ${sessionId}`);
 }
-__name(cleanupChunks, "cleanupChunks");
 async function cleanupOldIndexChunks(db, newChunkCount) {
   try {
     const oldMetaStr = await db.get(INDEX_META_KEY2);
@@ -31173,7 +30293,6 @@ async function cleanupOldIndexChunks(db, newChunkCount) {
     console.warn("Error cleaning up old index chunks:", error);
   }
 }
-__name(cleanupOldIndexChunks, "cleanupOldIndexChunks");
 async function onRequestPost2(context) {
   const { request, env } = context;
   try {
@@ -31231,14 +30350,12 @@ async function onRequestPost2(context) {
     return errorResponse2(`Server error: ${error.message}`, 500);
   }
 }
-__name(onRequestPost2, "onRequestPost");
 async function onRequestOptions3() {
   return new Response(null, {
     status: 204,
     headers: corsHeaders6
   });
 }
-__name(onRequestOptions3, "onRequestOptions");
 async function onRequest17(context) {
   const { request } = context;
   if (request.method === "POST") {
@@ -31249,7 +30366,6 @@ async function onRequest17(context) {
   }
   return errorResponse2("Method not allowed", 405);
 }
-__name(onRequest17, "onRequest");
 
 // ../../functions/api/manage/batch/restore/chunk.js
 var chunk_exports2 = {};
@@ -31298,7 +30414,6 @@ function stripSensitiveMetadata(metadata = {}) {
   const stripped = { ...metadata };
   return stripSensitiveMetadataInPlace(stripped);
 }
-__name(stripSensitiveMetadata, "stripSensitiveMetadata");
 function stripConfigDerivedMetadata(metadata = {}) {
   if (!metadata || typeof metadata !== "object") {
     return metadata;
@@ -31306,7 +30421,6 @@ function stripConfigDerivedMetadata(metadata = {}) {
   const stripped = { ...metadata };
   return stripConfigDerivedMetadataInPlace(stripped);
 }
-__name(stripConfigDerivedMetadata, "stripConfigDerivedMetadata");
 function cleanPersistedMetadata(metadata = {}) {
   if (!metadata || typeof metadata !== "object") {
     return metadata;
@@ -31314,7 +30428,6 @@ function cleanPersistedMetadata(metadata = {}) {
   const cleaned = { ...metadata };
   return cleanPersistedMetadataInPlace(cleaned);
 }
-__name(cleanPersistedMetadata, "cleanPersistedMetadata");
 function stripSensitiveMetadataInPlace(metadata = {}) {
   if (!metadata || typeof metadata !== "object") {
     return metadata;
@@ -31335,7 +30448,6 @@ function stripSensitiveMetadataInPlace(metadata = {}) {
   }
   return metadata;
 }
-__name(stripSensitiveMetadataInPlace, "stripSensitiveMetadataInPlace");
 function stripConfigDerivedMetadataInPlace(metadata = {}) {
   if (!metadata || typeof metadata !== "object") {
     return metadata;
@@ -31345,13 +30457,11 @@ function stripConfigDerivedMetadataInPlace(metadata = {}) {
   }
   return metadata;
 }
-__name(stripConfigDerivedMetadataInPlace, "stripConfigDerivedMetadataInPlace");
 function cleanPersistedMetadataInPlace(metadata = {}) {
   stripSensitiveMetadataInPlace(metadata);
   stripConfigDerivedMetadataInPlace(metadata);
   return metadata;
 }
-__name(cleanPersistedMetadataInPlace, "cleanPersistedMetadataInPlace");
 function stripUrlUserinfo(value) {
   try {
     const url = new URL(value);
@@ -31362,7 +30472,6 @@ function stripUrlUserinfo(value) {
     return "";
   }
 }
-__name(stripUrlUserinfo, "stripUrlUserinfo");
 
 // ../../functions/api/manage/batch/restore/chunk.js
 var corsHeaders7 = {
@@ -31380,7 +30489,6 @@ function jsonResponse4(data, status = 200) {
     }
   });
 }
-__name(jsonResponse4, "jsonResponse");
 function errorResponse3(message, status = 400, details = null) {
   const responseData = { success: false, error: message };
   if (details) {
@@ -31388,7 +30496,6 @@ function errorResponse3(message, status = 400, details = null) {
   }
   return jsonResponse4(responseData, status);
 }
-__name(errorResponse3, "errorResponse");
 async function onRequestPost3(context) {
   const { request, env } = context;
   try {
@@ -31469,14 +30576,12 @@ async function onRequestPost3(context) {
     return errorResponse3(`Server error: ${error.message}`, 500);
   }
 }
-__name(onRequestPost3, "onRequestPost");
 async function onRequestOptions4() {
   return new Response(null, {
     status: 204,
     headers: corsHeaders7
   });
 }
-__name(onRequestOptions4, "onRequestOptions");
 async function onRequest18(context) {
   const { request } = context;
   if (request.method === "POST") {
@@ -31487,7 +30592,6 @@ async function onRequest18(context) {
   }
   return errorResponse3("Method not allowed", 405);
 }
-__name(onRequest18, "onRequest");
 
 // ../../functions/api/manage/ai/tags.js
 var tags_exports = {};
@@ -31497,9 +30601,6 @@ __export(tags_exports, {
 
 // ../../functions/utils/apiResponse.js
 var APIError = class extends Error {
-  static {
-    __name(this, "APIError");
-  }
   constructor(code, message, status = 400, details) {
     super(message);
     this.code = code;
@@ -31513,16 +30614,13 @@ function json(data, status = 200) {
     headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" }
   });
 }
-__name(json, "json");
 function errorResult(error) {
   return error instanceof APIError ? { code: error.code, message: error.message, ...error.details ? { details: error.details } : {} } : { code: "INTERNAL_ERROR", message: "Operation failed. Please try again." };
 }
-__name(errorResult, "errorResult");
 function errorResponse4(error) {
   const result = errorResult(error);
   return json({ error: result, message: result.message }, error instanceof APIError ? error.status : 500);
 }
-__name(errorResponse4, "errorResponse");
 async function readBoundedBody(source, limit) {
   const length = source.headers.get("Content-Length");
   if (length && Number(length) > limit) throw new APIError("INPUT_TOO_LARGE", "Input exceeds the size limit.", 413);
@@ -31552,7 +30650,6 @@ async function readBoundedBody(source, limit) {
   }
   return bytes;
 }
-__name(readBoundedBody, "readBoundedBody");
 async function readJSON(request, limit = 64 * 1024) {
   try {
     const body = JSON.parse(new TextDecoder().decode(await readBoundedBody(request, limit)));
@@ -31563,7 +30660,6 @@ async function readJSON(request, limit = 64 * 1024) {
     throw new APIError("INVALID_INPUT", "Invalid JSON request.");
   }
 }
-__name(readJSON, "readJSON");
 
 // ../../functions/utils/tagHelpers.js
 function validateTag(tag) {
@@ -31572,7 +30668,6 @@ function validateTag(tag) {
   }
   return /^[\w\u4e00-\u9fa5\u3040-\u309f\u30a0-\u30ff\uac00-\ud7af-]+$/.test(tag);
 }
-__name(validateTag, "validateTag");
 function normalizeTags(tags) {
   if (!Array.isArray(tags)) {
     return [];
@@ -31580,7 +30675,6 @@ function normalizeTags(tags) {
   const normalized = tags.filter((tag) => tag && typeof tag === "string").map((tag) => tag.toLowerCase().trim()).filter((tag) => validateTag(tag));
   return [...new Set(normalized)];
 }
-__name(normalizeTags, "normalizeTags");
 function mergeTags(existingTags, newTags, action) {
   const existing = Array.isArray(existingTags) ? existingTags : [];
   const normalized = normalizeTags(newTags);
@@ -31596,7 +30690,6 @@ function mergeTags(existingTags, newTags, action) {
       throw new Error(`Invalid action: ${action}. Must be 'set', 'add', or 'remove'`);
   }
 }
-__name(mergeTags, "mergeTags");
 function filterTagsByPrefix(tags, prefix, limit = 20) {
   if (!Array.isArray(tags) || !prefix || typeof prefix !== "string") {
     return [];
@@ -31604,7 +30697,6 @@ function filterTagsByPrefix(tags, prefix, limit = 20) {
   const prefixLower = prefix.toLowerCase().trim();
   return tags.filter((tag) => tag.toLowerCase().startsWith(prefixLower)).slice(0, limit);
 }
-__name(filterTagsByPrefix, "filterTagsByPrefix");
 
 // ../../functions/utils/ai/capabilities.js
 var TAG_PROMPT_ID = "builtin.image-tags.v1";
@@ -31636,20 +30728,19 @@ var capabilities = {
 function assemblePrompt(definition, template, variables) {
   return template.replace(/\{(language|maxTags|preferredTags)\}/g, (_, key) => String(variables[key] ?? "")) + "\n" + definition.outputInstruction;
 }
-__name(assemblePrompt, "assemblePrompt");
 
 // ../../functions/utils/ai/config.js
 var AI_CONFIG_KEY = "manage@sysConfig@ai";
 var encoder = new TextEncoder();
-var fail = /* @__PURE__ */ __name((message) => {
+var fail = (message) => {
   throw new APIError("INVALID_CONFIG", message);
-}, "fail");
-var text = /* @__PURE__ */ __name((value, max = 200) => typeof value === "string" && value.length <= max ? value.trim() : fail("Invalid configuration text."), "text");
-var integer = /* @__PURE__ */ __name((value, min, max, fallback) => {
+};
+var text = (value, max = 200) => typeof value === "string" && value.length <= max ? value.trim() : fail("Invalid configuration text.");
+var integer = (value, min, max, fallback) => {
   value = value ?? fallback;
   if (!Number.isInteger(value) || value < min || value > max) fail(`Expected a number between ${min} and ${max}.`);
   return value;
-}, "integer");
+};
 function defaultAIConfig() {
   return {
     schemaVersion: 1,
@@ -31662,7 +30753,6 @@ function defaultAIConfig() {
     execution: { requestDeadlineMs: 25e3, providerTimeoutMs: 2e4, maxBatchSize: 3, concurrency: 2 }
   };
 }
-__name(defaultAIConfig, "defaultAIConfig");
 function validateProviderURL(value, env = {}) {
   let url;
   try {
@@ -31677,7 +30767,6 @@ function validateProviderURL(value, env = {}) {
   if (!["http:", "https:"].includes(url.protocol)) fail("Unsupported provider URL protocol.");
   return url.toString().replace(/\/$/, "");
 }
-__name(validateProviderURL, "validateProviderURL");
 function normalizeAIConfig(input, env = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) fail("Invalid AI settings.");
   const config = defaultAIConfig();
@@ -31691,7 +30780,6 @@ function normalizeAIConfig(input, env = {}) {
     ids.add(result);
     return result;
   }
-  __name(id, "id");
   config.providers = input.providers.map((provider) => {
     if (!provider || provider.protocol !== "openai-compatible") fail("Unsupported provider protocol.");
     if (provider.credential?.source && provider.credential.source !== "stored") fail("API Keys must be encrypted using AI_CONFIG_SECRET.");
@@ -31753,7 +30841,6 @@ function normalizeAIConfig(input, env = {}) {
   }
   return config;
 }
-__name(normalizeAIConfig, "normalizeAIConfig");
 async function getAIConfig(env) {
   const value = await getDatabase(env).get(AI_CONFIG_KEY);
   if (!value) return defaultAIConfig();
@@ -31763,11 +30850,9 @@ async function getAIConfig(env) {
     throw new APIError("INVALID_CONFIG", "Saved AI settings are invalid.", 503);
   }
 }
-__name(getAIConfig, "getAIConfig");
 function maskAPIKey(apiKey) {
   return apiKey.length > 6 ? `${apiKey.slice(0, 2)}******${apiKey.slice(-4)}` : "******";
 }
-__name(maskAPIKey, "maskAPIKey");
 function publicAIConfig(config, env) {
   return {
     ...config,
@@ -31781,21 +30866,17 @@ function publicAIConfig(config, env) {
     canStoreCredentials: typeof env.AI_CONFIG_SECRET === "string" && env.AI_CONFIG_SECRET.length >= 32
   };
 }
-__name(publicAIConfig, "publicAIConfig");
 function toBase642(bytes) {
   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
 }
-__name(toBase642, "toBase64");
 function fromBase642(value) {
   return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
 }
-__name(fromBase642, "fromBase64");
 async function masterKey(env) {
   if (typeof env.AI_CONFIG_SECRET !== "string" || env.AI_CONFIG_SECRET.length < 32) throw new APIError("CREDENTIAL_CONFIG", "Set AI_CONFIG_SECRET to at least 32 characters.", 503);
   const hash = await crypto.subtle.digest("SHA-256", encoder.encode(env.AI_CONFIG_SECRET));
   return crypto.subtle.importKey("raw", hash, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
-__name(masterKey, "masterKey");
 async function prepareAIConfig(input, old, env, temporary = false) {
   const config = normalizeAIConfig(input, env);
   for (const provider of config.providers) {
@@ -31825,7 +30906,6 @@ async function prepareAIConfig(input, old, env, temporary = false) {
   }
   return config;
 }
-__name(prepareAIConfig, "prepareAIConfig");
 async function resolveAPIKey(provider, env) {
   if (provider.credential.source !== "stored") throw new APIError("CREDENTIAL_CONFIG", "Enter the API Key in AI settings to encrypt it using AI_CONFIG_SECRET.", 503);
   if (provider.credential.temporaryKey) return provider.credential.temporaryKey;
@@ -31837,11 +30917,10 @@ async function resolveAPIKey(provider, env) {
     throw new APIError("CREDENTIAL_CONFIG", "Cannot decrypt the API Key. Check AI_CONFIG_SECRET or enter the Key again.", 503);
   }
 }
-__name(resolveAPIKey, "resolveAPIKey");
 
 // ../../functions/utils/ai/providers/openaiCompatible.js
 async function authenticationDetails(response, apiKey) {
-  const safeIdentifier = /* @__PURE__ */ __name((value2) => typeof value2 === "string" && /^[a-zA-Z0-9_.:-]{1,128}$/.test(value2) && !value2.includes(apiKey) ? value2 : "", "safeIdentifier");
+  const safeIdentifier = (value2) => typeof value2 === "string" && /^[a-zA-Z0-9_.:-]{1,128}$/.test(value2) && !value2.includes(apiKey) ? value2 : "";
   let value;
   if (response.headers.get("Content-Type")?.includes("application/json")) {
     try {
@@ -31856,7 +30935,6 @@ async function authenticationDetails(response, apiKey) {
   const requestId = safeIdentifier(response.headers.get("x-request-id")) || safeIdentifier(value?.request_id);
   return { ...code ? { code } : {}, ...type ? { type } : {}, ...requestId ? { requestId } : {} };
 }
-__name(authenticationDetails, "authenticationDetails");
 async function callOpenAICompatible({ provider, model, apiKey, prompt, image, signal, env, fetcher = fetch }) {
   const baseUrl = validateProviderURL(provider.baseUrl, env);
   const content = image ? [
@@ -31919,12 +30997,11 @@ async function callOpenAICompatible({ provider, model, apiKey, prompt, image, si
     outputTokens: Number.isFinite(usage.completion_tokens) ? usage.completion_tokens : null
   } : null };
 }
-__name(callOpenAICompatible, "callOpenAICompatible");
 
 // ../../functions/utils/ai/index.js
 function createAIContext(env, { config, fetcher } = {}) {
   let configPromise;
-  const load = /* @__PURE__ */ __name(() => configPromise ??= Promise.resolve(config ?? getAIConfig(env)), "load");
+  const load = () => configPromise ??= Promise.resolve(config ?? getAIConfig(env));
   const keyPromises = /* @__PURE__ */ new Map();
   return {
     getConfig: load,
@@ -31942,7 +31019,7 @@ function createAIContext(env, { config, fetcher } = {}) {
       const timeout = Math.min(settings.execution.providerTimeoutMs, deadlineAt - Date.now());
       if (timeout < 1e3) throw new APIError("TIMEOUT", "Request time budget exhausted. Retry this image.", 504);
       const controller = new AbortController();
-      const abort = /* @__PURE__ */ __name(() => controller.abort(), "abort");
+      const abort = () => controller.abort();
       if (signal?.aborted) abort();
       signal?.addEventListener("abort", abort, { once: true });
       const timer = setTimeout(abort, timeout);
@@ -31970,7 +31047,6 @@ function createAIContext(env, { config, fetcher } = {}) {
     }
   };
 }
-__name(createAIContext, "createAIContext");
 
 // ../../functions/utils/purgeCache.js
 var othersConfig = {};
@@ -31996,7 +31072,6 @@ async function purgeCFCache(env, cdnUrl) {
     console.error("Failed to purge CF cache:", error.message || error);
   }
 }
-__name(purgeCFCache, "purgeCFCache");
 async function purgeRandomFileListCache(origin, ...dirs) {
   try {
     const cache2 = caches.default;
@@ -32010,7 +31085,6 @@ async function purgeRandomFileListCache(origin, ...dirs) {
     console.error("Failed to clear randomFileList cache:", error);
   }
 }
-__name(purgeRandomFileListCache, "purgeRandomFileListCache");
 async function purgePublicFileListCache(origin, ...dirs) {
   try {
     const cache2 = caches.default;
@@ -32025,7 +31099,6 @@ async function purgePublicFileListCache(origin, ...dirs) {
     console.error("Failed to clear publicFileList cache:", error);
   }
 }
-__name(purgePublicFileListCache, "purgePublicFileListCache");
 
 // ../../functions/utils/tagService.js
 var encoder2 = new TextEncoder();
@@ -32034,13 +31107,11 @@ function validateFileId(fileId) {
     throw new APIError("INVALID_FILE", "Invalid file ID.");
   }
 }
-__name(validateFileId, "validateFileId");
 async function fileIdentity(metadata) {
   const fields = ["TimeStamp", "FileName", "FileType", "FileSizeBytes", "FileSize", "Channel", "ChannelName", "TgFileId", "S3FileKey", "HfFilePath", "WebDAVFilePath", "ExternalLink"];
   const bytes = await crypto.subtle.digest("SHA-256", encoder2.encode(JSON.stringify(fields.map((key) => metadata[key] ?? null))));
   return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
-__name(fileIdentity, "fileIdentity");
 function validateTagItems(items, { maxItems = 1e3, maxTags = 1e3, maxTagLength = 512 } = {}) {
   if (!Array.isArray(items) || !items.length || items.length > maxItems) throw new APIError("INVALID_INPUT", `Provide between 1 and ${maxItems} files.`);
   const ids = /* @__PURE__ */ new Set();
@@ -32053,7 +31124,6 @@ function validateTagItems(items, { maxItems = 1e3, maxTags = 1e3, maxTagLength =
     }
   }
 }
-__name(validateTagItems, "validateTagItems");
 async function applyTagItems(context, items, action = "add", limits = {}) {
   validateTagItems(items, limits);
   if (!["add", "set", "remove"].includes(action)) throw new APIError("INVALID_ACTION", "Use add, set or remove.");
@@ -32108,7 +31178,6 @@ async function applyTagItems(context, items, action = "add", limits = {}) {
     errors: results.filter((result) => !result.saved || result.indexPending).map((result) => ({ fileId: result.fileId, error: result.error?.message || "Tags saved; index synchronization needs retry." }))
   };
 }
-__name(applyTagItems, "applyTagItems");
 
 // ../../functions/api/manage/ai/tags.js
 var MAX_IMAGE_BYTES = 256 * 1024;
@@ -32169,14 +31238,12 @@ async function onRequest19(context) {
         }
       }
     }
-    __name(worker, "worker");
     await Promise.all(Array.from({ length: Math.min(items.length, config.execution.concurrency) }, worker));
     return json({ results }, results.every((item) => !item.error) ? 200 : 207);
   } catch (error) {
     return errorResponse4(error);
   }
 }
-__name(onRequest19, "onRequest");
 
 // ../../functions/api/manage/ai/test.js
 var test_exports = {};
@@ -32194,7 +31261,6 @@ async function onRequestPost4(context) {
     return errorResponse4(error);
   }
 }
-__name(onRequestPost4, "onRequestPost");
 
 // ../../functions/api/manage/batch/list.js
 var list_exports = {};
@@ -32218,11 +31284,9 @@ function jsonResponse5(data, status = 200) {
     }
   });
 }
-__name(jsonResponse5, "jsonResponse");
 function errorResponse5(message, status = 400) {
   return jsonResponse5({ success: false, error: message }, status);
 }
-__name(errorResponse5, "errorResponse");
 function isChunkedFileNeedingValue(metadata) {
   if (!metadata || !metadata.IsChunked) {
     return false;
@@ -32230,7 +31294,6 @@ function isChunkedFileNeedingValue(metadata) {
   const channel = metadata.Channel;
   return channel === "TelegramNew" || channel === "Discord";
 }
-__name(isChunkedFileNeedingValue, "isChunkedFileNeedingValue");
 async function onRequestGet2(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -32294,14 +31357,12 @@ async function onRequestGet2(context) {
     return errorResponse5(`Database read error: ${error.message}`, 500);
   }
 }
-__name(onRequestGet2, "onRequestGet");
 async function onRequestOptions5() {
   return new Response(null, {
     status: 204,
     headers: corsHeaders8
   });
 }
-__name(onRequestOptions5, "onRequestOptions");
 async function onRequest20(context) {
   const { request } = context;
   if (request.method === "GET") {
@@ -32312,7 +31373,6 @@ async function onRequest20(context) {
   }
   return errorResponse5("Method not allowed", 405);
 }
-__name(onRequest20, "onRequest");
 
 // ../../functions/api/manage/batch/settings.js
 var settings_exports = {};
@@ -32336,11 +31396,9 @@ function jsonResponse6(data, status = 200) {
     }
   });
 }
-__name(jsonResponse6, "jsonResponse");
 function errorResponse6(message, status = 400) {
   return jsonResponse6({ success: false, error: message }, status);
 }
-__name(errorResponse6, "errorResponse");
 function isIndexRelatedKey(key) {
   if (key === "manage@index") {
     return true;
@@ -32362,7 +31420,6 @@ function isIndexRelatedKey(key) {
   }
   return false;
 }
-__name(isIndexRelatedKey, "isIndexRelatedKey");
 function stripManagePrefix(key) {
   const prefix = "manage@";
   if (key.startsWith(prefix)) {
@@ -32370,7 +31427,6 @@ function stripManagePrefix(key) {
   }
   return key;
 }
-__name(stripManagePrefix, "stripManagePrefix");
 async function onRequestGet3(context) {
   const { env } = context;
   try {
@@ -32421,14 +31477,12 @@ async function onRequestGet3(context) {
     return errorResponse6(`Database read error: ${error.message}`, 500);
   }
 }
-__name(onRequestGet3, "onRequestGet");
 async function onRequestOptions6() {
   return new Response(null, {
     status: 204,
     headers: corsHeaders9
   });
 }
-__name(onRequestOptions6, "onRequestOptions");
 async function onRequest21(context) {
   const { request } = context;
   if (request.method === "GET") {
@@ -32439,7 +31493,6 @@ async function onRequest21(context) {
   }
   return errorResponse6("Method not allowed", 405);
 }
-__name(onRequest21, "onRequest");
 
 // ../../functions/api/manage/cusConfig/blockip.js
 var blockip_exports = {};
@@ -32480,7 +31533,6 @@ async function onRequest22(context) {
     return new Response("Add ip to block list failed", { status: 500 });
   }
 }
-__name(onRequest22, "onRequest");
 
 // ../../functions/api/manage/cusConfig/blockipList.js
 var blockipList_exports = {};
@@ -32514,7 +31566,6 @@ async function onRequest23(context) {
     return new Response("fetch block ip list failed", { status: 500 });
   }
 }
-__name(onRequest23, "onRequest");
 
 // ../../functions/api/manage/cusConfig/files.js
 var files_exports = {};
@@ -32591,7 +31642,6 @@ async function loadChannelConfig(db, env, logContext = "channel config") {
     return null;
   }
 }
-__name(loadChannelConfig, "loadChannelConfig");
 function findConfiguredChannel(uploadConfig, groupName, metadata = {}) {
   if (!uploadConfig) return null;
   const channels = uploadConfig[groupName]?.channels || [];
@@ -32603,14 +31653,12 @@ function findConfiguredChannel(uploadConfig, groupName, metadata = {}) {
   if (identityChannel) return identityChannel;
   return findLegacyTelegramEnvChannel(channels, groupName, metadata);
 }
-__name(findConfiguredChannel, "findConfiguredChannel");
 function findLegacyTelegramEnvChannel(channels, groupName, metadata = {}) {
   if (groupName === "telegram" && (metadata.Channel === "Telegram" || metadata.Channel === "TelegramNew")) {
     return channels.find((channel) => channel.name === "Telegram_env") || null;
   }
   return null;
 }
-__name(findLegacyTelegramEnvChannel, "findLegacyTelegramEnvChannel");
 function findChannelByPersistedIdentity(channels, groupName, metadata = {}) {
   const ruleGroups = CHANNEL_IDENTITY_RULES[groupName] || [];
   for (const fields of ruleGroups) {
@@ -32622,11 +31670,9 @@ function findChannelByPersistedIdentity(channels, groupName, metadata = {}) {
   }
   return null;
 }
-__name(findChannelByPersistedIdentity, "findChannelByPersistedIdentity");
 function hasAllMetadataFields(metadata, fields) {
   return fields.every(([, metadataKey]) => hasIdentityValue(metadata?.[metadataKey]));
 }
-__name(hasAllMetadataFields, "hasAllMetadataFields");
 function fieldsMatch(channel, metadata, fields) {
   return fields.every(([channelKey, metadataKey]) => {
     const channelValue = channel?.[channelKey];
@@ -32637,11 +31683,9 @@ function fieldsMatch(channel, metadata, fields) {
     return normalizeIdentityValue(channelValue, channelKey) === normalizeIdentityValue(metadataValue, metadataKey);
   });
 }
-__name(fieldsMatch, "fieldsMatch");
 function hasIdentityValue(value) {
   return value !== void 0 && value !== null && value !== "";
 }
-__name(hasIdentityValue, "hasIdentityValue");
 function normalizeIdentityValue(value, fieldName = "") {
   const text2 = String(value).trim();
   if (URL_IDENTITY_FIELDS.has(fieldName)) {
@@ -32652,12 +31696,10 @@ function normalizeIdentityValue(value, fieldName = "") {
   }
   return text2;
 }
-__name(normalizeIdentityValue, "normalizeIdentityValue");
 function normalizeBooleanIdentityValue(value) {
   if (typeof value === "boolean") return value ? "true" : "false";
   return String(value).trim().toLowerCase() === "true" ? "true" : "false";
 }
-__name(normalizeBooleanIdentityValue, "normalizeBooleanIdentityValue");
 function normalizeUrlIdentityValue(value) {
   try {
     const url = new URL(ensureUrlProtocol(value));
@@ -32673,14 +31715,12 @@ function normalizeUrlIdentityValue(value) {
     return value.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
   }
 }
-__name(normalizeUrlIdentityValue, "normalizeUrlIdentityValue");
 function ensureUrlProtocol(value) {
   if (/^[a-z][a-z\d+.-]*:\/\//i.test(value)) {
     return value;
   }
   return `https://${value}`;
 }
-__name(ensureUrlProtocol, "ensureUrlProtocol");
 
 // ../../functions/utils/metadata/metadataView.js
 async function createMetadataViewContext(db, env) {
@@ -32690,7 +31730,6 @@ async function createMetadataViewContext(db, env) {
     uploadConfig: await loadChannelConfig(db, env, "metadata view")
   };
 }
-__name(createMetadataViewContext, "createMetadataViewContext");
 async function buildFileMetadataForManagement(db, env, metadata = {}, viewContext = null) {
   const context = viewContext || await createMetadataViewContext(db, env);
   const view = stripConfigDerivedMetadata(stripSensitiveMetadata(metadata));
@@ -32699,14 +31738,12 @@ async function buildFileMetadataForManagement(db, env, metadata = {}, viewContex
   enrichWebDAVMetadata(context, metadata, view);
   return view;
 }
-__name(buildFileMetadataForManagement, "buildFileMetadataForManagement");
 async function serializeFileRecordForManagement(db, env, file, viewContext = null) {
   return {
     name: file.id || file.name,
     metadata: await buildFileMetadataForManagement(db, env, file.metadata, viewContext)
   };
 }
-__name(serializeFileRecordForManagement, "serializeFileRecordForManagement");
 function enrichS3Metadata(context, sourceMetadata, view) {
   if (sourceMetadata?.Channel !== "S3") return;
   try {
@@ -32731,7 +31768,6 @@ function enrichS3Metadata(context, sourceMetadata, view) {
     console.warn("Failed to enrich S3 metadata:", error.message);
   }
 }
-__name(enrichS3Metadata, "enrichS3Metadata");
 function enrichHuggingFaceMetadata(context, sourceMetadata, view) {
   if (sourceMetadata?.Channel !== "HuggingFace") return;
   try {
@@ -32744,7 +31780,6 @@ function enrichHuggingFaceMetadata(context, sourceMetadata, view) {
     console.warn("Failed to enrich HuggingFace metadata:", error.message);
   }
 }
-__name(enrichHuggingFaceMetadata, "enrichHuggingFaceMetadata");
 function enrichWebDAVMetadata(context, sourceMetadata, view) {
   if (sourceMetadata?.Channel !== "WebDAV") return;
   try {
@@ -32757,7 +31792,6 @@ function enrichWebDAVMetadata(context, sourceMetadata, view) {
     console.warn("Failed to enrich WebDAV metadata:", error.message);
   }
 }
-__name(enrichWebDAVMetadata, "enrichWebDAVMetadata");
 function buildS3Location(credentials, key) {
   const endpointHost = stripEndpointProtocol(credentials.endpoint);
   if (!endpointHost || !credentials.bucketName || !key) return "";
@@ -32766,16 +31800,13 @@ function buildS3Location(credentials, key) {
   }
   return `https://${credentials.bucketName}.${endpointHost}/${key}`;
 }
-__name(buildS3Location, "buildS3Location");
 function buildCdnFileUrl(cdnDomain, key) {
   if (!cdnDomain || !key) return "";
   return `${String(cdnDomain).replace(/\/+$/, "")}/${key}`;
 }
-__name(buildCdnFileUrl, "buildCdnFileUrl");
 function stripEndpointProtocol(endpoint) {
   return String(endpoint || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 }
-__name(stripEndpointProtocol, "stripEndpointProtocol");
 
 // ../../functions/api/manage/cusConfig/files.js
 async function onRequest24(context) {
@@ -32810,7 +31841,6 @@ async function onRequest24(context) {
     headers: { "Content-Type": "application/json" }
   });
 }
-__name(onRequest24, "onRequest");
 
 // ../../functions/api/manage/cusConfig/list.js
 var list_exports2 = {};
@@ -32847,7 +31877,6 @@ async function onRequest25(context) {
     headers: { "Content-Type": "application/json" }
   });
 }
-__name(onRequest25, "onRequest");
 function dealByIP(data) {
   const groups = /* @__PURE__ */ new Map();
   for (const item of data) {
@@ -32866,7 +31895,6 @@ function dealByIP(data) {
   }
   return Array.from(groups.values());
 }
-__name(dealByIP, "dealByIP");
 
 // ../../functions/api/manage/cusConfig/whiteip.js
 var whiteip_exports = {};
@@ -32907,7 +31935,6 @@ async function onRequest26(context) {
     return new Response("delete ip from block ip list failed", { status: 500 });
   }
 }
-__name(onRequest26, "onRequest");
 
 // ../../functions/api/manage/dedup/scan.js
 var scan_exports = {};
@@ -32915,9 +31942,6 @@ __export(scan_exports, {
   onRequest: () => onRequest27
 });
 var ScanTimeoutError = class extends Error {
-  static {
-    __name(this, "ScanTimeoutError");
-  }
   constructor() {
     super("scan time budget exceeded");
     this.name = "ScanTimeoutError";
@@ -32940,11 +31964,9 @@ async function withDeadline(run, deadline) {
     clearTimeout(timer);
   }
 }
-__name(withDeadline, "withDeadline");
 function timestampOrUnknown(value) {
   return Number.isFinite(value) && value > 0 ? value : null;
 }
-__name(timestampOrUnknown, "timestampOrUnknown");
 async function readBounded(body, cap, deadline) {
   const reader = body.getReader();
   const chunks = [];
@@ -32969,7 +31991,6 @@ async function readBounded(body, cap, deadline) {
     });
   }
 }
-__name(readBounded, "readBounded");
 async function readRecordBytes(env, fileId, meta, maxFileBytes, deadline) {
   if (meta.Channel === "CloudflareR2" && env.img_r2?.get) {
     let pending;
@@ -32994,7 +32015,6 @@ async function readRecordBytes(env, fileId, meta, maxFileBytes, deadline) {
   }
   return null;
 }
-__name(readRecordBytes, "readRecordBytes");
 async function onRequest27(context) {
   const { request, env } = context;
   if (env?.SERVER_RUNTIME !== "node") {
@@ -33197,7 +32217,6 @@ async function onRequest27(context) {
     headers: { "content-type": "application/json" }
   });
 }
-__name(onRequest27, "onRequest");
 
 // ../../functions/api/manage/delete/batch.js
 var batch_exports = {};
@@ -33225,7 +32244,6 @@ function normalizeBatchFileIds(values, maxBatchSize) {
   }
   return normalized;
 }
-__name(normalizeBatchFileIds, "normalizeBatchFileIds");
 async function mapConcurrent(values, concurrency, operation) {
   const results = new Array(values.length);
   if (values.length === 0) return results;
@@ -33243,7 +32261,6 @@ async function mapConcurrent(values, concurrency, operation) {
   await Promise.all(workers);
   return results;
 }
-__name(mapConcurrent, "mapConcurrent");
 
 // ../../functions/api/manage/delete/[[path]].js
 var path_exports = {};
@@ -33259,9 +32276,6 @@ __export(path_exports, {
 var DELETE_RATE_LIMIT_RETRIES = 2;
 var MAX_DELETE_RETRY_AFTER_SECONDS = 5;
 var DiscordAPI = class {
-  static {
-    __name(this, "DiscordAPI");
-  }
   constructor(botToken) {
     this.botToken = botToken;
     this.baseURL = "https://discord.com/api/v10";
@@ -33444,9 +32458,6 @@ var DiscordAPI = class {
 
 // ../../functions/utils/storage/huggingfaceAPI.js
 var HuggingFaceAPI = class {
-  static {
-    __name(this, "HuggingFaceAPI");
-  }
   constructor(token, repo, isPrivate = false) {
     this.token = token;
     this.repo = repo;
@@ -33932,7 +32943,6 @@ async function resolveS3Credentials(db, env, metadata = {}) {
     key: metadata.S3FileKey
   });
 }
-__name(resolveS3Credentials, "resolveS3Credentials");
 async function resolveTelegramCredentials(db, env, metadata = {}) {
   const channel = await loadConfiguredChannel(db, env, "telegram", metadata);
   if (channel) {
@@ -33951,7 +32961,6 @@ async function resolveTelegramCredentials(db, env, metadata = {}) {
     fileId: metadata.TgFileId
   });
 }
-__name(resolveTelegramCredentials, "resolveTelegramCredentials");
 async function resolveDiscordCredentials(db, env, metadata = {}) {
   const channel = await loadConfiguredChannel(db, env, "discord", metadata);
   if (channel) {
@@ -33970,7 +32979,6 @@ async function resolveDiscordCredentials(db, env, metadata = {}) {
     messageId: metadata.DiscordMessageId
   });
 }
-__name(resolveDiscordCredentials, "resolveDiscordCredentials");
 async function resolveHuggingFaceCredentials(db, env, metadata = {}) {
   const channel = await loadConfiguredChannel(db, env, "huggingface", metadata);
   if (channel) {
@@ -33989,7 +32997,6 @@ async function resolveHuggingFaceCredentials(db, env, metadata = {}) {
     filePath: metadata.HfFilePath
   });
 }
-__name(resolveHuggingFaceCredentials, "resolveHuggingFaceCredentials");
 async function resolveWebDAVCredentials(db, env, metadata = {}) {
   const channel = await loadConfiguredChannel(db, env, "webdav", metadata);
   if (channel) {
@@ -34014,19 +33021,16 @@ async function resolveWebDAVCredentials(db, env, metadata = {}) {
     filePath: metadata.WebDAVFilePath
   });
 }
-__name(resolveWebDAVCredentials, "resolveWebDAVCredentials");
 async function loadConfiguredChannel(db, env, groupName, metadata = {}) {
   const uploadConfig = await loadChannelConfig(db, env, `${groupName} credentials`);
   return findConfiguredChannel(uploadConfig, groupName, metadata);
 }
-__name(loadConfiguredChannel, "loadConfiguredChannel");
 function missingCredentials(fields) {
   return {
     source: "missing",
     ...fields
   };
 }
-__name(missingCredentials, "missingCredentials");
 
 // ../../functions/api/manage/delete/[[path]].js
 var corsHeaders10 = {
@@ -34052,7 +33056,7 @@ async function onRequest28(context) {
       const requestBudget = createDeleteRequestBudget(env, 0);
       const deferredFiles = [];
       if (requestBudget) requestBudget.deferChunked = true;
-      const deleteListedFile = /* @__PURE__ */ __name(async (file, expectedValue) => {
+      const deleteListedFile = async (file, expectedValue) => {
         const fileId = file.name;
         const cdnUrl = `https://${url.hostname}/file/${fileId}`;
         const result = await deleteFile(env, fileId, cdnUrl, url, { requestBudget, expectedValue });
@@ -34069,7 +33073,7 @@ async function onRequest28(context) {
         } else {
           failedFiles.push(fileId);
         }
-      }, "deleteListedFile");
+      };
       while (folderQueue.length > 0) {
         const currentFolder = folderQueue.shift();
         const listUrl = new URL(`${url.origin}/api/manage/list?count=-1&dir=${currentFolder.path}`);
@@ -34144,7 +33148,6 @@ async function onRequest28(context) {
     });
   }
 }
-__name(onRequest28, "onRequest");
 async function deleteStoredFile(env, fileId, img, options = {}) {
   if (img.metadata?.Channel === "CloudflareR2") {
     const R2DataBase = env.img_r2;
@@ -34164,11 +33167,9 @@ async function deleteStoredFile(env, fileId, img, options = {}) {
   }
   return true;
 }
-__name(deleteStoredFile, "deleteStoredFile");
 function createDeleteRequestBudget(env, fileCount) {
   return env.SERVER_RUNTIME === "node" ? void 0 : { remaining: getSubrequestBudget(env) - fileCount };
 }
-__name(createDeleteRequestBudget, "createDeleteRequestBudget");
 async function deleteFile(env, fileId, cdnUrl, url, options = {}) {
   try {
     const db = getDatabase(env);
@@ -34210,7 +33211,6 @@ async function deleteFile(env, fileId, cdnUrl, url, options = {}) {
     return { deleted: false, existed: true };
   }
 }
-__name(deleteFile, "deleteFile");
 async function deleteS3File(env, img) {
   const db = getDatabase(env);
   const s3Credentials = await resolveS3Credentials(db, env, img.metadata);
@@ -34228,7 +33228,6 @@ async function deleteS3File(env, img) {
     return false;
   }
 }
-__name(deleteS3File, "deleteS3File");
 async function deleteDiscordFile(env, img, requestBudget) {
   const db = getDatabase(env);
   const discordCredentials = await resolveDiscordCredentials(db, env, img.metadata);
@@ -34269,14 +33268,12 @@ async function deleteDiscordFile(env, img, requestBudget) {
     if (requestBudget) requestBudget.remaining += reserved;
   }
 }
-__name(deleteDiscordFile, "deleteDiscordFile");
 function countStorageDeleteRequests(img) {
   if (img.metadata?.Channel === "Discord" && img.metadata?.IsChunked === true) {
     return Math.max(1, parseDiscordChunkMessageIds(img).length);
   }
   return 1;
 }
-__name(countStorageDeleteRequests, "countStorageDeleteRequests");
 function parseDiscordChunkMessageIds(img) {
   try {
     const chunks = JSON.parse(img.value);
@@ -34290,7 +33287,6 @@ function parseDiscordChunkMessageIds(img) {
     return [];
   }
 }
-__name(parseDiscordChunkMessageIds, "parseDiscordChunkMessageIds");
 async function deleteHuggingFaceFile(env, img) {
   const db = getDatabase(env);
   const hfCredentials = await resolveHuggingFaceCredentials(db, env, img.metadata);
@@ -34314,7 +33310,6 @@ async function deleteHuggingFaceFile(env, img) {
     return false;
   }
 }
-__name(deleteHuggingFaceFile, "deleteHuggingFaceFile");
 async function deleteWebDAVFile(env, img) {
   const filePath = img.metadata?.WebDAVFilePath;
   if (!filePath) {
@@ -34335,7 +33330,6 @@ async function deleteWebDAVFile(env, img) {
     return false;
   }
 }
-__name(deleteWebDAVFile, "deleteWebDAVFile");
 
 // ../../functions/api/manage/delete/batch.js
 var MAX_BATCH_SIZE = 500;
@@ -34379,14 +33373,12 @@ async function onRequest29(context) {
     return jsonResponse7({ success: false, error: error.message }, 400);
   }
 }
-__name(onRequest29, "onRequest");
 function jsonResponse7(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: { "Content-Type": "application/json", ...corsHeaders11 }
   });
 }
-__name(jsonResponse7, "jsonResponse");
 
 // ../../functions/api/manage/sysConfig/ai.js
 var ai_exports = {};
@@ -34408,7 +33400,6 @@ async function onRequest30(context) {
     return errorResponse4(error);
   }
 }
-__name(onRequest30, "onRequest");
 
 // ../../functions/api/manage/tags/apply.js
 var apply_exports = {};
@@ -34427,7 +33418,6 @@ async function onRequestPost5(context) {
     return errorResponse4(error);
   }
 }
-__name(onRequestPost5, "onRequestPost");
 
 // ../../functions/api/manage/tags/autocomplete.js
 var autocomplete_exports = {};
@@ -34508,7 +33498,6 @@ async function onRequest31(context) {
     });
   }
 }
-__name(onRequest31, "onRequest");
 
 // ../../functions/api/manage/tags/batch.js
 var batch_exports2 = {};
@@ -34528,7 +33517,6 @@ async function onRequestPost6(context) {
     return errorResponse4(error);
   }
 }
-__name(onRequestPost6, "onRequestPost");
 
 // ../../functions/api/auth/adminLogin.js
 var adminLogin_exports = {};
@@ -34588,7 +33576,6 @@ async function onRequestPost7(context) {
     }
   });
 }
-__name(onRequestPost7, "onRequestPost");
 
 // ../../functions/api/auth/login.js
 var login_exports = {};
@@ -34622,7 +33609,6 @@ async function onRequestPost8(context) {
     }
   });
 }
-__name(onRequestPost8, "onRequestPost");
 
 // ../../functions/api/auth/logout.js
 var logout_exports = {};
@@ -34649,7 +33635,6 @@ async function onRequestPost9(context) {
     headers
   });
 }
-__name(onRequestPost9, "onRequestPost");
 
 // ../../functions/api/auth/resetAuth.js
 var resetAuth_exports = {};
@@ -34702,7 +33687,6 @@ async function onRequestGet4(context) {
     });
   }
 }
-__name(onRequestGet4, "onRequestGet");
 
 // ../../functions/api/auth/sessionCheck.js
 var sessionCheck_exports = {};
@@ -34748,7 +33732,6 @@ async function onRequestGet5(context) {
     headers: { "Content-Type": "application/json" }
   });
 }
-__name(onRequestGet5, "onRequestGet");
 
 // ../../functions/api/bing/wallpaper/index.js
 var wallpaper_exports = {};
@@ -34780,7 +33763,6 @@ async function onRequest32(context) {
   const info = JSON.stringify(return_data);
   return new Response(info);
 }
-__name(onRequest32, "onRequest");
 
 // ../../functions/api/manage/expiry.js
 var expiry_exports = {};
@@ -34808,7 +33790,6 @@ async function resolveUploadExpiry(context) {
   }
   return resolveExpiresAt(fileExpiry, url.searchParams.get("expire"));
 }
-__name(resolveUploadExpiry, "resolveUploadExpiry");
 function isWebDAVInternalRequest(request, webDAVConfig) {
   const internalToken = webDAVConfig?.internalToken;
   const authHeader = request.headers.get("Authorization");
@@ -34818,11 +33799,9 @@ function isWebDAVInternalRequest(request, webDAVConfig) {
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : authHeader;
   return token === internalToken;
 }
-__name(isWebDAVInternalRequest, "isWebDAVInternalRequest");
 function usesExpiryMarkers(db) {
   return typeof db.listExpiredFiles !== "function";
 }
-__name(usesExpiryMarkers, "usesExpiryMarkers");
 async function trackFileExpiry(db, fileId, metadata) {
   const expiresAt = getExpiresAt(metadata);
   if (expiresAt === null || !usesExpiryMarkers(db)) {
@@ -34830,12 +33809,10 @@ async function trackFileExpiry(db, fileId, metadata) {
   }
   await db.put(buildExpiryMarkerKey(expiresAt, fileId), "");
 }
-__name(trackFileExpiry, "trackFileExpiry");
 function getCleanupBatchSize(env, usingMarkers) {
   const perFile = usingMarkers ? SUBREQUESTS_PER_FILE_KV : SUBREQUESTS_PER_FILE;
   return Math.max(1, Math.floor((getSubrequestBudget(env) - FIXED_SUBREQUESTS) / perFile));
 }
-__name(getCleanupBatchSize, "getCleanupBatchSize");
 async function listDueFiles(db, cutoff, limit) {
   if (!usesExpiryMarkers(db)) {
     const rows = await db.listExpiredFiles(cutoff, limit);
@@ -34852,7 +33829,6 @@ async function listDueFiles(db, cutoff, limit) {
   }
   return due;
 }
-__name(listDueFiles, "listDueFiles");
 async function confirmDue(db, item, cutoff) {
   if (!item.fileId) {
     await db.delete(item.markerKey);
@@ -34876,7 +33852,6 @@ async function confirmDue(db, item, cutoff) {
   }
   return { fileId: item.fileId, markerKey: item.markerKey, record, expiresAt };
 }
-__name(confirmDue, "confirmDue");
 async function deleteRecordIfUnchanged(db, target) {
   const timeStamp = target.record.metadata?.TimeStamp;
   if (!usesExpiryMarkers(db)) {
@@ -34892,7 +33867,6 @@ async function deleteRecordIfUnchanged(db, target) {
   await db.delete(target.fileId);
   return true;
 }
-__name(deleteRecordIfUnchanged, "deleteRecordIfUnchanged");
 async function deferRetry(db, target, now) {
   const retryAt = now + CLEANUP_RETRY_MS;
   try {
@@ -34909,7 +33883,6 @@ async function deferRetry(db, target, now) {
     console.warn(`Failed to defer cleanup of ${target.fileId}:`, error);
   }
 }
-__name(deferRetry, "deferRetry");
 async function cleanupExpiredFiles(context, { now = Date.now(), limit } = {}) {
   const { env } = context;
   const db = getDatabase(env);
@@ -34996,12 +33969,10 @@ async function cleanupExpiredFiles(context, { now = Date.now(), limit } = {}) {
   }
   return { deleted, failed, hasMore };
 }
-__name(cleanupExpiredFiles, "cleanupExpiredFiles");
 async function runExpiryCleanupJob(env, runtime, waitUntil, options = {}) {
   const context = { env: { ...env, SERVER_RUNTIME: runtime }, waitUntil };
   return await cleanupExpiredFiles(context, options);
 }
-__name(runExpiryCleanupJob, "runExpiryCleanupJob");
 function maybeCleanupExpiredFiles(context, now = Date.now()) {
   if (context.env.SERVER_RUNTIME !== "pages") {
     return;
@@ -35019,7 +33990,6 @@ function maybeCleanupExpiredFiles(context, now = Date.now()) {
     console.error("Expired files cleanup failed:", error);
   }));
 }
-__name(maybeCleanupExpiredFiles, "maybeCleanupExpiredFiles");
 async function countExpiredFiles(env, now = Date.now()) {
   const db = getDatabase(env);
   const cutoff = now - CLEANUP_GRACE_MS;
@@ -35037,7 +34007,6 @@ async function countExpiredFiles(env, now = Date.now()) {
   }
   return { count: fileIds.size, capped: list_complete === false };
 }
-__name(countExpiredFiles, "countExpiredFiles");
 
 // ../../functions/api/manage/expiry.js
 var corsHeaders12 = {
@@ -35075,7 +34044,6 @@ async function onRequest33(context) {
     });
   }
 }
-__name(onRequest33, "onRequest");
 
 // ../../functions/api/manage/list.js
 var list_exports3 = {};
@@ -35247,7 +34215,6 @@ async function onRequest34(context) {
     });
   }
 }
-__name(onRequest34, "onRequest");
 async function getAllFileRecords(env, dir) {
   const allRecords = [];
   let cursor = null;
@@ -35309,7 +34276,6 @@ async function getAllFileRecords(env, dir) {
     };
   }
 }
-__name(getAllFileRecords, "getAllFileRecords");
 
 // ../../functions/api/manage/quota.js
 var quota_exports = {};
@@ -35335,7 +34301,6 @@ async function onRequest35(context) {
   }
   return new Response("Method not allowed", { status: 405, headers: corsHeaders14 });
 }
-__name(onRequest35, "onRequest");
 async function getQuotaStats(context) {
   try {
     const indexMeta = await getIndexMeta(context);
@@ -35358,7 +34323,6 @@ async function getQuotaStats(context) {
     });
   }
 }
-__name(getQuotaStats, "getQuotaStats");
 async function recalculateQuota(context) {
   try {
     const result = await rebuildIndex(context);
@@ -35392,7 +34356,6 @@ async function recalculateQuota(context) {
     });
   }
 }
-__name(recalculateQuota, "recalculateQuota");
 
 // ../../functions/api/public/list.js
 var list_exports4 = {};
@@ -35424,7 +34387,6 @@ function isAllowedDirectory(dir, allowedDirs) {
   }
   return false;
 }
-__name(isAllowedDirectory, "isAllowedDirectory");
 async function getPublicFileList(context, url, dir, recursive) {
   const cacheDir = dir.replace(/\/$/, "");
   const cacheKey = `${url.origin}/api/publicFileList?dir=${cacheDir}&recursive=${recursive}`;
@@ -35468,7 +34430,6 @@ async function getPublicFileList(context, url, dir, recursive) {
   cacheData.fromCache = false;
   return cacheData;
 }
-__name(getPublicFileList, "getPublicFileList");
 async function onRequest36(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -35526,10 +34487,10 @@ async function onRequest36(context) {
     const imageExts = ["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg", "avif"];
     const videoExts = ["mp4", "webm", "ogg", "mov", "m4v", "mkv", "avi", "3gp", "mpeg", "mpg", "flv", "wmv", "ts", "rmvb"];
     const audioExts = ["mp3", "wav", "ogg", "flac", "aac", "m4a", "wma", "ape", "opus"];
-    const getFileExt = /* @__PURE__ */ __name((name) => (name.split(".").pop() || "").toLowerCase(), "getFileExt");
-    const isImageFile = /* @__PURE__ */ __name((name) => imageExts.includes(getFileExt(name)), "isImageFile");
-    const isVideoFile = /* @__PURE__ */ __name((name) => videoExts.includes(getFileExt(name)), "isVideoFile");
-    const isAudioFile = /* @__PURE__ */ __name((name) => audioExts.includes(getFileExt(name)), "isAudioFile");
+    const getFileExt = (name) => (name.split(".").pop() || "").toLowerCase();
+    const isImageFile = (name) => imageExts.includes(getFileExt(name));
+    const isVideoFile = (name) => videoExts.includes(getFileExt(name));
+    const isAudioFile = (name) => audioExts.includes(getFileExt(name));
     let filteredFiles = cachedData.files;
     if (search) {
       filteredFiles = filteredFiles.filter((file) => {
@@ -35581,7 +34542,6 @@ async function onRequest36(context) {
     });
   }
 }
-__name(onRequest36, "onRequest");
 
 // ../../functions/upload/huggingface/commitUpload.js
 var commitUpload_exports = {};
@@ -35591,9 +34551,6 @@ __export(commitUpload_exports, {
 
 // ../../functions/utils/storage/telegramAPI.js
 var TelegramAPI = class {
-  static {
-    __name(this, "TelegramAPI");
-  }
   constructor(botToken, proxyUrl = "") {
     this.botToken = botToken;
     this.proxyUrl = proxyUrl;
@@ -35641,11 +34598,11 @@ var TelegramAPI = class {
    * @returns {Object|null} 文件信息对象或null
    */
   getFileInfo(responseData) {
-    const getFileDetails = /* @__PURE__ */ __name((file) => ({
+    const getFileDetails = (file) => ({
       file_id: file.file_id,
       file_name: file.file_name || file.file_unique_id,
       file_size: file.file_size
-    }), "getFileDetails");
+    });
     try {
       if (!responseData.ok) {
         console.error("Telegram API error:", responseData.description);
@@ -35724,12 +34681,12 @@ function waitForImageOperation(operation, signal, onLate = () => {
 }) {
   return new Promise((resolve, reject) => {
     let finished = false;
-    const abort = /* @__PURE__ */ __name(() => {
+    const abort = () => {
       if (finished) return;
       finished = true;
       signal.removeEventListener("abort", abort);
       reject(new Error("IMAGE_TIMEOUT"));
-    }, "abort");
+    };
     signal.addEventListener("abort", abort, { once: true });
     if (signal.aborted) abort();
     Promise.resolve(operation).then((value) => {
@@ -35749,7 +34706,6 @@ function waitForImageOperation(operation, signal, onLate = () => {
     });
   });
 }
-__name(waitForImageOperation, "waitForImageOperation");
 function cancelBody(body) {
   try {
     if (body?.destroy) body.destroy();
@@ -35758,9 +34714,8 @@ function cancelBody(body) {
   } catch {
   }
 }
-__name(cancelBody, "cancelBody");
 function imageType(bytes) {
-  const text2 = /* @__PURE__ */ __name((start, length) => String.fromCharCode(...bytes.subarray(start, start + length)), "text");
+  const text2 = (start, length) => String.fromCharCode(...bytes.subarray(start, start + length));
   if (bytes.length >= 3 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return "image/jpeg";
   if (bytes.length >= 8 && [137, 80, 78, 71, 13, 10, 26, 10].every((v2, i2) => bytes[i2] === v2)) return "image/png";
   if (bytes.length >= 12 && text2(0, 4) === "RIFF" && text2(8, 4) === "WEBP") return "image/webp";
@@ -35773,7 +34728,6 @@ function imageType(bytes) {
   }
   throw new Error("UNSUPPORTED_IMAGE");
 }
-__name(imageType, "imageType");
 async function readUploadImage(context, fileId, record, signal) {
   const metadata = record.metadata;
   if (!CHANNELS.has(metadata.Channel)) throw new Error("UNSUPPORTED_CHANNEL");
@@ -35790,10 +34744,10 @@ async function readUploadImage(context, fileId, record, signal) {
     if (!body) throw new Error("IMAGE_NOT_FOUND");
     const stream = typeof body.transformToWebStream === "function" ? body.transformToWebStream() : body;
     const reader = stream.getReader();
-    const cancel = /* @__PURE__ */ __name(() => {
+    const cancel = () => {
       Promise.resolve(reader.cancel()).catch(() => {
       });
-    }, "cancel");
+    };
     signal.addEventListener("abort", cancel, { once: true });
     const before = size;
     try {
@@ -35814,7 +34768,6 @@ async function readUploadImage(context, fileId, record, signal) {
     }
     return size - before;
   }
-  __name(consume, "consume");
   async function consumeResponse(operation) {
     const response = await waitForImageOperation(operation, signal, (res) => cancelBody(res.body));
     if (response.status !== 200) {
@@ -35823,7 +34776,6 @@ async function readUploadImage(context, fileId, record, signal) {
     }
     return consume(response.body, response.headers.get("Content-Length"));
   }
-  __name(consumeResponse, "consumeResponse");
   const file = context.formdata?.get("file");
   if (file && typeof file.stream === "function") {
     await consume(file.stream(), file.size);
@@ -35866,7 +34818,7 @@ async function readUploadImage(context, fileId, record, signal) {
     } else {
       const telegram = metadata.Channel !== "Discord";
       const api = telegram ? new TelegramAPI(credentials.botToken, credentials.proxyUrl) : new DiscordAPI(credentials.botToken);
-      const readPart = /* @__PURE__ */ __name(async (part) => {
+      const readPart = async (part) => {
         signal.throwIfAborted();
         if (telegram) {
           if (!part.fileId) throw new Error("IMAGE_NOT_FOUND");
@@ -35879,7 +34831,7 @@ async function readUploadImage(context, fileId, record, signal) {
         if (target.protocol !== "https:" || !["cdn.discordapp.com", "media.discordapp.net"].includes(target.hostname)) throw new Error("INVALID_ATTACHMENT_URL");
         const downloadUrl = credentials.proxyUrl ? url.replace("https://cdn.discordapp.com", `https://${credentials.proxyUrl}`) : url;
         return consumeResponse(fetch(downloadUrl, { signal }));
-      }, "readPart");
+      };
       if (metadata.IsChunked) {
         const parts = JSON.parse(record.value);
         if (!Array.isArray(parts) || !parts.length || parts.length > 32 || parts.length !== metadata.TotalChunks) throw new Error("INVALID_CHUNKS");
@@ -35910,7 +34862,6 @@ async function readUploadImage(context, fileId, record, signal) {
   }
   return `data:${type};base64,${encoded.join("")}`;
 }
-__name(readUploadImage, "readUploadImage");
 
 // ../../functions/utils/ai/uploadTags.js
 var SOURCE_TYPES = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
@@ -35957,7 +34908,6 @@ async function autoTagUploadedFile(context, fileId, metadata) {
     controller.abort();
   }
 }
-__name(autoTagUploadedFile, "autoTagUploadedFile");
 
 // ../../functions/upload/uploadTools.js
 function createResponse(body, options = {}) {
@@ -35975,14 +34925,12 @@ function createResponse(body, options = {}) {
     }
   });
 }
-__name(createResponse, "createResponse");
 function createUploadResponse(context, results) {
   const body = context.url.searchParams.get("responseFormat") === "object" ? results[0] : results;
   return createResponse(JSON.stringify(body), {
     headers: { "Content-Type": "application/json" }
   });
 }
-__name(createUploadResponse, "createUploadResponse");
 function checkUploadFormat(fileName, uploadConfig) {
   if (isUploadFormatAllowed(fileName, uploadConfig?.fileFormat)) return null;
   return createResponse(JSON.stringify({
@@ -35990,7 +34938,6 @@ function checkUploadFormat(fileName, uploadConfig) {
     error: "This file format is not allowed for upload"
   }), { status: 400, headers: { "Content-Type": "application/json" } });
 }
-__name(checkUploadFormat, "checkUploadFormat");
 function generateShortId(length = 8) {
   const chars2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let result = "";
@@ -35999,7 +34946,6 @@ function generateShortId(length = 8) {
   }
   return result;
 }
-__name(generateShortId, "generateShortId");
 var UNKNOWN_IP_ADDRESS = "\u672A\u77E5";
 async function getIPAddress(env, ip, securityConfig = null) {
   if (!env || !ip) return UNKNOWN_IP_ADDRESS;
@@ -36017,7 +34963,7 @@ async function getIPAddress(env, ip, securityConfig = null) {
     if (responseFields.length === 0) {
       return UNKNOWN_IP_ADDRESS;
     }
-    const replaceIpPlaceholder = /* @__PURE__ */ __name((value) => String(value ?? "").replace(/\{ip\}/g, ip), "replaceIpPlaceholder");
+    const replaceIpPlaceholder = (value) => String(value ?? "").replace(/\{ip\}/g, ip);
     const queryUrl = new URL(replaceIpPlaceholder(customApi.url));
     const paramList = Array.isArray(customApi.params) ? customApi.params : [];
     for (const param of paramList) {
@@ -36030,7 +34976,7 @@ async function getIPAddress(env, ip, securityConfig = null) {
       return UNKNOWN_IP_ADDRESS;
     }
     const data = JSON.parse((await response.text()).trim());
-    const formatValue = /* @__PURE__ */ __name((value) => {
+    const formatValue = (value) => {
       if (Array.isArray(value)) {
         return value.map(formatValue).filter(Boolean).join(", ");
       }
@@ -36038,7 +34984,7 @@ async function getIPAddress(env, ip, securityConfig = null) {
         return JSON.stringify(value);
       }
       return String(value ?? "").trim();
-    }, "formatValue");
+    };
     const address = responseFields.map((path) => {
       const value = String(path).replace(/\[(\d+)\]/g, ".$1").split(".").map((segment) => segment.trim()).filter(Boolean).reduce((current, segment) => {
         if (current === void 0 || current === null) return void 0;
@@ -36053,14 +34999,12 @@ async function getIPAddress(env, ip, securityConfig = null) {
     return UNKNOWN_IP_ADDRESS;
   }
 }
-__name(getIPAddress, "getIPAddress");
 function sanitizeFileName(fileName) {
   fileName = decodeURIComponent(fileName);
   fileName = fileName.split("/").pop();
   const unsafeCharsRe = /[\\\/:\*\?"'<>\| \(\)\[\]\{\}#%\^`~;@&=\+\$,]/g;
   return fileName.replace(unsafeCharsRe, "_");
 }
-__name(sanitizeFileName, "sanitizeFileName");
 function sanitizeUploadFolder(folder) {
   if (!folder || folder.trim() === "") {
     return "";
@@ -36083,7 +35027,6 @@ function sanitizeUploadFolder(folder) {
   }).filter((seg) => seg.length > 0);
   return sanitizedSegments.join("/");
 }
-__name(sanitizeUploadFolder, "sanitizeUploadFolder");
 function getImageDimensions(buffer, fileType) {
   try {
     const view = new DataView(buffer);
@@ -36149,7 +35092,6 @@ function getImageDimensions(buffer, fileType) {
     return null;
   }
 }
-__name(getImageDimensions, "getImageDimensions");
 async function moderateContent(env, url) {
   const securityConfig = await fetchSecurityConfig(env);
   const uploadModerate = securityConfig.upload.moderate;
@@ -36208,7 +35150,6 @@ async function moderateContent(env, url) {
   }
   return label;
 }
-__name(moderateContent, "moderateContent");
 async function purgeCDNCache(env, cdnUrl, url, normalizedFolder) {
   if (env.dev_mode === "true") {
     return;
@@ -36221,7 +35162,6 @@ async function purgeCDNCache(env, cdnUrl, url, normalizedFolder) {
   await purgeRandomFileListCache(url.origin, normalizedFolder);
   await purgePublicFileListCache(url.origin, normalizedFolder);
 }
-__name(purgeCDNCache, "purgeCDNCache");
 async function endUpload(context, fileId, metadata) {
   const { env, url } = context;
   const cdnUrl = `https://${url.hostname}/file/${fileId}`;
@@ -36230,7 +35170,6 @@ async function endUpload(context, fileId, metadata) {
   await addFileToIndex(context, fileId, metadata);
   await autoTagUploadedFile(context, fileId, metadata);
 }
-__name(endUpload, "endUpload");
 function getUploadIp(request) {
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for") || request.headers.get("x-client-ip") || request.headers.get("x-host") || request.headers.get("x-originating-ip") || request.headers.get("x-cluster-client-ip") || request.headers.get("forwarded-for") || request.headers.get("forwarded") || request.headers.get("via") || request.headers.get("requester") || request.headers.get("true-client-ip") || request.headers.get("client-ip") || request.headers.get("x-remote-ip") || request.headers.get("x-originating-ip") || request.headers.get("fastly-client-ip") || request.headers.get("akamai-origin-hop") || request.headers.get("x-remote-addr") || request.headers.get("x-remote-host") || request.headers.get("x-client-ips");
   if (!ip) {
@@ -36239,7 +35178,6 @@ function getUploadIp(request) {
   const ips = ip.split(",").map((i2) => i2.trim());
   return ips[0];
 }
-__name(getUploadIp, "getUploadIp");
 async function isBlockedUploadIp(env, uploadIp) {
   try {
     const db = getDatabase(env);
@@ -36255,7 +35193,6 @@ async function isBlockedUploadIp(env, uploadIp) {
     return false;
   }
 }
-__name(isBlockedUploadIp, "isBlockedUploadIp");
 async function buildUniqueFileId(context, fileName, fileType = "application/octet-stream") {
   const { env, url } = context;
   const db = getDatabase(env);
@@ -36309,7 +35246,6 @@ async function buildUniqueFileId(context, fileName, fileType = "application/octe
     }
   }
 }
-__name(buildUniqueFileId, "buildUniqueFileId");
 function selectConsistentChannel(channels, uploadId, loadBalanceEnabled) {
   if (!loadBalanceEnabled || !channels || channels.length === 0) {
     return channels[0];
@@ -36323,7 +35259,6 @@ function selectConsistentChannel(channels, uploadId, loadBalanceEnabled) {
   const index = Math.abs(hash) % channels.length;
   return channels[index];
 }
-__name(selectConsistentChannel, "selectConsistentChannel");
 
 // ../../functions/utils/auth/userAuth.js
 async function userAuthCheck(env, url, request, requiredPermission = null) {
@@ -36336,7 +35271,6 @@ async function userAuthCheck(env, url, request, requiredPermission = null) {
   });
   return result.authorized;
 }
-__name(userAuthCheck, "userAuthCheck");
 function UnauthorizedResponse(reason) {
   return new Response(reason, {
     status: 401,
@@ -36351,7 +35285,6 @@ function UnauthorizedResponse(reason) {
     }
   });
 }
-__name(UnauthorizedResponse, "UnauthorizedResponse");
 
 // ../../functions/upload/huggingface/commitUpload.js
 async function onRequestPost10(context) {
@@ -36489,7 +35422,6 @@ async function onRequestPost10(context) {
     });
   }
 }
-__name(onRequestPost10, "onRequestPost");
 
 // ../../functions/upload/huggingface/completeMultipart.js
 var completeMultipart_exports = {};
@@ -36557,18 +35489,15 @@ async function onRequestPost11(context) {
     });
   }
 }
-__name(onRequestPost11, "onRequestPost");
 function jsonError(message, status) {
   return createResponse(JSON.stringify({ error: message }), {
     status,
     headers: { "Content-Type": "application/json" }
   });
 }
-__name(jsonError, "jsonError");
 function isValidCompletionTarget(targetUrl) {
   return targetUrl.protocol === "https:" && targetUrl.hostname === "huggingface.co" && targetUrl.pathname === "/api/complete_multipart";
 }
-__name(isValidCompletionTarget, "isValidCompletionTarget");
 function validateMultipartBody(body) {
   let parsed;
   try {
@@ -36586,7 +35515,6 @@ function validateMultipartBody(body) {
     throw new Error("Invalid multipart parts");
   }
 }
-__name(validateMultipartBody, "validateMultipartBody");
 
 // ../../functions/upload/huggingface/getUploadUrl.js
 var getUploadUrl_exports = {};
@@ -36683,7 +35611,6 @@ async function onRequestPost12(context) {
     });
   }
 }
-__name(onRequestPost12, "onRequestPost");
 function rewriteMultipartCompletionUrl(requestUrl, uploadInfo) {
   const uploadAction = uploadInfo?.uploadAction;
   if (!uploadAction?.header?.chunk_size || !uploadAction.href) {
@@ -36692,7 +35619,6 @@ function rewriteMultipartCompletionUrl(requestUrl, uploadInfo) {
   const originalCompletionUrl = uploadAction.href;
   uploadAction.href = `${requestUrl.origin}/upload/huggingface/completeMultipart?target=${encodeURIComponent(originalCompletionUrl)}`;
 }
-__name(rewriteMultipartCompletionUrl, "rewriteMultipartCompletionUrl");
 
 // ../../functions/api/channels.js
 var channels_exports = {};
@@ -36710,7 +35636,6 @@ async function dualAuthCheck(env, url, request) {
     authScope: AUTH_SCOPE.EITHER
   });
 }
-__name(dualAuthCheck, "dualAuthCheck");
 
 // ../../functions/api/channels.js
 async function onRequest37(context) {
@@ -36773,7 +35698,6 @@ async function onRequest37(context) {
     });
   }
 }
-__name(onRequest37, "onRequest");
 
 // ../../functions/api/directoryTree.js
 var directoryTree_exports = {};
@@ -36815,7 +35739,6 @@ async function onRequestGet6(context) {
     });
   }
 }
-__name(onRequestGet6, "onRequestGet");
 
 // ../../functions/api/fetchRes.js
 var fetchRes_exports = {};
@@ -36845,7 +35768,6 @@ function createProxyHeaders(responseHeaders) {
   }
   return headers;
 }
-__name(createProxyHeaders, "createProxyHeaders");
 function fetchTarget(url) {
   const options = { redirect: "manual" };
   if (IS_NODE_RUNTIME) {
@@ -36853,7 +35775,6 @@ function fetchTarget(url) {
   }
   return fetch(url.toString(), options);
 }
-__name(fetchTarget, "fetchTarget");
 function isPrivateHostname(hostname) {
   if (!hostname) return true;
   let h2 = hostname.toLowerCase();
@@ -36896,7 +35817,6 @@ function isPrivateHostname(hostname) {
   }
   return false;
 }
-__name(isPrivateHostname, "isPrivateHostname");
 async function checkTarget(hostname, lookup) {
   if (isPrivateHostname(hostname)) return "internal";
   if (typeof lookup !== "function") return null;
@@ -36916,7 +35836,6 @@ async function checkTarget(hostname, lookup) {
   if (addresses.some((address) => !address || isPrivateHostname(address))) return "internal";
   return null;
 }
-__name(checkTarget, "checkTarget");
 async function onRequest38(context) {
   const {
     request,
@@ -36990,7 +35909,6 @@ async function onRequest38(context) {
     status: response.status
   });
 }
-__name(onRequest38, "onRequest");
 
 // ../../functions/api/userConfig.js
 var userConfig_exports = {};
@@ -37038,7 +35956,6 @@ async function onRequest39(context) {
     return new Response(JSON.stringify({}), { status: 200 });
   }
 }
-__name(onRequest39, "onRequest");
 
 // ../../functions/+api/index.js
 var api_exports = {};
@@ -37078,7 +35995,6 @@ function detectDevice(request) {
   }
   return { source: null };
 }
-__name(detectDevice, "detectDevice");
 function resolveOrientation(deviceInfo) {
   if (deviceInfo.source === "client-hints") {
     const ratio = deviceInfo.viewportRatio;
@@ -37100,7 +36016,6 @@ function resolveOrientation(deviceInfo) {
   }
   return "";
 }
-__name(resolveOrientation, "resolveOrientation");
 function addClientHintsHeaders(headers) {
   headers.set("Accept-CH", "Sec-CH-Viewport-Width, Sec-CH-Viewport-Height");
   const varyValues = ["Sec-CH-Viewport-Width", "Sec-CH-Viewport-Height", "User-Agent"];
@@ -37116,7 +36031,6 @@ function addClientHintsHeaders(headers) {
   }
   return headers;
 }
-__name(addClientHintsHeaders, "addClientHintsHeaders");
 
 // ../../functions/utils/fallbackImages.js
 var FALLBACK_IMAGE_BASE_PATH = "/__fallback/bj_img";
@@ -37703,7 +36617,6 @@ function createResponseHeaders(mode) {
   }
   return headers;
 }
-__name(createResponseHeaders, "createResponseHeaders");
 var RANDOM_CONFIG_CACHE_MS = 60 * 1e3;
 var randomConfigCache = null;
 var randomConfigCachedAt = 0;
@@ -37721,7 +36634,6 @@ async function getRandomImageConfig(env) {
   randomConfigCachedAt = now;
   return randomConfigCache;
 }
-__name(getRandomImageConfig, "getRandomImageConfig");
 var FALLBACK_IMAGE_TYPES = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -37734,7 +36646,6 @@ function getFallbackImageType(fileName) {
   const dot = fileName.lastIndexOf(".");
   return dot === -1 ? "application/octet-stream" : FALLBACK_IMAGE_TYPES[fileName.slice(dot).toLowerCase()] || "application/octet-stream";
 }
-__name(getFallbackImageType, "getFallbackImageType");
 async function serveFallbackRandomImage(context, requestUrl, apiType) {
   const { env } = context;
   if (!FALLBACK_IMAGE_FILES.length) {
@@ -37786,11 +36697,9 @@ async function serveFallbackRandomImage(context, requestUrl, apiType) {
   if (contentLength) headers.set("Content-Length", contentLength);
   return new Response(assetResponse.body, { status: 200, headers });
 }
-__name(serveFallbackRandomImage, "serveFallbackRandomImage");
 async function onRequest40(context) {
   return handleRandomImageRequest(context);
 }
-__name(onRequest40, "onRequest");
 async function handleRandomImageRequest(context, { mode = "legacy" } = {}) {
   const {
     request,
@@ -37997,12 +36906,10 @@ async function handleRandomImageRequest(context, { mode = "legacy" } = {}) {
   }
   return new Response(JSON.stringify({ url: randomUrl }), { status: 200, headers: responseHeaders });
 }
-__name(handleRandomImageRequest, "handleRandomImageRequest");
 function withJsonContentType(headers) {
   headers.set("Content-Type", "application/json; charset=utf-8");
   return headers;
 }
-__name(withJsonContentType, "withJsonContentType");
 async function getRandomFileList(context, url, dir) {
   const cache2 = caches.default;
   const cacheKey = `${url.origin}/api/randomFileList?dir=${dir}`;
@@ -38046,13 +36953,11 @@ async function getRandomFileList(context, url, dir) {
   }
   return allRecords;
 }
-__name(getRandomFileList, "getRandomFileList");
 
 // ../../functions/+api/index.js
 async function onRequest41(context) {
   return handleRandomImageRequest(context, { mode: "public" });
 }
-__name(onRequest41, "onRequest");
 
 // ../../functions/api/index.js
 var api_exports2 = {};
@@ -38062,7 +36967,6 @@ __export(api_exports2, {
 async function onRequest42(context) {
   return handleRandomImageRequest(context, { mode: "public" });
 }
-__name(onRequest42, "onRequest");
 
 // ../../functions/upload/index.js
 var upload_exports2 = {};
@@ -38132,7 +37036,6 @@ async function initializeChunkedUpload(context) {
     return createResponse(`Error: Failed to initialize chunked upload - ${error.message}`, { status: 500 });
   }
 }
-__name(initializeChunkedUpload, "initializeChunkedUpload");
 async function handleChunkUpload(context) {
   const { env, request, url, waitUntil } = context;
   const db = getDatabase(env);
@@ -38205,7 +37108,6 @@ async function handleChunkUpload(context) {
     return createResponse(`Error: Failed to upload chunk - ${error.message}`, { status: 500 });
   }
 }
-__name(handleChunkUpload, "handleChunkUpload");
 async function handleCleanupRequest(context, uploadId, totalChunks) {
   try {
     if (!uploadId) {
@@ -38230,7 +37132,6 @@ async function handleCleanupRequest(context, uploadId, totalChunks) {
     }), { status: 500, headers: { "Content-Type": "application/json" } });
   }
 }
-__name(handleCleanupRequest, "handleCleanupRequest");
 async function uploadChunkToStorageWithTimeout(context, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType, uploadChannel, chunkData) {
   const { env } = context;
   const db = getDatabase(env);
@@ -38266,7 +37167,6 @@ async function uploadChunkToStorageWithTimeout(context, chunkIndex, totalChunks,
     }
   }
 }
-__name(uploadChunkToStorageWithTimeout, "uploadChunkToStorageWithTimeout");
 async function uploadChunkToStorage(context, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType, uploadChannel, chunkData) {
   const { env } = context;
   const db = getDatabase(env);
@@ -38350,7 +37250,6 @@ async function uploadChunkToStorage(context, chunkIndex, totalChunks, uploadId, 
     }
   }
 }
-__name(uploadChunkToStorage, "uploadChunkToStorage");
 async function uploadSingleChunkToR2Multipart(context, chunkData, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType) {
   const { env, uploadConfig } = context;
   const db = getDatabase(env);
@@ -38419,7 +37318,6 @@ async function uploadSingleChunkToR2Multipart(context, chunkData, chunkIndex, to
     };
   }
 }
-__name(uploadSingleChunkToR2Multipart, "uploadSingleChunkToR2Multipart");
 async function uploadSingleChunkToS3Multipart(context, chunkData, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType) {
   const { env, uploadConfig, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -38507,7 +37405,6 @@ async function uploadSingleChunkToS3Multipart(context, chunkData, chunkIndex, to
     };
   }
 }
-__name(uploadSingleChunkToS3Multipart, "uploadSingleChunkToS3Multipart");
 async function uploadSingleChunkToTelegram(context, chunkData, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType) {
   const { uploadConfig, specifiedChannelName } = context;
   try {
@@ -38559,7 +37456,6 @@ async function uploadSingleChunkToTelegram(context, chunkData, chunkIndex, total
     };
   }
 }
-__name(uploadSingleChunkToTelegram, "uploadSingleChunkToTelegram");
 async function uploadSingleChunkToDiscord(context, chunkData, chunkIndex, totalChunks, uploadId, originalFileName, originalFileType) {
   const { uploadConfig, specifiedChannelName } = context;
   try {
@@ -38610,7 +37506,6 @@ async function uploadSingleChunkToDiscord(context, chunkData, chunkIndex, totalC
     };
   }
 }
-__name(uploadSingleChunkToDiscord, "uploadSingleChunkToDiscord");
 async function uploadChunkToDiscordWithRetry(botToken, channelId, chunkBlob, chunkFileName, chunkIndex, totalChunks, maxRetries = 2) {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
@@ -38640,7 +37535,6 @@ async function uploadChunkToDiscordWithRetry(botToken, channelId, chunkBlob, chu
   }
   return null;
 }
-__name(uploadChunkToDiscordWithRetry, "uploadChunkToDiscordWithRetry");
 async function retryFailedChunks(context, failedChunks, uploadChannel, options = {}) {
   const {
     maxRetries = 5,
@@ -38715,7 +37609,6 @@ async function retryFailedChunks(context, failedChunks, uploadChannel, options =
     }
   };
 }
-__name(retryFailedChunks, "retryFailedChunks");
 async function retrySingleChunk(context, chunk, uploadChannel, maxRetries = 5, retryTimeout = 6e4) {
   const { env } = context;
   const db = getDatabase(env);
@@ -38811,7 +37704,6 @@ async function retrySingleChunk(context, chunk, uploadChannel, maxRetries = 5, r
   console.error(`Chunk ${chunk.index} failed after ${maxRetries} retry attempts`);
   return { success: false, chunk, retryCount, error: lastError?.message || "Max retries exceeded" };
 }
-__name(retrySingleChunk, "retrySingleChunk");
 async function cleanupFailedMultipartUploads(context, uploadId, uploadChannel) {
   const { env, uploadConfig } = context;
   const db = getDatabase(env);
@@ -38853,7 +37745,6 @@ async function cleanupFailedMultipartUploads(context, uploadId, uploadChannel) {
     console.error(`Failed to cleanup multipart upload for ${uploadId}:`, error);
   }
 }
-__name(cleanupFailedMultipartUploads, "cleanupFailedMultipartUploads");
 async function checkChunkUploadStatuses(env, uploadId, totalChunks) {
   const chunkStatuses = [];
   const currentTime = Date.now();
@@ -38920,7 +37811,6 @@ async function checkChunkUploadStatuses(env, uploadId, totalChunks) {
   }
   return chunkStatuses;
 }
-__name(checkChunkUploadStatuses, "checkChunkUploadStatuses");
 async function cleanupChunkData(env, uploadId, totalChunks) {
   try {
     const db = getDatabase(env);
@@ -38934,7 +37824,6 @@ async function cleanupChunkData(env, uploadId, totalChunks) {
     console.warn("Failed to cleanup chunk data:", cleanupError);
   }
 }
-__name(cleanupChunkData, "cleanupChunkData");
 async function cleanupUploadSession(env, uploadId) {
   try {
     const db = getDatabase(env);
@@ -38945,7 +37834,6 @@ async function cleanupUploadSession(env, uploadId) {
     console.warn("Failed to cleanup upload session:", cleanupError);
   }
 }
-__name(cleanupUploadSession, "cleanupUploadSession");
 async function forceCleanupUpload(context, uploadId, totalChunks) {
   const { env } = context;
   const db = getDatabase(env);
@@ -38976,7 +37864,6 @@ async function forceCleanupUpload(context, uploadId, totalChunks) {
     console.warn("Failed to force cleanup upload:", cleanupError);
   }
 }
-__name(forceCleanupUpload, "forceCleanupUpload");
 async function uploadLargeFileToTelegram(context, file, fullId, metadata, fileName, fileType, returnLink, tgBotToken, tgChatId, tgChannel) {
   const { env, waitUntil } = context;
   const db = getDatabase(env);
@@ -39055,7 +37942,6 @@ async function uploadLargeFileToTelegram(context, file, fullId, metadata, fileNa
     return createResponse(`Telegram Channel Error: Large file upload failed - ${error.message}`, { status: 500 });
   }
 }
-__name(uploadLargeFileToTelegram, "uploadLargeFileToTelegram");
 async function uploadChunkToTelegramWithRetry(tgBotToken, tgChatId, tgProxyUrl, chunkBlob, chunkFileName, chunkIndex, totalChunks, maxRetries = 2) {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
@@ -39080,7 +37966,6 @@ async function uploadChunkToTelegramWithRetry(tgBotToken, tgChatId, tgProxyUrl, 
   }
   return null;
 }
-__name(uploadChunkToTelegramWithRetry, "uploadChunkToTelegramWithRetry");
 
 // ../../functions/upload/chunkMerge.js
 async function handleChunkMerge(context) {
@@ -39139,7 +38024,6 @@ async function handleChunkMerge(context) {
     return createResponse(`Error: Failed to merge chunks - ${error.message}`, { status: 500 });
   }
 }
-__name(handleChunkMerge, "handleChunkMerge");
 async function startMerge(context, uploadId, totalChunks, originalFileName, originalFileType, uploadChannel) {
   const { env } = context;
   try {
@@ -39185,7 +38069,6 @@ async function startMerge(context, uploadId, totalChunks, originalFileName, orig
     return createResponse(`Error: Failed to merge chunks - ${error.message}`, { status: 500 });
   }
 }
-__name(startMerge, "startMerge");
 async function handleChannelBasedMerge(context, uploadId, totalChunks, originalFileName, originalFileType, uploadChannel) {
   const { request, env, url } = context;
   try {
@@ -39254,7 +38137,6 @@ async function handleChannelBasedMerge(context, uploadId, totalChunks, originalF
     };
   }
 }
-__name(handleChannelBasedMerge, "handleChannelBasedMerge");
 async function mergeR2ChunksInfo(context, uploadId, completedChunks, metadata) {
   const { env, waitUntil, url, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39311,7 +38193,6 @@ async function mergeR2ChunksInfo(context, uploadId, completedChunks, metadata) {
     throw new Error(`R2 merge failed: ${error.message}`);
   }
 }
-__name(mergeR2ChunksInfo, "mergeR2ChunksInfo");
 async function mergeS3ChunksInfo(context, uploadId, completedChunks, metadata) {
   const { env, waitUntil, uploadConfig, url, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39374,7 +38255,6 @@ async function mergeS3ChunksInfo(context, uploadId, completedChunks, metadata) {
     throw new Error(`S3 merge failed: ${error.message}`);
   }
 }
-__name(mergeS3ChunksInfo, "mergeS3ChunksInfo");
 async function mergeTelegramChunksInfo(context, uploadId, completedChunks, metadata) {
   const { env, waitUntil, uploadConfig, url, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39422,7 +38302,6 @@ async function mergeTelegramChunksInfo(context, uploadId, completedChunks, metad
     throw new Error(`Telegram merge failed: ${error.message}`);
   }
 }
-__name(mergeTelegramChunksInfo, "mergeTelegramChunksInfo");
 async function mergeDiscordChunksInfo(context, uploadId, completedChunks, metadata) {
   const { env, waitUntil, uploadConfig, url, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39471,7 +38350,6 @@ async function mergeDiscordChunksInfo(context, uploadId, completedChunks, metada
     throw new Error(`Discord merge failed: ${error.message}`);
   }
 }
-__name(mergeDiscordChunksInfo, "mergeDiscordChunksInfo");
 
 // ../../functions/upload/index.js
 async function onRequest43(context) {
@@ -39516,7 +38394,6 @@ async function onRequest43(context) {
   }
   return await processFileUpload(context);
 }
-__name(onRequest43, "onRequest");
 async function processFileUpload(context, formdata = null) {
   const { request, url } = context;
   formdata = formdata || await request.formData();
@@ -39670,7 +38547,6 @@ async function processFileUpload(context, formdata = null) {
   const res = await tryRetry(err, context, uploadChannel, fullId, metadata, fileExt, fileName, fileType, returnLink);
   return res;
 }
-__name(processFileUpload, "processFileUpload");
 function buildUploadResponse(context, returnLink) {
   const result = { src: returnLink };
   if (context.publicUrl) {
@@ -39681,7 +38557,6 @@ function buildUploadResponse(context, returnLink) {
   }
   return createUploadResponse(context, [result]);
 }
-__name(buildUploadResponse, "buildUploadResponse");
 async function uploadFileToCloudflareR2(context, fullId, metadata, returnLink) {
   const { env, waitUntil, uploadConfig, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39718,7 +38593,6 @@ async function uploadFileToCloudflareR2(context, fullId, metadata, returnLink) {
   waitUntil(endUpload(context, fullId, metadata));
   return buildUploadResponse(context, returnLink);
 }
-__name(uploadFileToCloudflareR2, "uploadFileToCloudflareR2");
 async function uploadFileToS3(context, fullId, metadata, returnLink) {
   const { env, waitUntil, uploadConfig, securityConfig, url, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39775,7 +38649,6 @@ async function uploadFileToS3(context, fullId, metadata, returnLink) {
     return createResponse(`Error: Failed to upload to S3 - ${error.message}`, { status: 500 });
   }
 }
-__name(uploadFileToS3, "uploadFileToS3");
 async function uploadFileToTelegram(context, fullId, metadata, fileExt, fileName, fileType, returnLink) {
   const { env, waitUntil, uploadConfig, url, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39857,7 +38730,6 @@ async function uploadFileToTelegram(context, fullId, metadata, fileExt, fileName
     return res;
   }
 }
-__name(uploadFileToTelegram, "uploadFileToTelegram");
 async function uploadFileToExternal(context, fullId, metadata, returnLink) {
   const { env, waitUntil, formdata } = context;
   const db = getDatabase(env);
@@ -39878,7 +38750,6 @@ async function uploadFileToExternal(context, fullId, metadata, returnLink) {
   waitUntil(endUpload(context, fullId, metadata));
   return buildUploadResponse(context, returnLink);
 }
-__name(uploadFileToExternal, "uploadFileToExternal");
 async function uploadFileToDiscord(context, fullId, metadata, returnLink) {
   const { env, waitUntil, uploadConfig, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -39934,7 +38805,6 @@ async function uploadFileToDiscord(context, fullId, metadata, returnLink) {
     return createResponse(`Error: Discord upload failed - ${error.message}`, { status: 500 });
   }
 }
-__name(uploadFileToDiscord, "uploadFileToDiscord");
 async function uploadFileToHuggingFace(context, fullId, metadata, returnLink) {
   const { env, waitUntil, uploadConfig, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -40010,7 +38880,6 @@ async function uploadFileToHuggingFace(context, fullId, metadata, returnLink) {
     return createResponse(`Error: HuggingFace upload failed - ${error.message}`, { status: 500 });
   }
 }
-__name(uploadFileToHuggingFace, "uploadFileToHuggingFace");
 async function uploadFileToWebDAV(context, fullId, metadata, returnLink) {
   const { env, waitUntil, uploadConfig, securityConfig, url, formdata, specifiedChannelName } = context;
   const db = getDatabase(env);
@@ -40067,7 +38936,6 @@ async function uploadFileToWebDAV(context, fullId, metadata, returnLink) {
     return createResponse(`Error: WebDAV upload failed - ${error.message}`, { status: 500 });
   }
 }
-__name(uploadFileToWebDAV, "uploadFileToWebDAV");
 async function tryRetry(err, context, uploadChannel, fullId, metadata, fileExt, fileName, fileType, returnLink) {
   const { env, url, formdata } = context;
   const channelList = ["CloudflareR2", "TelegramNew", "S3", "HuggingFace", "WebDAV", "Discord"];
@@ -40118,7 +38986,6 @@ async function tryRetry(err, context, uploadChannel, fullId, metadata, fileExt, 
   }
   return createResponse(JSON.stringify(errMessages), { status: 500 });
 }
-__name(tryRetry, "tryRetry");
 
 // ../../functions/api/manage/block/[[path]].js
 var path_exports2 = {};
@@ -40155,7 +39022,6 @@ async function onRequest44(context) {
   waitUntil(addFileToIndex(context, params.path, metadata));
   return new Response(info);
 }
-__name(onRequest44, "onRequest");
 
 // ../../functions/api/manage/metadata/[[path]].js
 var path_exports3 = {};
@@ -40295,7 +39161,6 @@ async function onRequest45(context) {
     });
   }
 }
-__name(onRequest45, "onRequest");
 
 // ../../functions/api/manage/move/[[path]].js
 var path_exports4 = {};
@@ -40392,7 +39257,6 @@ async function onRequest46(context) {
     }), { status: 400 });
   }
 }
-__name(onRequest46, "onRequest");
 async function moveFile(env, fileId, newFileId, cdnUrl, url) {
   try {
     const db = getDatabase(env);
@@ -40439,7 +39303,6 @@ async function moveFile(env, fileId, newFileId, cdnUrl, url) {
     return false;
   }
 }
-__name(moveFile, "moveFile");
 async function moveS3File(env, img, newFileId) {
   const db = getDatabase(env);
   const s3Credentials = await resolveS3Credentials(db, env, img.metadata);
@@ -40469,7 +39332,6 @@ async function moveS3File(env, img, newFileId) {
     return { success: false, error: error.message };
   }
 }
-__name(moveS3File, "moveS3File");
 async function moveWebDAVFile(env, img, newFileId) {
   const oldPath = img.metadata?.WebDAVFilePath;
   if (!oldPath) {
@@ -40489,7 +39351,6 @@ async function moveWebDAVFile(env, img, newFileId) {
     return { success: false, error: error.message };
   }
 }
-__name(moveWebDAVFile, "moveWebDAVFile");
 
 // ../../functions/api/manage/rename/[[path]].js
 var path_exports5 = {};
@@ -40638,7 +39499,6 @@ async function onRequest47(context) {
     });
   }
 }
-__name(onRequest47, "onRequest");
 async function moveS3File2(env, img, newFileId) {
   const db = getDatabase(env);
   const s3Credentials = await resolveS3Credentials(db, env, img.metadata);
@@ -40668,7 +39528,6 @@ async function moveS3File2(env, img, newFileId) {
     return { success: false, error: error.message };
   }
 }
-__name(moveS3File2, "moveS3File");
 async function moveWebDAVFile2(env, img, newFileId) {
   const oldPath = img.metadata?.WebDAVFilePath;
   if (!oldPath) {
@@ -40688,7 +39547,6 @@ async function moveWebDAVFile2(env, img, newFileId) {
     return { success: false, error: error.message };
   }
 }
-__name(moveWebDAVFile2, "moveWebDAVFile");
 
 // ../../functions/api/manage/tags/[[path]].js
 var path_exports6 = {};
@@ -40714,7 +39572,6 @@ async function onRequest48(context) {
     return errorResponse4(error);
   }
 }
-__name(onRequest48, "onRequest");
 
 // ../../functions/api/manage/white/[[path]].js
 var path_exports7 = {};
@@ -40751,7 +39608,6 @@ async function onRequest49(context) {
   waitUntil(addFileToIndex(context, params.path, metadata));
   return new Response(info);
 }
-__name(onRequest49, "onRequest");
 
 // ../../functions/dav/[[path]].js
 var path_exports8 = {};
@@ -40789,7 +39645,6 @@ async function onRequest50(context) {
       return new Response("Method Not Allowed", { status: 405 });
   }
 }
-__name(onRequest50, "onRequest");
 async function getApiHeaders(env) {
   const othersConfig2 = await fetchOthersConfig(env);
   let token = othersConfig2.webDAV.internalToken;
@@ -40829,7 +39684,6 @@ async function getApiHeaders(env) {
     "Authorization": `Bearer ${token}`
   };
 }
-__name(getApiHeaders, "getApiHeaders");
 async function checkAuth(request, env) {
   const othersConfig2 = await fetchOthersConfig(env);
   const enabled = othersConfig2.webDAV.enabled;
@@ -40854,7 +39708,6 @@ async function checkAuth(request, env) {
   }
   return null;
 }
-__name(checkAuth, "checkAuth");
 function handleOptions2(request) {
   return new Response(null, {
     status: 200,
@@ -40865,7 +39718,6 @@ function handleOptions2(request) {
     }
   });
 }
-__name(handleOptions2, "handleOptions");
 async function handleGet(request, env) {
   const path = decodeURIComponent(new URL(request.url).pathname);
   if (path.endsWith("/")) {
@@ -40892,7 +39744,6 @@ async function handleGet(request, env) {
     }
   }
 }
-__name(handleGet, "handleGet");
 async function handlePut(request, env) {
   const fullPath = decodeURIComponent(new URL(request.url).pathname.substring(1));
   if (!fullPath || fullPath.endsWith("/")) {
@@ -40945,7 +39796,6 @@ async function handlePut(request, env) {
     return new Response("Failed to contact upload service", { status: 502 });
   }
 }
-__name(handlePut, "handlePut");
 async function handleDelete(request, env) {
   const path = decodeURIComponent(new URL(request.url).pathname.substring(1));
   if (!path) return new Response("Invalid path for DELETE", { status: 400 });
@@ -40970,7 +39820,6 @@ async function handleDelete(request, env) {
     return new Response(`Internal server error: ${error.message}`, { status: 500 });
   }
 }
-__name(handleDelete, "handleDelete");
 async function handlePropfind(request, env) {
   const path = decodeURIComponent(new URL(request.url).pathname);
   const depth = request.headers.get("Depth") || "1";
@@ -41020,7 +39869,6 @@ async function handlePropfind(request, env) {
     return new Response(`Failed to list files: ${error.message}`, { status: 500 });
   }
 }
-__name(handlePropfind, "handlePropfind");
 async function handleMove(request, env, context) {
   const destinationHeader = request.headers.get("Destination");
   if (!destinationHeader) {
@@ -41141,7 +39989,6 @@ async function handleMove(request, env, context) {
     return new Response(`Internal server error: ${error.message}`, { status: 500 });
   }
 }
-__name(handleMove, "handleMove");
 async function fetchDirectoryContents(dir, env, request) {
   let allFiles = [];
   let allDirectories = [];
@@ -41162,7 +40009,6 @@ async function fetchDirectoryContents(dir, env, request) {
   if (result.directories && result.directories.length > 0) allDirectories = allDirectories.concat(result.directories);
   return { files: allFiles, directories: [...new Set(allDirectories)] };
 }
-__name(fetchDirectoryContents, "fetchDirectoryContents");
 function generateDirectoryListingHtml(basePath, contents) {
   let fileLinks = "";
   let dirLinks = "";
@@ -41184,7 +40030,6 @@ function generateDirectoryListingHtml(basePath, contents) {
   }
   return `<!DOCTYPE html><html><head><title>Index of ${basePath}</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{font-family:sans-serif;padding:20px}li{margin:5px 0}</style></head><body><h1>Index of ${basePath}</h1><ul>${parentDirLink}${dirLinks}${fileLinks}</ul></body></html>`;
 }
-__name(generateDirectoryListingHtml, "generateDirectoryListingHtml");
 function generateWebDAVXml(basePath, contents, depth) {
   let responses = "";
   const prefixPath = basePath.startsWith("/dav/") ? basePath : `/dav${basePath.startsWith("/") ? "" : "/"}${basePath}`;
@@ -41201,7 +40046,6 @@ function generateWebDAVXml(basePath, contents, depth) {
   }
   return `<?xml version="1.0" encoding="utf-8"?><D:multistatus xmlns:D="DAV:">${responses}</D:multistatus>`;
 }
-__name(generateWebDAVXml, "generateWebDAVXml");
 function createCollectionXml(path) {
   const now = /* @__PURE__ */ new Date();
   const creationDate = now.toISOString();
@@ -41211,7 +40055,6 @@ function createCollectionXml(path) {
   const name = cleanPath.split("/").pop() || "";
   return `<D:response><D:href>${encodeURI(pathWithSlash)}</D:href><D:propstat><D:prop><D:displayname>${name}</D:displayname><D:resourcetype><D:collection/></D:resourcetype><D:creationdate>${creationDate}</D:creationdate><D:getlastmodified>${lastModified}</D:getlastmodified></D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>`;
 }
-__name(createCollectionXml, "createCollectionXml");
 function createFileXml(file) {
   let fileSize = "0";
   if (file.metadata) {
@@ -41227,7 +40070,6 @@ function createFileXml(file) {
   const contentType = normalizeFileType(file.metadata?.FileType) || "application/octet-stream";
   return `<D:response><D:href>${encodeURI(`/dav/${file.name}`)}</D:href><D:propstat><D:prop><D:displayname>${file.name.split("/").pop()}</D:displayname><D:resourcetype/><D:creationdate>${creationDate}</D:creationdate><D:getlastmodified>${lastModified}</D:getlastmodified><D:getcontentlength>${fileSize}</D:getcontentlength><D:getcontenttype>${contentType}</D:getcontenttype></D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>`;
 }
-__name(createFileXml, "createFileXml");
 
 // ../../functions/file/[[path]].js
 var path_exports9 = {};
@@ -41260,7 +40102,6 @@ function isDomainAllowed(context) {
   }
   return true;
 }
-__name(isDomainAllowed, "isDomainAllowed");
 var FILE_CACHE_CONTROL = {
   PUBLIC: "public, max-age=2592000",
   PRIVATE: "private, max-age=86400",
@@ -41276,13 +40117,11 @@ function setCommonHeaders(headers, encodedFileName, fileType, cacheControl = FIL
   }
   headers.set("Cache-Control", cacheControl || FILE_CACHE_CONTROL.PUBLIC);
 }
-__name(setCommonHeaders, "setCommonHeaders");
 function setRangeHeaders(headers, rangeStart, rangeEnd, totalSize) {
   const contentLength = rangeEnd - rangeStart + 1;
   headers.set("Content-Length", contentLength.toString());
   headers.set("Content-Range", `bytes ${rangeStart}-${rangeEnd}/${totalSize}`);
 }
-__name(setRangeHeaders, "setRangeHeaders");
 function handleHeadRequest(headers, etag = null) {
   const responseHeaders = new Headers();
   responseHeaders.set("Content-Length", headers.get("Content-Length") || "0");
@@ -41299,7 +40138,6 @@ function handleHeadRequest(headers, etag = null) {
     headers: responseHeaders
   });
 }
-__name(handleHeadRequest, "handleHeadRequest");
 var UPSTREAM_FILE_REQUEST_HEADERS = [
   "Range",
   "If-Range",
@@ -41318,7 +40156,6 @@ function buildUpstreamFileRequestHeaders(requestHeaders) {
   }
   return headers;
 }
-__name(buildUpstreamFileRequestHeaders, "buildUpstreamFileRequestHeaders");
 async function getFileContent(request, targetUrl, max_retries = 2) {
   const method = request.method === "HEAD" ? "HEAD" : "GET";
   const headers = buildUpstreamFileRequestHeaders(request.headers);
@@ -41342,11 +40179,9 @@ async function getFileContent(request, targetUrl, max_retries = 2) {
   }
   return null;
 }
-__name(getFileContent, "getFileContent");
 function isTgChannel(imgRecord) {
   return imgRecord.metadata?.Channel === "Telegram" || imgRecord.metadata?.Channel === "TelegramNew";
 }
-__name(isTgChannel, "isTgChannel");
 async function returnWithCheck(context, imgRecord) {
   const { url, securityConfig } = context;
   const whiteListMode = securityConfig.access.whiteListMode;
@@ -41378,7 +40213,6 @@ async function returnWithCheck(context, imgRecord) {
   }
   return response;
 }
-__name(returnWithCheck, "returnWithCheck");
 function unauthorizedAdminPreviewResponse() {
   return new Response("Admin authentication required", {
     status: 401,
@@ -41389,7 +40223,6 @@ function unauthorizedAdminPreviewResponse() {
     }
   });
 }
-__name(unauthorizedAdminPreviewResponse, "unauthorizedAdminPreviewResponse");
 async function return404(url) {
   const Img404 = await fetch(url.origin + "/static/media/404.png");
   if (!Img404.ok) {
@@ -41413,7 +40246,6 @@ async function return404(url) {
     });
   }
 }
-__name(return404, "return404");
 async function returnBlockImg(url) {
   const blockImg = await fetch(url.origin + "/static/media/BlockImg.png");
   if (!blockImg.ok) {
@@ -41435,7 +40267,6 @@ async function returnBlockImg(url) {
     });
   }
 }
-__name(returnBlockImg, "returnBlockImg");
 async function returnWhiteListImg(url) {
   const WhiteListImg = await fetch(url.origin + "/static/media/WhiteListOn.png");
   if (!WhiteListImg.ok) {
@@ -41457,7 +40288,6 @@ async function returnWhiteListImg(url) {
     });
   }
 }
-__name(returnWhiteListImg, "returnWhiteListImg");
 
 // ../../functions/file/imageTransform.js
 var MAX_IMAGE_DIMENSION = 4096;
@@ -41526,7 +40356,6 @@ function parseImageTransform(url, accessConfig = {}) {
     }
   };
 }
-__name(parseImageTransform, "parseImageTransform");
 function validateImageTransformRequest(request, imageTransform) {
   if (!imageTransform.requested) return null;
   if (imageTransform.error) {
@@ -41542,7 +40371,6 @@ function validateImageTransformRequest(request, imageTransform) {
   }
   return null;
 }
-__name(validateImageTransformRequest, "validateImageTransformRequest");
 function validateImageTransformSource(imageTransform, env, fileType, fileName) {
   if (!imageTransform?.requested) {
     return null;
@@ -41559,7 +40387,6 @@ function validateImageTransformSource(imageTransform, env, fileType, fileName) {
     response: imageTransformError(`Unsupported image type: ${inferredType}`, 415)
   };
 }
-__name(validateImageTransformSource, "validateImageTransformSource");
 async function transformImageRequestViaUrl(context) {
   const { env, imageTransform, request } = context;
   if (!imageTransform?.requested || hasConfiguredImageProcessor(env)) {
@@ -41589,7 +40416,6 @@ async function transformImageRequestViaUrl(context) {
     }
   });
 }
-__name(transformImageRequestViaUrl, "transformImageRequestViaUrl");
 async function transformImageResponse(context, response) {
   const imageTransform = context.imageTransform;
   if (!imageTransform?.requested || response.status !== 200 || !response.body) {
@@ -41644,7 +40470,6 @@ async function transformImageResponse(context, response) {
     return imageTransformError(`Image transformation failed: ${error.message || "unknown error"}`, status);
   }
 }
-__name(transformImageResponse, "transformImageResponse");
 async function runImageTransform(env, stream, options, sourceType, outputFormat) {
   const images = env?.IMAGES;
   if (images && typeof images.input === "function") {
@@ -41666,7 +40491,6 @@ async function runImageTransform(env, stream, options, sourceType, outputFormat)
   error.statusCode = 501;
   throw error;
 }
-__name(runImageTransform, "runImageTransform");
 function hasConfiguredImageProcessor(env) {
   const images = env?.IMAGES;
   if (images && typeof images.input === "function") {
@@ -41674,12 +40498,10 @@ function hasConfiguredImageProcessor(env) {
   }
   return hasConfiguredStreamImageProcessor(env);
 }
-__name(hasConfiguredImageProcessor, "hasConfiguredImageProcessor");
 function hasConfiguredStreamImageProcessor(env) {
   const processor = env?.IMAGE_PROCESSOR;
   return Boolean(processor && typeof processor.transform === "function");
 }
-__name(hasConfiguredStreamImageProcessor, "hasConfiguredStreamImageProcessor");
 function canTransformImageType(env, sourceType) {
   if (!OUTPUT_FORMATS.has(sourceType)) {
     return false;
@@ -41692,7 +40514,6 @@ function canTransformImageType(env, sourceType) {
   }
   return true;
 }
-__name(canTransformImageType, "canTransformImageType");
 function parseDimension(searchParams, name) {
   const values = searchParams.getAll(name);
   if (values.length === 0) return { present: false, value: null };
@@ -41707,7 +40528,6 @@ function parseDimension(searchParams, name) {
   }
   return { present: true, value };
 }
-__name(parseDimension, "parseDimension");
 function parseFit(searchParams) {
   const values = searchParams.getAll("fit");
   if (values.length === 0) return { present: false, value: null };
@@ -41717,7 +40537,6 @@ function parseFit(searchParams) {
   }
   return { present: true, value: values[0] };
 }
-__name(parseFit, "parseFit");
 function parseFallback(searchParams) {
   const values = searchParams.getAll("fallback");
   if (values.length === 0) return { present: false, value: null };
@@ -41727,26 +40546,22 @@ function parseFallback(searchParams) {
   }
   return { present: true, value: values[0] };
 }
-__name(parseFallback, "parseFallback");
 function parseAllowedSizes(value) {
   if (typeof value !== "string" || value.trim() === "") return /* @__PURE__ */ new Set();
   return new Set(
     value.split(",").map((size) => size.trim().toLowerCase()).filter(Boolean)
   );
 }
-__name(parseAllowedSizes, "parseAllowedSizes");
 function inferImageTypeFromFileName(fileName) {
   if (typeof fileName !== "string") return null;
   const extension = getFileExtension(fileName);
   return extension ? IMAGE_TYPES_BY_EXTENSION.get(extension) || "unknown" : null;
 }
-__name(inferImageTypeFromFileName, "inferImageTypeFromFileName");
 function parseContentLength(value) {
   if (!value || !/^\d+$/.test(value)) return null;
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
-__name(parseContentLength, "parseContentLength");
 function mergeTransformedHeaders(sourceHeaders, transformedHeaders, outputFormat) {
   const headers = new Headers(sourceHeaders);
   headers.delete("Content-Length");
@@ -41761,7 +40576,6 @@ function mergeTransformedHeaders(sourceHeaders, transformedHeaders, outputFormat
   headers.set("Content-Type", transformedHeaders.get("Content-Type") || outputFormat);
   return headers;
 }
-__name(mergeTransformedHeaders, "mergeTransformedHeaders");
 function removeVaryToken(headers, tokenToRemove) {
   const vary = headers.get("Vary");
   if (!vary) return;
@@ -41772,7 +40586,6 @@ function removeVaryToken(headers, tokenToRemove) {
     headers.delete("Vary");
   }
 }
-__name(removeVaryToken, "removeVaryToken");
 function imageTransformError(message, status, extraHeaders = {}) {
   return new Response(message, {
     status,
@@ -41783,7 +40596,6 @@ function imageTransformError(message, status, extraHeaders = {}) {
     }
   });
 }
-__name(imageTransformError, "imageTransformError");
 
 // ../../functions/file/[[path]].js
 async function onRequest51(context) {
@@ -41862,7 +40674,6 @@ async function onRequest51(context) {
   }
   return withEtag(await serveFileContent(context, db, imgRecord, fileId, encodedFileName, fileType), etag);
 }
-__name(onRequest51, "onRequest");
 async function serveFileContent(context, db, imgRecord, fileId, encodedFileName, fileType) {
   const { request, env, url } = context;
   if (imgRecord.metadata?.Channel === "CloudflareR2") {
@@ -41954,7 +40765,6 @@ async function serveFileContent(context, db, imgRecord, fileId, encodedFileName,
     return new Response("Error: " + error, { status: 500 });
   }
 }
-__name(serveFileContent, "serveFileContent");
 function withEtag(response, etag) {
   if (!etag || response.status !== 200 && response.status !== 206) {
     return response;
@@ -41963,7 +40773,6 @@ function withEtag(response, etag) {
   tagged.headers.set("ETag", etag);
   return tagged;
 }
-__name(withEtag, "withEtag");
 async function isCachedResponseServable(context) {
   try {
     const fileId = decodeURIComponent(context.params.path).split(",").join("/");
@@ -41974,7 +40783,6 @@ async function isCachedResponseServable(context) {
     return false;
   }
 }
-__name(isCachedResponseServable, "isCachedResponseServable");
 async function buildFileAccessContext(context) {
   const { request, env, url } = context;
   const fromAdmin = url.searchParams.get("from") === "admin";
@@ -41993,15 +40801,12 @@ async function buildFileAccessContext(context) {
   }
   return fileAccess;
 }
-__name(buildFileAccessContext, "buildFileAccessContext");
 function getFileCacheControl(context) {
   return capCacheControl(context.fileAccess?.cacheControl, context.fileExpiresAt);
 }
-__name(getFileCacheControl, "getFileCacheControl");
 function getChunkedFileCacheControl(context) {
   return getFileCacheControl(context) === FILE_CACHE_CONTROL.NO_STORE ? FILE_CACHE_CONTROL.NO_STORE : capCacheControl(FILE_CACHE_CONTROL.PRIVATE, context.fileExpiresAt);
 }
-__name(getChunkedFileCacheControl, "getChunkedFileCacheControl");
 async function handleTelegramChunkedFile(context, imgRecord, encodedFileName, fileType) {
   const { env, request, url, Referer } = context;
   const metadata = imgRecord.metadata;
@@ -42114,7 +40919,6 @@ async function handleTelegramChunkedFile(context, imgRecord, encodedFileName, fi
     return new Response(`Error: Failed to reconstruct chunked file - ${error.message}`, { status: 500 });
   }
 }
-__name(handleTelegramChunkedFile, "handleTelegramChunkedFile");
 async function fetchTelegramChunkWithRetry(botToken, chunk, proxyUrl = "", maxRetries = 3) {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
@@ -42139,7 +40943,6 @@ async function fetchTelegramChunkWithRetry(botToken, chunk, proxyUrl = "", maxRe
   }
   return null;
 }
-__name(fetchTelegramChunkWithRetry, "fetchTelegramChunkWithRetry");
 async function handleDiscordChunkedFile(context, imgRecord, encodedFileName, fileType) {
   const { env, request, url, Referer } = context;
   const metadata = imgRecord.metadata;
@@ -42253,7 +41056,6 @@ async function handleDiscordChunkedFile(context, imgRecord, encodedFileName, fil
     return new Response(`Error: Failed to reconstruct Discord chunked file - ${error.message}`, { status: 500 });
   }
 }
-__name(handleDiscordChunkedFile, "handleDiscordChunkedFile");
 async function fetchDiscordChunkWithRetry(botToken, channelId, chunk, proxyUrl, maxRetries = 3) {
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
@@ -42285,7 +41087,6 @@ async function fetchDiscordChunkWithRetry(botToken, channelId, chunk, proxyUrl, 
   }
   return null;
 }
-__name(fetchDiscordChunkWithRetry, "fetchDiscordChunkWithRetry");
 async function handleR2File(context, fileId, encodedFileName, fileType) {
   const { env, request, url, Referer } = context;
   try {
@@ -42344,7 +41145,6 @@ async function handleR2File(context, fileId, encodedFileName, fileType) {
     return new Response(`Error: Failed to fetch from R2 - ${error.message}`, { status: 500 });
   }
 }
-__name(handleR2File, "handleR2File");
 async function handleS3File(context, metadata, encodedFileName, fileType) {
   const { Referer, url, request } = context;
   const cdnFileUrl = await getS3CdnFileUrl(context.env, metadata);
@@ -42387,7 +41187,6 @@ async function handleS3File(context, metadata, encodedFileName, fileType) {
   }
   return await handleS3FileViaAPI(context, metadata, encodedFileName, fileType);
 }
-__name(handleS3File, "handleS3File");
 async function getS3CdnFileUrl(env, metadata) {
   try {
     const db = getDatabase(env);
@@ -42398,7 +41197,6 @@ async function getS3CdnFileUrl(env, metadata) {
     return "";
   }
 }
-__name(getS3CdnFileUrl, "getS3CdnFileUrl");
 async function handleS3FileViaAPI(context, metadata, encodedFileName, fileType) {
   const { Referer, url, request, env } = context;
   const db = getDatabase(env);
@@ -42437,7 +41235,6 @@ async function handleS3FileViaAPI(context, metadata, encodedFileName, fileType) 
     return new Response(`Error: Failed to fetch from S3 - ${error.message}`, { status: 500 });
   }
 }
-__name(handleS3FileViaAPI, "handleS3FileViaAPI");
 async function handleDiscordFile(context, metadata, encodedFileName, fileType) {
   const { env, request, url, Referer } = context;
   try {
@@ -42487,7 +41284,6 @@ async function handleDiscordFile(context, metadata, encodedFileName, fileType) {
     return new Response(`Error: Failed to fetch from Discord - ${error.message}`, { status: 500 });
   }
 }
-__name(handleDiscordFile, "handleDiscordFile");
 async function handleHuggingFaceFile(context, metadata, encodedFileName, fileType) {
   const { env, request, url, Referer } = context;
   try {
@@ -42541,7 +41337,6 @@ async function handleHuggingFaceFile(context, metadata, encodedFileName, fileTyp
     return new Response(`Error: Failed to fetch from HuggingFace - ${error.message}`, { status: 500 });
   }
 }
-__name(handleHuggingFaceFile, "handleHuggingFaceFile");
 async function handleWebDAVFile(context, metadata, encodedFileName, fileType) {
   const { request, url, Referer } = context;
   try {
@@ -42612,7 +41407,6 @@ async function handleWebDAVFile(context, metadata, encodedFileName, fileType) {
     return new Response(`Error: Failed to fetch from WebDAV - ${error.message}`, { status: 500 });
   }
 }
-__name(handleWebDAVFile, "handleWebDAVFile");
 function getWebDAVPublicFileUrl(webdavCredentials, filePath) {
   if (webdavCredentials.publicUrl && filePath) {
     try {
@@ -42623,7 +41417,6 @@ function getWebDAVPublicFileUrl(webdavCredentials, filePath) {
   }
   return "";
 }
-__name(getWebDAVPublicFileUrl, "getWebDAVPublicFileUrl");
 
 // workerCache.js
 function createCacheKeyRequest(request) {
@@ -42632,7 +41425,6 @@ function createCacheKeyRequest(request) {
     headers: request.headers
   });
 }
-__name(createCacheKeyRequest, "createCacheKeyRequest");
 function parseCacheDirective(cacheControl, directive) {
   if (!cacheControl) return null;
   const directives = cacheControl.split(",");
@@ -42648,11 +41440,9 @@ function parseCacheDirective(cacheControl, directive) {
   }
   return null;
 }
-__name(parseCacheDirective, "parseCacheDirective");
 function responseHasCacheDirective(cacheControl, directive) {
   return parseCacheDirective(cacheControl, directive) !== null;
 }
-__name(responseHasCacheDirective, "responseHasCacheDirective");
 function getResponseCacheTtl(response) {
   const cacheControl = response.headers.get("Cache-Control") || "";
   const sMaxAge = parseCacheDirective(cacheControl, "s-maxage");
@@ -42661,17 +41451,14 @@ function getResponseCacheTtl(response) {
   if (typeof maxAge === "number") return maxAge;
   return null;
 }
-__name(getResponseCacheTtl, "getResponseCacheTtl");
 function isCacheLookupRequest(request) {
   if (request.method !== "GET" && request.method !== "HEAD") return false;
   const pathname = new URL(request.url).pathname;
   return pathname !== "/api" && pathname !== "/api/" && pathname !== "/+api" && pathname !== "/+api/";
 }
-__name(isCacheLookupRequest, "isCacheLookupRequest");
 function isCacheStoreRequest(request) {
   return request.method === "GET" && !request.headers.has("Range");
 }
-__name(isCacheStoreRequest, "isCacheStoreRequest");
 function isCacheableResponse(request, response) {
   if (!isCacheStoreRequest(request)) return false;
   if (response.status !== 200) return false;
@@ -42684,7 +41471,6 @@ function isCacheableResponse(request, response) {
   const ttl = getResponseCacheTtl(response);
   return ttl !== null && ttl > 0;
 }
-__name(isCacheableResponse, "isCacheableResponse");
 function responseFromHeadCache(cachedResponse) {
   return new Response(null, {
     status: cachedResponse.status,
@@ -42692,7 +41478,6 @@ function responseFromHeadCache(cachedResponse) {
     headers: cachedResponse.headers
   });
 }
-__name(responseFromHeadCache, "responseFromHeadCache");
 async function maybeServeFromCache(request, ctx, producer, isCachedServable = null) {
   if (!isCacheLookupRequest(request)) {
     return await producer();
@@ -42715,7 +41500,6 @@ async function maybeServeFromCache(request, ctx, producer, isCachedServable = nu
   }
   return response;
 }
-__name(maybeServeFromCache, "maybeServeFromCache");
 
 // index.js
 var routes2 = [
@@ -42790,7 +41574,6 @@ function matchRoute(pathname) {
   }
   return null;
 }
-__name(matchRoute, "matchRoute");
 function collectMiddlewares(middlewareModules) {
   const handlers2 = [];
   for (const mod of middlewareModules) {
@@ -42804,7 +41587,6 @@ function collectMiddlewares(middlewareModules) {
   }
   return handlers2;
 }
-__name(collectMiddlewares, "collectMiddlewares");
 function createNextRequest(input, init, baseRequest) {
   if (input instanceof Request) {
     return init ? new Request(input, init) : input;
@@ -42812,7 +41594,6 @@ function createNextRequest(input, init, baseRequest) {
   const url = new URL(input, baseRequest.url).toString();
   return new Request(url, init);
 }
-__name(createNextRequest, "createNextRequest");
 async function executeChain(middlewares, handler2, context) {
   const chain = [...middlewares, handler2];
   let index = 0;
@@ -42827,7 +41608,6 @@ async function executeChain(middlewares, handler2, context) {
   };
   return await context.next();
 }
-__name(executeChain, "executeChain");
 var index_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -42871,8 +41651,8 @@ var index_default = {
       params,
       functionPath: route.path.endsWith("/") && route.path !== "/" ? route.path.slice(0, -1) : route.path,
       waitUntil: ctx.waitUntil.bind(ctx),
-      passThroughOnException: /* @__PURE__ */ __name(() => {
-      }, "passThroughOnException"),
+      passThroughOnException: () => {
+      },
       next: null,
       data: { serverRuntime: "worker" }
     };
